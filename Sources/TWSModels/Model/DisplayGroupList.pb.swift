@@ -43,6 +43,7 @@ public nonisolated struct IBPBDisplayGroupList: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBDisplayGroupList: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Returns a list of integers representing visible Group ID separated by the pipe "|" character and sorted by most used group first. 
   public var groups: String {
     get {_groups ?? String()}
     set {_groups = newValue}

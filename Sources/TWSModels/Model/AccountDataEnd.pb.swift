@@ -43,6 +43,7 @@ public nonisolated struct IBPBAccountDataEnd: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The account identifier.
   public var accountName: String {
     get {_accountName ?? String()}
     set {_accountName = newValue}

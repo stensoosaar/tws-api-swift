@@ -43,6 +43,7 @@ public nonisolated struct IBPBCompletedOrder: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBCompletedOrder: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// The [Order](https://www.interactivebrokers.com/docs/tws-api/ref/order) details of the completed orders.
   public var order: IBPBOrder {
     get {_order ?? IBPBOrder()}
     set {_order = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBCompletedOrder: Sendable {
   /// Clears the value of `order`. Subsequent reads from it will return its default value.
   public mutating func clearOrder() {self._order = nil}
 
+  /// The current [Order State](https://www.interactivebrokers.com/docs/tws-api/ref/order-state) details of the Order.
   public var orderState: IBPBOrderState {
     get {_orderState ?? IBPBOrderState()}
     set {_orderState = newValue}

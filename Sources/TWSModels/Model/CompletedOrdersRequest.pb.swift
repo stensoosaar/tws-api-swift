@@ -43,6 +43,7 @@ public nonisolated struct IBPBCompletedOrdersRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Determines if only API orders should be returned or if TWS submitted orders should be included.
   public var apiOnly: Bool {
     get {_apiOnly ?? false}
     set {_apiOnly = newValue}

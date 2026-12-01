@@ -43,6 +43,7 @@ public nonisolated struct IBPBAttachedOrders: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Order identifier of the attached stop loss from presets.
   public var slOrderID: Int32 {
     get {_slOrderID ?? 0}
     set {_slOrderID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBAttachedOrders: Sendable {
   /// Clears the value of `slOrderID`. Subsequent reads from it will return its default value.
   public mutating func clearSlOrderID() {self._slOrderID = nil}
 
+  /// Order type for the attach stop loss from presets. Must be "PRESET".
   public var slOrderType: String {
     get {_slOrderType ?? String()}
     set {_slOrderType = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBAttachedOrders: Sendable {
   /// Clears the value of `slOrderType`. Subsequent reads from it will return its default value.
   public mutating func clearSlOrderType() {self._slOrderType = nil}
 
+  /// Order ID for a preset profit taker order.
   public var ptOrderID: Int32 {
     get {_ptOrderID ?? 0}
     set {_ptOrderID = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBAttachedOrders: Sendable {
   /// Clears the value of `ptOrderID`. Subsequent reads from it will return its default value.
   public mutating func clearPtOrderID() {self._ptOrderID = nil}
 
+  /// Order type for the profit take. Must be "PRESET".
   public var ptOrderType: String {
     get {_ptOrderType ?? String()}
     set {_ptOrderType = newValue}

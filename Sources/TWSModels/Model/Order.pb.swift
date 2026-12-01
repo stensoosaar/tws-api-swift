@@ -43,7 +43,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
-  /// order ids
+  /// The API client id which placed the order.
   public var clientID: Int32 {
     get {_storage._clientID ?? 0}
     set {_uniqueStorage()._clientID = newValue}
@@ -53,6 +53,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `clientID`. Subsequent reads from it will return its default value.
   public mutating func clearClientID() {_uniqueStorage()._clientID = nil}
 
+  /// The API client's order id.
   public var orderID: Int32 {
     get {_storage._orderID ?? 0}
     set {_uniqueStorage()._orderID = newValue}
@@ -62,6 +63,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `orderID`. Subsequent reads from it will return its default value.
   public mutating func clearOrderID() {_uniqueStorage()._orderID = nil}
 
+  /// The Host order identifier.
   public var permID: Int64 {
     get {_storage._permID ?? 0}
     set {_uniqueStorage()._permID = newValue}
@@ -71,6 +73,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `permID`. Subsequent reads from it will return its default value.
   public mutating func clearPermID() {_uniqueStorage()._permID = nil}
 
+  /// The order ID of the parent order, used for bracket and auto trailing stop orders.
   public var parentID: Int32 {
     get {_storage._parentID ?? 0}
     set {_uniqueStorage()._parentID = newValue}
@@ -80,7 +83,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `parentID`. Subsequent reads from it will return its default value.
   public mutating func clearParentID() {_uniqueStorage()._parentID = nil}
 
-  /// primary attributes
+  /// Identifies the side. Supports BUY and SELL. IBExecution accounts may submit SSHORT and SLONG to denote an order as a short or long position.
   public var action: String {
     get {_storage._action ?? String()}
     set {_uniqueStorage()._action = newValue}
@@ -90,6 +93,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `action`. Subsequent reads from it will return its default value.
   public mutating func clearAction() {_uniqueStorage()._action = nil}
 
+  /// The number of positions being bought/sold.
   public var totalQuantity: String {
     get {_storage._totalQuantity ?? String()}
     set {_uniqueStorage()._totalQuantity = newValue}
@@ -99,6 +103,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `totalQuantity`. Subsequent reads from it will return its default value.
   public mutating func clearTotalQuantity() {_uniqueStorage()._totalQuantity = nil}
 
+  /// The publicly disclosed order size.
   public var displaySize: Int32 {
     get {_storage._displaySize ?? 0}
     set {_uniqueStorage()._displaySize = newValue}
@@ -108,6 +113,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `displaySize`. Subsequent reads from it will return its default value.
   public mutating func clearDisplaySize() {_uniqueStorage()._displaySize = nil}
 
+  /// The order's type.
   public var orderType: String {
     get {_storage._orderType ?? String()}
     set {_uniqueStorage()._orderType = newValue}
@@ -117,6 +123,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `orderType`. Subsequent reads from it will return its default value.
   public mutating func clearOrderType() {_uniqueStorage()._orderType = nil}
 
+  /// The limit price used for the order.
   public var lmtPrice: Double {
     get {_storage._lmtPrice ?? 0}
     set {_uniqueStorage()._lmtPrice = newValue}
@@ -126,6 +133,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `lmtPrice`. Subsequent reads from it will return its default value.
   public mutating func clearLmtPrice() {_uniqueStorage()._lmtPrice = nil}
 
+  /// Generic field to contain the stop price for STP LMT orders, trailing amount, etc.
   public var auxPrice: Double {
     get {_storage._auxPrice ?? 0}
     set {_uniqueStorage()._auxPrice = newValue}
@@ -135,6 +143,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `auxPrice`. Subsequent reads from it will return its default value.
   public mutating func clearAuxPrice() {_uniqueStorage()._auxPrice = nil}
 
+  /// The time in force. Valid values are: DAY – Valid for the day only. GTC – Good until canceled. The order will continue to work within the system and in the marketplace until it executes or is canceled. GTC orders will be automatically be cancelled under the following conditions: If a corporate action on a security results in a stock split (forward or reverse).
   public var tif: String {
     get {_storage._tif ?? String()}
     set {_uniqueStorage()._tif = newValue}
@@ -144,7 +153,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `tif`. Subsequent reads from it will return its default value.
   public mutating func clearTif() {_uniqueStorage()._tif = nil}
 
-  /// clearing info
+  /// The IBKR account identifier to affiliate the request with.
   public var account: String {
     get {_storage._account ?? String()}
     set {_uniqueStorage()._account = newValue}
@@ -154,6 +163,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `account`. Subsequent reads from it will return its default value.
   public mutating func clearAccount() {_uniqueStorage()._account = nil}
 
+  /// Indicates the firm which will settle the trade. Institutions only.
   public var settlingFirm: String {
     get {_storage._settlingFirm ?? String()}
     set {_uniqueStorage()._settlingFirm = newValue}
@@ -163,6 +173,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `settlingFirm`. Subsequent reads from it will return its default value.
   public mutating func clearSettlingFirm() {_uniqueStorage()._settlingFirm = nil}
 
+  /// Specifies the true beneficiary of the order. For IBExecution customers. This value is required for FUT/FOP orders for reporting to the exchange.
   public var clearingAccount: String {
     get {_storage._clearingAccount ?? String()}
     set {_uniqueStorage()._clearingAccount = newValue}
@@ -172,6 +183,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `clearingAccount`. Subsequent reads from it will return its default value.
   public mutating func clearClearingAccount() {_uniqueStorage()._clearingAccount = nil}
 
+  /// For execution-only clients to know where do they want their shares to be cleared at. Valid values are: IB.
   public var clearingIntent: String {
     get {_storage._clearingIntent ?? String()}
     set {_uniqueStorage()._clearingIntent = newValue}
@@ -181,7 +193,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `clearingIntent`. Subsequent reads from it will return its default value.
   public mutating func clearClearingIntent() {_uniqueStorage()._clearingIntent = nil}
 
-  /// secondary attributes
+  /// Indicates whether or not all the order has to be filled on a single execution.
   public var allOrNone: Bool {
     get {_storage._allOrNone ?? false}
     set {_uniqueStorage()._allOrNone = newValue}
@@ -191,6 +203,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `allOrNone`. Subsequent reads from it will return its default value.
   public mutating func clearAllOrNone() {_uniqueStorage()._allOrNone = nil}
 
+  /// If set to true, flags the order as a Block Order. A Block Order is a large volume limit order with a minimum of 50 contracts. 
   public var blockOrder: Bool {
     get {_storage._blockOrder ?? false}
     set {_uniqueStorage()._blockOrder = newValue}
@@ -200,6 +213,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `blockOrder`. Subsequent reads from it will return its default value.
   public mutating func clearBlockOrder() {_uniqueStorage()._blockOrder = nil}
 
+  /// If set to true, the order will not be visible when viewing the market depth. This option only applies to orders routed to the NASDAQ exchange.
   public var hidden: Bool {
     get {_storage._hidden ?? false}
     set {_uniqueStorage()._hidden = newValue}
@@ -209,6 +223,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `hidden`. Subsequent reads from it will return its default value.
   public mutating func clearHidden() {_uniqueStorage()._hidden = nil}
 
+  /// If set to true, allows orders to also trigger or fill outside of regular trading hours.
   public var outsideRth: Bool {
     get {_storage._outsideRth ?? false}
     set {_uniqueStorage()._outsideRth = newValue}
@@ -218,6 +233,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `outsideRth`. Subsequent reads from it will return its default value.
   public mutating func clearOutsideRth() {_uniqueStorage()._outsideRth = nil}
 
+  /// An order that identifies the best price and the exact quantity offered/available at the price, and transmits the corresponding portion of your order for immediate execution. Simultaneously it is identifying the next best price and quantity offered/available, and submits the matching quantity of your order for immediate execution.
   public var sweepToFill: Bool {
     get {_storage._sweepToFill ?? false}
     set {_uniqueStorage()._sweepToFill = newValue}
@@ -227,6 +243,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `sweepToFill`. Subsequent reads from it will return its default value.
   public mutating func clearSweepToFill() {_uniqueStorage()._sweepToFill = nil}
 
+  /// The percent offset amount for relative orders.
   public var percentOffset: Double {
     get {_storage._percentOffset ?? 0}
     set {_uniqueStorage()._percentOffset = newValue}
@@ -236,6 +253,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `percentOffset`. Subsequent reads from it will return its default value.
   public mutating func clearPercentOffset() {_uniqueStorage()._percentOffset = nil}
 
+  /// Specifies the trailing amount of a trailing stop order as a percentage. Observe the following guidelines when using the trailingPercent field: Guidelines * This field is mutually exclusive with the existing trailing amount. That is, the API client can send one or the other but not both. * This field is read AFTER the stop price (barrier price) as follows: deltaNeutralAuxPrice stopPrice, trailingPercent, scale order attributes. * The field will also be sent to the API in the openOrder message if the API client version is >= 56. It is sent after the stopPrice field as follows: stopPrice, trailingPct, basisPoint.
   public var trailingPercent: Double {
     get {_storage._trailingPercent ?? 0}
     set {_uniqueStorage()._trailingPercent = newValue}
@@ -245,6 +263,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `trailingPercent`. Subsequent reads from it will return its default value.
   public mutating func clearTrailingPercent() {_uniqueStorage()._trailingPercent = nil}
 
+  /// Trail stop price for TRAIL LIMIT orders.
   public var trailStopPrice: Double {
     get {_storage._trailStopPrice ?? 0}
     set {_uniqueStorage()._trailStopPrice = newValue}
@@ -254,6 +273,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `trailStopPrice`. Subsequent reads from it will return its default value.
   public mutating func clearTrailStopPrice() {_uniqueStorage()._trailStopPrice = nil}
 
+  /// Identifies a minimum quantity order type.
   public var minQty: Int32 {
     get {_storage._minQty ?? 0}
     set {_uniqueStorage()._minQty = newValue}
@@ -263,6 +283,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `minQty`. Subsequent reads from it will return its default value.
   public mutating func clearMinQty() {_uniqueStorage()._minQty = nil}
 
+  /// Specifies the date and time after which the order will be active. Format: yyyymmdd hh:mm:ss {optional Timezone}.
   public var goodAfterTime: String {
     get {_storage._goodAfterTime ?? String()}
     set {_uniqueStorage()._goodAfterTime = newValue}
@@ -272,6 +293,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `goodAfterTime`. Subsequent reads from it will return its default value.
   public mutating func clearGoodAfterTime() {_uniqueStorage()._goodAfterTime = nil}
 
+  /// The date and time when the order should cancel if not already filled. Only valid for orders using the "GTD" tif. Users that would prefer to specify a number of seconds should use the Duration parameter instead. Both values cannot be specified at the same time.
   public var goodTillDate: String {
     get {_storage._goodTillDate ?? String()}
     set {_uniqueStorage()._goodTillDate = newValue}
@@ -281,6 +303,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `goodTillDate`. Subsequent reads from it will return its default value.
   public mutating func clearGoodTillDate() {_uniqueStorage()._goodTillDate = nil}
 
+  /// One-Cancels-All group identifier.
   public var ocaGroup: String {
     get {_storage._ocaGroup ?? String()}
     set {_uniqueStorage()._ocaGroup = newValue}
@@ -290,6 +313,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `ocaGroup`. Subsequent reads from it will return its default value.
   public mutating func clearOcaGroup() {_uniqueStorage()._ocaGroup = nil}
 
+  /// The custom order identifer.
   public var orderRef: String {
     get {_storage._orderRef ?? String()}
     set {_uniqueStorage()._orderRef = newValue}
@@ -299,6 +323,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `orderRef`. Subsequent reads from it will return its default value.
   public mutating func clearOrderRef() {_uniqueStorage()._orderRef = nil}
 
+  /// Individual = 'I' Agency = 'A' AgentOtherMember = 'W' IndividualPTIA = 'J' AgencyPTIA = 'U' AgentOtherMemberPTIA = 'M' IndividualPT = 'K' AgencyPT = 'Y' AgentOtherMemberPT = 'N'.
   public var rule80A: String {
     get {_storage._rule80A ?? String()}
     set {_uniqueStorage()._rule80A = newValue}
@@ -308,6 +333,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `rule80A`. Subsequent reads from it will return its default value.
   public mutating func clearRule80A() {_uniqueStorage()._rule80A = nil}
 
+  /// Tells how to handle remaining orders in an OCA group when one order or part of an order executes. Valid values are: 1 – Cancel all remaining orders with block. 2 – Remaining orders are proportionately reduced in size with block. 3 – Remaining orders are proportionately reduced in size with no block. If you use a value "with block" it gives the order overfill protection. This means that only one order in the group will be routed at a time to remove the possibility of an overfill.
   public var ocaType: Int32 {
     get {_storage._ocaType ?? 0}
     set {_uniqueStorage()._ocaType = newValue}
@@ -317,6 +343,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `ocaType`. Subsequent reads from it will return its default value.
   public mutating func clearOcaType() {_uniqueStorage()._ocaType = nil}
 
+  /// Defines how a stop order should trigger. Supported Trigger Methods: {0: "Default", 1: "Double Bid/Ask", 2: "Last", 3: "Double Last", 4: "Bid/Ask", 7: "Last or Bid/Ask", 8: "Mid-point"}.
   public var triggerMethod: Int32 {
     get {_storage._triggerMethod ?? 0}
     set {_uniqueStorage()._triggerMethod = newValue}
@@ -326,7 +353,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `triggerMethod`. Subsequent reads from it will return its default value.
   public mutating func clearTriggerMethod() {_uniqueStorage()._triggerMethod = nil}
 
-  /// extended order fields
+  /// Defines the start time of GTC orders.
   public var activeStartTime: String {
     get {_storage._activeStartTime ?? String()}
     set {_uniqueStorage()._activeStartTime = newValue}
@@ -336,6 +363,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `activeStartTime`. Subsequent reads from it will return its default value.
   public mutating func clearActiveStartTime() {_uniqueStorage()._activeStartTime = nil}
 
+  /// Defines the stop time of GTC orders.
   public var activeStopTime: String {
     get {_storage._activeStopTime ?? String()}
     set {_uniqueStorage()._activeStopTime = newValue}
@@ -345,7 +373,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `activeStopTime`. Subsequent reads from it will return its default value.
   public mutating func clearActiveStopTime() {_uniqueStorage()._activeStopTime = nil}
 
-  /// advisor allocation orders
+  /// The Financial Advisor group the trade will be allocated to. Use an empty string if not applicable.
   public var faGroup: String {
     get {_storage._faGroup ?? String()}
     set {_uniqueStorage()._faGroup = newValue}
@@ -355,6 +383,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `faGroup`. Subsequent reads from it will return its default value.
   public mutating func clearFaGroup() {_uniqueStorage()._faGroup = nil}
 
+  /// The Financial Advisor allocation method the trade will be allocated to. Use an empty string if not applicable.
   public var faMethod: String {
     get {_storage._faMethod ?? String()}
     set {_uniqueStorage()._faMethod = newValue}
@@ -364,6 +393,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `faMethod`. Subsequent reads from it will return its default value.
   public mutating func clearFaMethod() {_uniqueStorage()._faMethod = nil}
 
+  /// The Financial Advisor percentage concerning the trade's allocation. Use an empty string if not applicable.
   public var faPercentage: String {
     get {_storage._faPercentage ?? String()}
     set {_uniqueStorage()._faPercentage = newValue}
@@ -373,7 +403,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `faPercentage`. Subsequent reads from it will return its default value.
   public mutating func clearFaPercentage() {_uniqueStorage()._faPercentage = nil}
 
-  /// volatility orders
+  /// The implied volatility to use for calculating the option price.
   public var volatility: Double {
     get {_storage._volatility ?? 0}
     set {_uniqueStorage()._volatility = newValue}
@@ -383,6 +413,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `volatility`. Subsequent reads from it will return its default value.
   public mutating func clearVolatility() {_uniqueStorage()._volatility = nil}
 
+  /// Values include: 1 – Daily Volatility 2 – Annual Volatility.
   public var volatilityType: Int32 {
     get {_storage._volatilityType ?? 0}
     set {_uniqueStorage()._volatilityType = newValue}
@@ -392,6 +423,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `volatilityType`. Subsequent reads from it will return its default value.
   public mutating func clearVolatilityType() {_uniqueStorage()._volatilityType = nil}
 
+  /// Specifies whether TWS will automatically update the limit price of the order as the underlying price moves. VOL orders only.
   public var continuousUpdate: Bool {
     get {_storage._continuousUpdate ?? false}
     set {_uniqueStorage()._continuousUpdate = newValue}
@@ -401,6 +433,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `continuousUpdate`. Subsequent reads from it will return its default value.
   public mutating func clearContinuousUpdate() {_uniqueStorage()._continuousUpdate = nil}
 
+  /// Specifies how you want TWS to calculate the limit price for options.
   public var referencePriceType: Int32 {
     get {_storage._referencePriceType ?? 0}
     set {_uniqueStorage()._referencePriceType = newValue}
@@ -410,6 +443,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `referencePriceType`. Subsequent reads from it will return its default value.
   public mutating func clearReferencePriceType() {_uniqueStorage()._referencePriceType = nil}
 
+  /// Enter an order type to instruct TWS to submit a delta neutral trade on full or partial execution of the VOL order. VOL orders only.
   public var deltaNeutralOrderType: String {
     get {_storage._deltaNeutralOrderType ?? String()}
     set {_uniqueStorage()._deltaNeutralOrderType = newValue}
@@ -419,6 +453,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `deltaNeutralOrderType`. Subsequent reads from it will return its default value.
   public mutating func clearDeltaNeutralOrderType() {_uniqueStorage()._deltaNeutralOrderType = nil}
 
+  /// Use this field to enter a value if the value in the deltaNeutralOrderType field is an order type that requires an Aux price.
   public var deltaNeutralAuxPrice: Double {
     get {_storage._deltaNeutralAuxPrice ?? 0}
     set {_uniqueStorage()._deltaNeutralAuxPrice = newValue}
@@ -428,6 +463,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `deltaNeutralAuxPrice`. Subsequent reads from it will return its default value.
   public mutating func clearDeltaNeutralAuxPrice() {_uniqueStorage()._deltaNeutralAuxPrice = nil}
 
+  /// The unique contract identifier specifying the security in Delta Neutral order.
   public var deltaNeutralConID: Int32 {
     get {_storage._deltaNeutralConID ?? 0}
     set {_uniqueStorage()._deltaNeutralConID = newValue}
@@ -437,6 +473,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `deltaNeutralConID`. Subsequent reads from it will return its default value.
   public mutating func clearDeltaNeutralConID() {_uniqueStorage()._deltaNeutralConID = nil}
 
+  /// Specifies whether the order is an Open or a Close order and is used when the hedge involves a CFD and and the order is clearing away.
   public var deltaNeutralOpenClose: String {
     get {_storage._deltaNeutralOpenClose ?? String()}
     set {_uniqueStorage()._deltaNeutralOpenClose = newValue}
@@ -446,6 +483,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `deltaNeutralOpenClose`. Subsequent reads from it will return its default value.
   public mutating func clearDeltaNeutralOpenClose() {_uniqueStorage()._deltaNeutralOpenClose = nil}
 
+  /// Used when the hedge involves a stock and indicates whether or not it is sold short.
   public var deltaNeutralShortSale: Bool {
     get {_storage._deltaNeutralShortSale ?? false}
     set {_uniqueStorage()._deltaNeutralShortSale = newValue}
@@ -455,6 +493,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `deltaNeutralShortSale`. Subsequent reads from it will return its default value.
   public mutating func clearDeltaNeutralShortSale() {_uniqueStorage()._deltaNeutralShortSale = nil}
 
+  /// Indicates a short sale Delta Neutral order. Has a value of 1 (the clearing broker holds shares) or 2 (delivered from a third party). 
   public var deltaNeutralShortSaleSlot: Int32 {
     get {_storage._deltaNeutralShortSaleSlot ?? 0}
     set {_uniqueStorage()._deltaNeutralShortSaleSlot = newValue}
@@ -464,6 +503,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `deltaNeutralShortSaleSlot`. Subsequent reads from it will return its default value.
   public mutating func clearDeltaNeutralShortSaleSlot() {_uniqueStorage()._deltaNeutralShortSaleSlot = nil}
 
+  /// Identifies third party order origin. Used only when deltaNeutralShortSaleSlot = 2.
   public var deltaNeutralDesignatedLocation: String {
     get {_storage._deltaNeutralDesignatedLocation ?? String()}
     set {_uniqueStorage()._deltaNeutralDesignatedLocation = newValue}
@@ -473,7 +513,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `deltaNeutralDesignatedLocation`. Subsequent reads from it will return its default value.
   public mutating func clearDeltaNeutralDesignatedLocation() {_uniqueStorage()._deltaNeutralDesignatedLocation = nil}
 
-  /// scale orders
+  /// Defines the size of the first order to be scaled.
   public var scaleInitLevelSize: Int32 {
     get {_storage._scaleInitLevelSize ?? 0}
     set {_uniqueStorage()._scaleInitLevelSize = newValue}
@@ -483,6 +523,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `scaleInitLevelSize`. Subsequent reads from it will return its default value.
   public mutating func clearScaleInitLevelSize() {_uniqueStorage()._scaleInitLevelSize = nil}
 
+  /// Defines the order size of the subsequent scale order components. For Scale orders only. Used in conjunction with scaleInitLevelSize().
   public var scaleSubsLevelSize: Int32 {
     get {_storage._scaleSubsLevelSize ?? 0}
     set {_uniqueStorage()._scaleSubsLevelSize = newValue}
@@ -492,6 +533,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `scaleSubsLevelSize`. Subsequent reads from it will return its default value.
   public mutating func clearScaleSubsLevelSize() {_uniqueStorage()._scaleSubsLevelSize = nil}
 
+  /// Defines the price increment between scale components. For Scale orders only. This value is compulsory.
   public var scalePriceIncrement: Double {
     get {_storage._scalePriceIncrement ?? 0}
     set {_uniqueStorage()._scalePriceIncrement = newValue}
@@ -501,6 +543,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `scalePriceIncrement`. Subsequent reads from it will return its default value.
   public mutating func clearScalePriceIncrement() {_uniqueStorage()._scalePriceIncrement = nil}
 
+  /// Modifies the value of the Scale order. For extended Scale orders.
   public var scalePriceAdjustValue: Double {
     get {_storage._scalePriceAdjustValue ?? 0}
     set {_uniqueStorage()._scalePriceAdjustValue = newValue}
@@ -510,6 +553,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `scalePriceAdjustValue`. Subsequent reads from it will return its default value.
   public mutating func clearScalePriceAdjustValue() {_uniqueStorage()._scalePriceAdjustValue = nil}
 
+  /// Specifies the interval when the price is adjusted. For extended Scale orders.
   public var scalePriceAdjustInterval: Int32 {
     get {_storage._scalePriceAdjustInterval ?? 0}
     set {_uniqueStorage()._scalePriceAdjustInterval = newValue}
@@ -519,6 +563,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `scalePriceAdjustInterval`. Subsequent reads from it will return its default value.
   public mutating func clearScalePriceAdjustInterval() {_uniqueStorage()._scalePriceAdjustInterval = nil}
 
+  /// Specifies the offset when to adjust profit. For extended scale orders.
   public var scaleProfitOffset: Double {
     get {_storage._scaleProfitOffset ?? 0}
     set {_uniqueStorage()._scaleProfitOffset = newValue}
@@ -528,6 +573,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `scaleProfitOffset`. Subsequent reads from it will return its default value.
   public mutating func clearScaleProfitOffset() {_uniqueStorage()._scaleProfitOffset = nil}
 
+  /// Restarts the Scale series if the order is cancelled. For extended scale orders.
   public var scaleAutoReset: Bool {
     get {_storage._scaleAutoReset ?? false}
     set {_uniqueStorage()._scaleAutoReset = newValue}
@@ -537,6 +583,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `scaleAutoReset`. Subsequent reads from it will return its default value.
   public mutating func clearScaleAutoReset() {_uniqueStorage()._scaleAutoReset = nil}
 
+  /// The initial position of the Scale order. For extended scale orders.
   public var scaleInitPosition: Int32 {
     get {_storage._scaleInitPosition ?? 0}
     set {_uniqueStorage()._scaleInitPosition = newValue}
@@ -546,6 +593,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `scaleInitPosition`. Subsequent reads from it will return its default value.
   public mutating func clearScaleInitPosition() {_uniqueStorage()._scaleInitPosition = nil}
 
+  /// Specifies the initial quantity to be filled. For extended scale orders.
   public var scaleInitFillQty: Int32 {
     get {_storage._scaleInitFillQty ?? 0}
     set {_uniqueStorage()._scaleInitFillQty = newValue}
@@ -555,6 +603,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `scaleInitFillQty`. Subsequent reads from it will return its default value.
   public mutating func clearScaleInitFillQty() {_uniqueStorage()._scaleInitFillQty = nil}
 
+  /// Defines the random percent by which to adjust the position. For extended scale orders.
   public var scaleRandomPercent: Bool {
     get {_storage._scaleRandomPercent ?? false}
     set {_uniqueStorage()._scaleRandomPercent = newValue}
@@ -564,6 +613,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `scaleRandomPercent`. Subsequent reads from it will return its default value.
   public mutating func clearScaleRandomPercent() {_uniqueStorage()._scaleRandomPercent = nil}
 
+  /// The list of scale orders. Used for scale orders.
   public var scaleTable: String {
     get {_storage._scaleTable ?? String()}
     set {_uniqueStorage()._scaleTable = newValue}
@@ -573,7 +623,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `scaleTable`. Subsequent reads from it will return its default value.
   public mutating func clearScaleTable() {_uniqueStorage()._scaleTable = nil}
 
-  /// hedge orders
+  /// For hedge orders. Possible values include: D – Delta B – Beta F – FX P – Pair.
   public var hedgeType: String {
     get {_storage._hedgeType ?? String()}
     set {_uniqueStorage()._hedgeType = newValue}
@@ -583,6 +633,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `hedgeType`. Subsequent reads from it will return its default value.
   public mutating func clearHedgeType() {_uniqueStorage()._hedgeType = nil}
 
+  /// For hedge orders. Beta x for Beta hedge orders.
   public var hedgeParam: String {
     get {_storage._hedgeParam ?? String()}
     set {_uniqueStorage()._hedgeParam = newValue}
@@ -592,7 +643,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `hedgeParam`. Subsequent reads from it will return its default value.
   public mutating func clearHedgeParam() {_uniqueStorage()._hedgeParam = nil}
 
-  /// algo orders
+  /// The algorithm strategy. ArrivalPx – Arrival Price DarkIce – Dark Ice PctVol – Percentage of Volume Twap – TWAP (Time Weighted Average Price) Vwap – VWAP (Volume Weighted Average Price).
   public var algoStrategy: String {
     get {_storage._algoStrategy ?? String()}
     set {_uniqueStorage()._algoStrategy = newValue}
@@ -602,11 +653,13 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `algoStrategy`. Subsequent reads from it will return its default value.
   public mutating func clearAlgoStrategy() {_uniqueStorage()._algoStrategy = nil}
 
+  /// The list of parameters for the IB algorithm.
   public var algoParams: Dictionary<String,String> {
     get {_storage._algoParams}
     set {_uniqueStorage()._algoParams = newValue}
   }
 
+  /// Identifies orders generated by algorithmic trading.
   public var algoID: String {
     get {_storage._algoID ?? String()}
     set {_uniqueStorage()._algoID = newValue}
@@ -616,13 +669,13 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `algoID`. Subsequent reads from it will return its default value.
   public mutating func clearAlgoID() {_uniqueStorage()._algoID = nil}
 
-  /// combo orders
+  /// Hash map to define how the combination of orders should route. 
   public var smartComboRoutingParams: Dictionary<String,String> {
     get {_storage._smartComboRoutingParams}
     set {_uniqueStorage()._smartComboRoutingParams = newValue}
   }
 
-  /// processing control
+  /// Allows to retrieve the commissions and margin information without submitting an order.
   public var whatIf: Bool {
     get {_storage._whatIf ?? false}
     set {_uniqueStorage()._whatIf = newValue}
@@ -632,6 +685,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `whatIf`. Subsequent reads from it will return its default value.
   public mutating func clearWhatIf() {_uniqueStorage()._whatIf = nil}
 
+  /// Specifies whether the order will be transmitted by TWS. If set to false, the order will be created at TWS but will not be sent. Users implementing directly from Protobuf should be aware that Transmit should be implicitly set to 'true' when placing orders to transmit an order.
   public var transmit: Bool {
     get {_storage._transmit ?? false}
     set {_uniqueStorage()._transmit = newValue}
@@ -641,6 +695,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `transmit`. Subsequent reads from it will return its default value.
   public mutating func clearTransmit() {_uniqueStorage()._transmit = nil}
 
+  /// Overrides TWS price constraints. Precautionary constraints are defined on the TWS Presets page.
   public var overridePercentageConstraints: Bool {
     get {_storage._overridePercentageConstraints ?? false}
     set {_uniqueStorage()._overridePercentageConstraints = newValue}
@@ -650,7 +705,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `overridePercentageConstraints`. Subsequent reads from it will return its default value.
   public mutating func clearOverridePercentageConstraints() {_uniqueStorage()._overridePercentageConstraints = nil}
 
-  /// Institutional orders only
+  /// For institutional customers only. Valid values are O (open) and C (close). Available for institutional clients to determine if this order is to open or close a position. When Action = "BUY" and OpenClose = "O" this will open a new position. When Action = "BUY" and OpenClose = "C" this will close and existing short position.
   public var openClose: String {
     get {_storage._openClose ?? String()}
     set {_uniqueStorage()._openClose = newValue}
@@ -660,6 +715,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `openClose`. Subsequent reads from it will return its default value.
   public mutating func clearOpenClose() {_uniqueStorage()._openClose = nil}
 
+  /// The order's origin. Same as TWS "Origin" column. Identifies the type of customer from which the order originated. Valid values are:0 – Customer 1 – Firm.
   public var origin: Int32 {
     get {_storage._origin ?? 0}
     set {_uniqueStorage()._origin = newValue}
@@ -669,6 +725,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `origin`. Subsequent reads from it will return its default value.
   public mutating func clearOrigin() {_uniqueStorage()._origin = nil}
 
+  /// For institutions only. Valid values are: 1 – Broker holds shares 2 – Shares come from elsewhere.
   public var shortSaleSlot: Int32 {
     get {_storage._shortSaleSlot ?? 0}
     set {_uniqueStorage()._shortSaleSlot = newValue}
@@ -678,6 +735,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `shortSaleSlot`. Subsequent reads from it will return its default value.
   public mutating func clearShortSaleSlot() {_uniqueStorage()._shortSaleSlot = nil}
 
+  /// For institutions only. Indicates the location where the shares to short come from. Used only when short sale slot is set to 2 (which means that the shares to short are held elsewhere and not with IB).
   public var designatedLocation: String {
     get {_storage._designatedLocation ?? String()}
     set {_uniqueStorage()._designatedLocation = newValue}
@@ -687,6 +745,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `designatedLocation`. Subsequent reads from it will return its default value.
   public mutating func clearDesignatedLocation() {_uniqueStorage()._designatedLocation = nil}
 
+  /// Only available with IB Execution-Only accounts with applicable securities. Mark order as exempt from short sale uptick rule.
   public var exemptCode: Int32 {
     get {_storage._exemptCode ?? 0}
     set {_uniqueStorage()._exemptCode = newValue}
@@ -696,6 +755,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `exemptCode`. Subsequent reads from it will return its default value.
   public mutating func clearExemptCode() {_uniqueStorage()._exemptCode = nil}
 
+  /// Indicates the firm which will settle the Delta Neutral trade. Institutions only.
   public var deltaNeutralSettlingFirm: String {
     get {_storage._deltaNeutralSettlingFirm ?? String()}
     set {_uniqueStorage()._deltaNeutralSettlingFirm = newValue}
@@ -705,6 +765,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `deltaNeutralSettlingFirm`. Subsequent reads from it will return its default value.
   public mutating func clearDeltaNeutralSettlingFirm() {_uniqueStorage()._deltaNeutralSettlingFirm = nil}
 
+  /// Specifies the beneficiary of the Delta Neutral order.
   public var deltaNeutralClearingAccount: String {
     get {_storage._deltaNeutralClearingAccount ?? String()}
     set {_uniqueStorage()._deltaNeutralClearingAccount = newValue}
@@ -714,6 +775,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `deltaNeutralClearingAccount`. Subsequent reads from it will return its default value.
   public mutating func clearDeltaNeutralClearingAccount() {_uniqueStorage()._deltaNeutralClearingAccount = nil}
 
+  /// Specifies where the clients want their shares to be cleared at. Must be specified by execution-only clients. Valid values are: IB.
   public var deltaNeutralClearingIntent: String {
     get {_storage._deltaNeutralClearingIntent ?? String()}
     set {_uniqueStorage()._deltaNeutralClearingIntent = newValue}
@@ -723,7 +785,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `deltaNeutralClearingIntent`. Subsequent reads from it will return its default value.
   public mutating func clearDeltaNeutralClearingIntent() {_uniqueStorage()._deltaNeutralClearingIntent = nil}
 
-  /// SMART routing only
+  /// The amount off the limit price allowed for discretionary orders.
   public var discretionaryAmt: Double {
     get {_storage._discretionaryAmt ?? 0}
     set {_uniqueStorage()._discretionaryAmt = newValue}
@@ -733,6 +795,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `discretionaryAmt`. Subsequent reads from it will return its default value.
   public mutating func clearDiscretionaryAmt() {_uniqueStorage()._discretionaryAmt = nil}
 
+  /// Use to opt out of default SmartRouting for orders routed directly to ASX. This attribute defaults to false unless explicitly set to true. 
   public var optOutSmartRouting: Bool {
     get {_storage._optOutSmartRouting ?? false}
     set {_uniqueStorage()._optOutSmartRouting = newValue}
@@ -742,7 +805,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `optOutSmartRouting`. Subsequent reads from it will return its default value.
   public mutating func clearOptOutSmartRouting() {_uniqueStorage()._optOutSmartRouting = nil}
 
-  /// BOX ORDERS ONLY
+  /// The auction's starting price. For BOX orders only.
   public var startingPrice: Double {
     get {_storage._startingPrice ?? 0}
     set {_uniqueStorage()._startingPrice = newValue}
@@ -752,6 +815,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `startingPrice`. Subsequent reads from it will return its default value.
   public mutating func clearStartingPrice() {_uniqueStorage()._startingPrice = nil}
 
+  /// The stock's reference price. The reference price is used for VOL orders to compute the limit price sent to an exchange (whether or not Continuous Update is selected).
   public var stockRefPrice: Double {
     get {_storage._stockRefPrice ?? 0}
     set {_uniqueStorage()._stockRefPrice = newValue}
@@ -761,6 +825,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `stockRefPrice`. Subsequent reads from it will return its default value.
   public mutating func clearStockRefPrice() {_uniqueStorage()._stockRefPrice = nil}
 
+  /// The stock's Delta. For orders on BOX only.
   public var delta: Double {
     get {_storage._delta ?? 0}
     set {_uniqueStorage()._delta = newValue}
@@ -770,7 +835,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `delta`. Subsequent reads from it will return its default value.
   public mutating func clearDelta() {_uniqueStorage()._delta = nil}
 
-  /// pegged to stock or VOL orders
+  /// The lower value for the acceptable underlying stock price range. For price improvement option orders on BOX and VOL orders with dynamic management.
   public var stockRangeLower: Double {
     get {_storage._stockRangeLower ?? 0}
     set {_uniqueStorage()._stockRangeLower = newValue}
@@ -780,6 +845,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `stockRangeLower`. Subsequent reads from it will return its default value.
   public mutating func clearStockRangeLower() {_uniqueStorage()._stockRangeLower = nil}
 
+  /// The upper value for the acceptable underlying stock price range. For price improvement option orders on BOX and VOL orders with dynamic management.
   public var stockRangeUpper: Double {
     get {_storage._stockRangeUpper ?? 0}
     set {_uniqueStorage()._stockRangeUpper = newValue}
@@ -789,7 +855,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `stockRangeUpper`. Subsequent reads from it will return its default value.
   public mutating func clearStockRangeUpper() {_uniqueStorage()._stockRangeUpper = nil}
 
-  /// Not Held
+  /// Orders routed to IBDARK are tagged as "post only" and are held in IB's order book.
   public var notHeld: Bool {
     get {_storage._notHeld ?? false}
     set {_uniqueStorage()._notHeld = newValue}
@@ -799,13 +865,13 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `notHeld`. Subsequent reads from it will return its default value.
   public mutating func clearNotHeld() {_uniqueStorage()._notHeld = nil}
 
-  /// order misc options
+  /// For internal use only. Use the default value XYZ.
   public var orderMiscOptions: Dictionary<String,String> {
     get {_storage._orderMiscOptions}
     set {_uniqueStorage()._orderMiscOptions = newValue}
   }
 
-  ///order algo id
+  /// The Solicited field should be used for orders initiated or recommended by the broker or adviser that were approved by the client (by phone, email, chat, verbally, etc.) prior to entry. Please note that orders that the adviser or broker placed without specifically discussing with the client are discretionary orders, not solicited.
   public var solicited: Bool {
     get {_storage._solicited ?? false}
     set {_uniqueStorage()._solicited = newValue}
@@ -815,6 +881,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `solicited`. Subsequent reads from it will return its default value.
   public mutating func clearSolicited() {_uniqueStorage()._solicited = nil}
 
+  /// Randomizes the order's size. Only for Volatility and Pegged to Volatility orders.
   public var randomizeSize: Bool {
     get {_storage._randomizeSize ?? false}
     set {_uniqueStorage()._randomizeSize = newValue}
@@ -824,6 +891,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `randomizeSize`. Subsequent reads from it will return its default value.
   public mutating func clearRandomizeSize() {_uniqueStorage()._randomizeSize = nil}
 
+  /// Randomizes the order's price. Only for Volatility and Pegged to Volatility orders.
   public var randomizePrice: Bool {
     get {_storage._randomizePrice ?? false}
     set {_uniqueStorage()._randomizePrice = newValue}
@@ -833,7 +901,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `randomizePrice`. Subsequent reads from it will return its default value.
   public mutating func clearRandomizePrice() {_uniqueStorage()._randomizePrice = nil}
 
-  /// PEG2BENCH fields
+  /// Pegged-to-benchmark orders: this attribute will contain the conId of the contract against which the order will be pegged.
   public var referenceContractID: Int32 {
     get {_storage._referenceContractID ?? 0}
     set {_uniqueStorage()._referenceContractID = newValue}
@@ -843,6 +911,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `referenceContractID`. Subsequent reads from it will return its default value.
   public mutating func clearReferenceContractID() {_uniqueStorage()._referenceContractID = nil}
 
+  /// Pegged-to-benchmark orders: amount by which the order's pegged price should move.
   public var peggedChangeAmount: Double {
     get {_storage._peggedChangeAmount ?? 0}
     set {_uniqueStorage()._peggedChangeAmount = newValue}
@@ -852,6 +921,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `peggedChangeAmount`. Subsequent reads from it will return its default value.
   public mutating func clearPeggedChangeAmount() {_uniqueStorage()._peggedChangeAmount = nil}
 
+  /// Pegged-to-benchmark orders: indicates whether the order's pegged price should increase or decreases.
   public var isPeggedChangeAmountDecrease: Bool {
     get {_storage._isPeggedChangeAmountDecrease ?? false}
     set {_uniqueStorage()._isPeggedChangeAmountDecrease = newValue}
@@ -861,6 +931,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `isPeggedChangeAmountDecrease`. Subsequent reads from it will return its default value.
   public mutating func clearIsPeggedChangeAmountDecrease() {_uniqueStorage()._isPeggedChangeAmountDecrease = nil}
 
+  /// Pegged-to-benchmark orders: the amount the reference contract needs to move to adjust the pegged order.
   public var referenceChangeAmount: Double {
     get {_storage._referenceChangeAmount ?? 0}
     set {_uniqueStorage()._referenceChangeAmount = newValue}
@@ -870,6 +941,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `referenceChangeAmount`. Subsequent reads from it will return its default value.
   public mutating func clearReferenceChangeAmount() {_uniqueStorage()._referenceChangeAmount = nil}
 
+  /// Pegged-to-benchmark orders: the exchange identifer for the contract pegged to.
   public var referenceExchangeID: String {
     get {_storage._referenceExchangeID ?? String()}
     set {_uniqueStorage()._referenceExchangeID = newValue}
@@ -879,6 +951,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `referenceExchangeID`. Subsequent reads from it will return its default value.
   public mutating func clearReferenceExchangeID() {_uniqueStorage()._referenceExchangeID = nil}
 
+  /// Adjusted Stop orders: the parent order will be adjusted to the given type when the adjusted trigger price is penetrated.
   public var adjustedOrderType: String {
     get {_storage._adjustedOrderType ?? String()}
     set {_uniqueStorage()._adjustedOrderType = newValue}
@@ -888,6 +961,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `adjustedOrderType`. Subsequent reads from it will return its default value.
   public mutating func clearAdjustedOrderType() {_uniqueStorage()._adjustedOrderType = nil}
 
+  /// Adjusted Stop orders: specifies the trigger price to execute.
   public var triggerPrice: Double {
     get {_storage._triggerPrice ?? 0}
     set {_uniqueStorage()._triggerPrice = newValue}
@@ -897,6 +971,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `triggerPrice`. Subsequent reads from it will return its default value.
   public mutating func clearTriggerPrice() {_uniqueStorage()._triggerPrice = nil}
 
+  /// Adjusted Stop orders: specifies the stop price of the adjusted (STP) parent.
   public var adjustedStopPrice: Double {
     get {_storage._adjustedStopPrice ?? 0}
     set {_uniqueStorage()._adjustedStopPrice = newValue}
@@ -906,6 +981,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `adjustedStopPrice`. Subsequent reads from it will return its default value.
   public mutating func clearAdjustedStopPrice() {_uniqueStorage()._adjustedStopPrice = nil}
 
+  /// Adjusted Stop orders: specifies the stop limit price of the adjusted (STPL LMT) parent.
   public var adjustedStopLimitPrice: Double {
     get {_storage._adjustedStopLimitPrice ?? 0}
     set {_uniqueStorage()._adjustedStopLimitPrice = newValue}
@@ -915,6 +991,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `adjustedStopLimitPrice`. Subsequent reads from it will return its default value.
   public mutating func clearAdjustedStopLimitPrice() {_uniqueStorage()._adjustedStopLimitPrice = nil}
 
+  /// Adjusted Stop orders: specifies the trailing amount of the adjusted (TRAIL) parent.
   public var adjustedTrailingAmount: Double {
     get {_storage._adjustedTrailingAmount ?? 0}
     set {_uniqueStorage()._adjustedTrailingAmount = newValue}
@@ -924,6 +1001,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `adjustedTrailingAmount`. Subsequent reads from it will return its default value.
   public mutating func clearAdjustedTrailingAmount() {_uniqueStorage()._adjustedTrailingAmount = nil}
 
+  /// Adjusted Stop orders: specifies where the trailing unit is an amount (set to 0) or a percentage (set to 1).
   public var adjustableTrailingUnit: Int32 {
     get {_storage._adjustableTrailingUnit ?? 0}
     set {_uniqueStorage()._adjustableTrailingUnit = newValue}
@@ -933,6 +1011,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `adjustableTrailingUnit`. Subsequent reads from it will return its default value.
   public mutating func clearAdjustableTrailingUnit() {_uniqueStorage()._adjustableTrailingUnit = nil}
 
+  /// Adjusted Stop orders: specifies the price offset for the stop to move in increments.
   public var lmtPriceOffset: Double {
     get {_storage._lmtPriceOffset ?? 0}
     set {_uniqueStorage()._lmtPriceOffset = newValue}
@@ -942,11 +1021,13 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `lmtPriceOffset`. Subsequent reads from it will return its default value.
   public mutating func clearLmtPriceOffset() {_uniqueStorage()._lmtPriceOffset = nil}
 
+  /// Conditions determining when the order will be activated or canceled.
   public var conditions: [IBPBOrderCondition] {
     get {_storage._conditions}
     set {_uniqueStorage()._conditions = newValue}
   }
 
+  /// Conditions can determine if an order should become active or canceled.
   public var conditionsCancelOrder: Bool {
     get {_storage._conditionsCancelOrder ?? false}
     set {_uniqueStorage()._conditionsCancelOrder = newValue}
@@ -956,6 +1037,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `conditionsCancelOrder`. Subsequent reads from it will return its default value.
   public mutating func clearConditionsCancelOrder() {_uniqueStorage()._conditionsCancelOrder = nil}
 
+  /// Indicates whether or not conditions will also be valid outside Regular Trading Hours.
   public var conditionsIgnoreRth: Bool {
     get {_storage._conditionsIgnoreRth ?? false}
     set {_uniqueStorage()._conditionsIgnoreRth = newValue}
@@ -965,7 +1047,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `conditionsIgnoreRth`. Subsequent reads from it will return its default value.
   public mutating func clearConditionsIgnoreRth() {_uniqueStorage()._conditionsIgnoreRth = nil}
 
-  /// models
+  /// Financial advisor model portfolio code identifier. Individual accounts should pass an empty string.
   public var modelCode: String {
     get {_storage._modelCode ?? String()}
     set {_uniqueStorage()._modelCode = newValue}
@@ -975,6 +1057,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `modelCode`. Subsequent reads from it will return its default value.
   public mutating func clearModelCode() {_uniqueStorage()._modelCode = nil}
 
+  /// Following CME Rule 576, the ExtOperator field will signify if the unique API operator at the time of trading for order management.
   public var extOperator: String {
     get {_storage._extOperator ?? String()}
     set {_uniqueStorage()._extOperator = newValue}
@@ -993,7 +1076,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `softDollarTier`. Subsequent reads from it will return its default value.
   public mutating func clearSoftDollarTier() {_uniqueStorage()._softDollarTier = nil}
 
-  /// native cash quantity
+  /// The native cash quantity.
   public var cashQty: Double {
     get {_storage._cashQty ?? 0}
     set {_uniqueStorage()._cashQty = newValue}
@@ -1003,6 +1086,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `cashQty`. Subsequent reads from it will return its default value.
   public mutating func clearCashQty() {_uniqueStorage()._cashQty = nil}
 
+  /// Identifies a person as the responsible party for investment decisions within the firm. Orders covered by MiFID 2 (Markets in Financial Instruments Directive 2) must include either Mifid2DecisionMaker or Mifid2DecisionAlgo field (but not both).
   public var mifid2DecisionMaker: String {
     get {_storage._mifid2DecisionMaker ?? String()}
     set {_uniqueStorage()._mifid2DecisionMaker = newValue}
@@ -1012,6 +1096,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `mifid2DecisionMaker`. Subsequent reads from it will return its default value.
   public mutating func clearMifid2DecisionMaker() {_uniqueStorage()._mifid2DecisionMaker = nil}
 
+  /// Identifies the algorithm responsible for investment decisions within the firm. Orders covered under MiFID 2 must include either Mifid2DecisionMaker or Mifid2DecisionAlgo.
   public var mifid2DecisionAlgo: String {
     get {_storage._mifid2DecisionAlgo ?? String()}
     set {_uniqueStorage()._mifid2DecisionAlgo = newValue}
@@ -1021,6 +1106,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `mifid2DecisionAlgo`. Subsequent reads from it will return its default value.
   public mutating func clearMifid2DecisionAlgo() {_uniqueStorage()._mifid2DecisionAlgo = nil}
 
+  /// For MiFID 2 reporting; identifies a person as the responsible party for the execution of a transaction within the firm. 
   public var mifid2ExecutionTrader: String {
     get {_storage._mifid2ExecutionTrader ?? String()}
     set {_uniqueStorage()._mifid2ExecutionTrader = newValue}
@@ -1030,6 +1116,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `mifid2ExecutionTrader`. Subsequent reads from it will return its default value.
   public mutating func clearMifid2ExecutionTrader() {_uniqueStorage()._mifid2ExecutionTrader = nil}
 
+  /// For MiFID 2 reporting; identifies the algorithm responsible for the execution of a transaction within the firm.
   public var mifid2ExecutionAlgo: String {
     get {_storage._mifid2ExecutionAlgo ?? String()}
     set {_uniqueStorage()._mifid2ExecutionAlgo = newValue}
@@ -1039,7 +1126,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `mifid2ExecutionAlgo`. Subsequent reads from it will return its default value.
   public mutating func clearMifid2ExecutionAlgo() {_uniqueStorage()._mifid2ExecutionAlgo = nil}
 
-  /// don't use auto price for hedge
+  /// Don't use automatic pricing for hedge orders.
   public var dontUseAutoPriceForHedge: Bool {
     get {_storage._dontUseAutoPriceForHedge ?? false}
     set {_uniqueStorage()._dontUseAutoPriceForHedge = newValue}
@@ -1049,6 +1136,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `dontUseAutoPriceForHedge`. Subsequent reads from it will return its default value.
   public mutating func clearDontUseAutoPriceForHedge() {_uniqueStorage()._dontUseAutoPriceForHedge = nil}
 
+  /// Set to true to create tickets from API orders when TWS is used as an OMS.
   public var isOmsContainer: Bool {
     get {_storage._isOmsContainer ?? false}
     set {_uniqueStorage()._isOmsContainer = newValue}
@@ -1058,6 +1146,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `isOmsContainer`. Subsequent reads from it will return its default value.
   public mutating func clearIsOmsContainer() {_uniqueStorage()._isOmsContainer = nil}
 
+  /// Set to true to convert order of type 'Primary Peg' to 'D-Peg'.
   public var discretionaryUpToLimitPrice: Bool {
     get {_storage._discretionaryUpToLimitPrice ?? false}
     set {_uniqueStorage()._discretionaryUpToLimitPrice = newValue}
@@ -1067,6 +1156,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `discretionaryUpToLimitPrice`. Subsequent reads from it will return its default value.
   public mutating func clearDiscretionaryUpToLimitPrice() {_uniqueStorage()._discretionaryUpToLimitPrice = nil}
 
+  /// Specifies the date to auto cancel the order.
   public var autoCancelDate: String {
     get {_storage._autoCancelDate ?? String()}
     set {_uniqueStorage()._autoCancelDate = newValue}
@@ -1076,6 +1166,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `autoCancelDate`. Subsequent reads from it will return its default value.
   public mutating func clearAutoCancelDate() {_uniqueStorage()._autoCancelDate = nil}
 
+  /// Specifies the initial order quantity to be filled.
   public var filledQuantity: String {
     get {_storage._filledQuantity ?? String()}
     set {_uniqueStorage()._filledQuantity = newValue}
@@ -1085,6 +1176,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `filledQuantity`. Subsequent reads from it will return its default value.
   public mutating func clearFilledQuantity() {_uniqueStorage()._filledQuantity = nil}
 
+  /// Identifies the reference future conId.
   public var refFuturesConID: Int32 {
     get {_storage._refFuturesConID ?? 0}
     set {_uniqueStorage()._refFuturesConID = newValue}
@@ -1094,6 +1186,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `refFuturesConID`. Subsequent reads from it will return its default value.
   public mutating func clearRefFuturesConID() {_uniqueStorage()._refFuturesConID = nil}
 
+  /// Cancels the parent order if child order was cancelled.
   public var autoCancelParent: Bool {
     get {_storage._autoCancelParent ?? false}
     set {_uniqueStorage()._autoCancelParent = newValue}
@@ -1103,6 +1196,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `autoCancelParent`. Subsequent reads from it will return its default value.
   public mutating func clearAutoCancelParent() {_uniqueStorage()._autoCancelParent = nil}
 
+  /// Identifies the Shareholder.
   public var shareholder: String {
     get {_storage._shareholder ?? String()}
     set {_uniqueStorage()._shareholder = newValue}
@@ -1112,6 +1206,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `shareholder`. Subsequent reads from it will return its default value.
   public mutating func clearShareholder() {_uniqueStorage()._shareholder = nil}
 
+  /// Used to specify "imbalance only open orders" or "imbalance only closing orders".
   public var imbalanceOnly: Bool {
     get {_storage._imbalanceOnly ?? false}
     set {_uniqueStorage()._imbalanceOnly = newValue}
@@ -1121,6 +1216,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `imbalanceOnly`. Subsequent reads from it will return its default value.
   public mutating func clearImbalanceOnly() {_uniqueStorage()._imbalanceOnly = nil}
 
+  /// Routes market order to Best Bid Offer.
   public var routeMarketableToBbo: Int32 {
     get {_storage._routeMarketableToBbo ?? 0}
     set {_uniqueStorage()._routeMarketableToBbo = newValue}
@@ -1130,6 +1226,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `routeMarketableToBbo`. Subsequent reads from it will return its default value.
   public mutating func clearRouteMarketableToBbo() {_uniqueStorage()._routeMarketableToBbo = nil}
 
+  /// Parent's permanent order Id.
   public var parentPermID: Int64 {
     get {_storage._parentPermID ?? 0}
     set {_uniqueStorage()._parentPermID = newValue}
@@ -1139,6 +1236,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `parentPermID`. Subsequent reads from it will return its default value.
   public mutating func clearParentPermID() {_uniqueStorage()._parentPermID = nil}
 
+  /// Specifies wether to use Price Management Algo. CTCI users only.
   public var usePriceMgmtAlgo: Int32 {
     get {_storage._usePriceMgmtAlgo ?? 0}
     set {_uniqueStorage()._usePriceMgmtAlgo = newValue}
@@ -1148,6 +1246,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `usePriceMgmtAlgo`. Subsequent reads from it will return its default value.
   public mutating func clearUsePriceMgmtAlgo() {_uniqueStorage()._usePriceMgmtAlgo = nil}
 
+  /// Specifies the number of seconds the order should remain active. For GTD orders only. Users that would prefer to specify an exact date should user the "GoodTillDate" parameter instead. Both values cannot be specified at the same time.
   public var duration: Int32 {
     get {_storage._duration ?? 0}
     set {_uniqueStorage()._duration = newValue}
@@ -1157,6 +1256,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `duration`. Subsequent reads from it will return its default value.
   public mutating func clearDuration() {_uniqueStorage()._duration = nil}
 
+  /// List your order on the IBKR Alternative Trading System.
   public var postToAts: Int32 {
     get {_storage._postToAts ?? 0}
     set {_uniqueStorage()._postToAts = newValue}
@@ -1166,6 +1266,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `postToAts`. Subsequent reads from it will return its default value.
   public mutating func clearPostToAts() {_uniqueStorage()._postToAts = nil}
 
+  /// Accepts a string with parameters obtained from advancedOrderRejectJson.
   public var advancedErrorOverride: String {
     get {_storage._advancedErrorOverride ?? String()}
     set {_uniqueStorage()._advancedErrorOverride = newValue}
@@ -1175,6 +1276,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `advancedErrorOverride`. Subsequent reads from it will return its default value.
   public mutating func clearAdvancedErrorOverride() {_uniqueStorage()._advancedErrorOverride = nil}
 
+  /// Used by brokers and advisors when manually entering an order request. Format should be "YYYYMMDD-HH:mm:ss" using UTC as the timezone value.
   public var manualOrderTime: String {
     get {_storage._manualOrderTime ?? String()}
     set {_uniqueStorage()._manualOrderTime = newValue}
@@ -1184,6 +1286,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `manualOrderTime`. Subsequent reads from it will return its default value.
   public mutating func clearManualOrderTime() {_uniqueStorage()._manualOrderTime = nil}
 
+  /// Defines the minimum trade quantity to fill. For IBKRATS orders.
   public var minTradeQty: Int32 {
     get {_storage._minTradeQty ?? 0}
     set {_uniqueStorage()._minTradeQty = newValue}
@@ -1193,6 +1296,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `minTradeQty`. Subsequent reads from it will return its default value.
   public mutating func clearMinTradeQty() {_uniqueStorage()._minTradeQty = nil}
 
+  /// Defines the minimum size to compete. For IBKRATS orders.
   public var minCompeteSize: Int32 {
     get {_storage._minCompeteSize ?? 0}
     set {_uniqueStorage()._minCompeteSize = newValue}
@@ -1202,6 +1306,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `minCompeteSize`. Subsequent reads from it will return its default value.
   public mutating func clearMinCompeteSize() {_uniqueStorage()._minCompeteSize = nil}
 
+  /// Specifies the offset Off The Midpoint that will be applied to the order. For IBKRATS orders.
   public var competeAgainstBestOffset: Double {
     get {_storage._competeAgainstBestOffset ?? 0}
     set {_uniqueStorage()._competeAgainstBestOffset = newValue}
@@ -1211,6 +1316,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `competeAgainstBestOffset`. Subsequent reads from it will return its default value.
   public mutating func clearCompeteAgainstBestOffset() {_uniqueStorage()._competeAgainstBestOffset = nil}
 
+  /// This offset is applied when the spread is an even number of cents wide. This offset must be in whole-penny increments or zero. For IBKRATS orders.
   public var midOffsetAtWhole: Double {
     get {_storage._midOffsetAtWhole ?? 0}
     set {_uniqueStorage()._midOffsetAtWhole = newValue}
@@ -1220,6 +1326,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `midOffsetAtWhole`. Subsequent reads from it will return its default value.
   public mutating func clearMidOffsetAtWhole() {_uniqueStorage()._midOffsetAtWhole = nil}
 
+  /// This offset is applied when the spread is an odd number of cents wide. This offset must be in half-penny increments. For IBKRATS orders.
   public var midOffsetAtHalf: Double {
     get {_storage._midOffsetAtHalf ?? 0}
     set {_uniqueStorage()._midOffsetAtHalf = newValue}
@@ -1229,6 +1336,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `midOffsetAtHalf`. Subsequent reads from it will return its default value.
   public mutating func clearMidOffsetAtHalf() {_uniqueStorage()._midOffsetAtHalf = nil}
 
+  /// Required for Nondisclosed Omnibus Accounts. A unique identifier for each account within the Omnibus structure to signify the account holder being traded. Best practice (Not Required): clients should look to hash this value, using something along the lines of 5 digits of SHA1 of the account number. This should not be implemented for non-omnibus accounts.
   public var customerAccount: String {
     get {_storage._customerAccount ?? String()}
     set {_uniqueStorage()._customerAccount = newValue}
@@ -1238,6 +1346,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `customerAccount`. Subsequent reads from it will return its default value.
   public mutating func clearCustomerAccount() {_uniqueStorage()._customerAccount = nil}
 
+  /// Identify the order as a full time, professional trader.
   public var professionalCustomer: Bool {
     get {_storage._professionalCustomer ?? false}
     set {_uniqueStorage()._professionalCustomer = newValue}
@@ -1247,6 +1356,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `professionalCustomer`. Subsequent reads from it will return its default value.
   public mutating func clearProfessionalCustomer() {_uniqueStorage()._professionalCustomer = nil}
 
+  /// Defines the interest acrrual of the bond.
   public var bondAccruedInterest: String {
     get {_storage._bondAccruedInterest ?? String()}
     set {_uniqueStorage()._bondAccruedInterest = newValue}
@@ -1256,6 +1366,9 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `bondAccruedInterest`. Subsequent reads from it will return its default value.
   public mutating func clearBondAccruedInterest() {_uniqueStorage()._bondAccruedInterest = nil}
 
+  /// Deprecated, use includeEarly. Specify if the order should be filled during the Extended Trading Hours and Overnight session. False (no Overnight) is set by default.
+  ///
+  /// NOTE: This field was marked as deprecated in the .proto file.
   public var includeOvernight: Bool {
     get {_storage._includeOvernight ?? false}
     set {_uniqueStorage()._includeOvernight = newValue}
@@ -1265,6 +1378,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `includeOvernight`. Subsequent reads from it will return its default value.
   public mutating func clearIncludeOvernight() {_uniqueStorage()._includeOvernight = nil}
 
+  /// Following CME Rule 576, the ManualOrderIndicator field will signify if an order is manual (1) or automated (0).
   public var manualOrderIndicator: Int32 {
     get {_storage._manualOrderIndicator ?? 0}
     set {_uniqueStorage()._manualOrderIndicator = newValue}
@@ -1274,6 +1388,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `manualOrderIndicator`. Subsequent reads from it will return its default value.
   public mutating func clearManualOrderIndicator() {_uniqueStorage()._manualOrderIndicator = nil}
 
+  /// Define the user that submitted the order.
   public var submitter: String {
     get {_storage._submitter ?? String()}
     set {_uniqueStorage()._submitter = newValue}
@@ -1283,6 +1398,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `submitter`. Subsequent reads from it will return its default value.
   public mutating func clearSubmitter() {_uniqueStorage()._submitter = nil}
 
+  /// Determines if the order is Active (False) or Deactivated (True). Orders that are deactivated are not submitted and will not execute, though they can be reviewed and transmitted via API, Trader Workstation, or Client Portal. This is unique from the Transmit field as orders submitted as Transmit=False will not leave the current TWS instance, and will be erased upon logout. Deactivated orders will persist internally at Interactive Brokers.
   public var deactivate: Bool {
     get {_storage._deactivate ?? false}
     set {_uniqueStorage()._deactivate = newValue}
@@ -1292,6 +1408,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `deactivate`. Subsequent reads from it will return its default value.
   public mutating func clearDeactivate() {_uniqueStorage()._deactivate = nil}
 
+  /// If set to true, when there is non-displayed liquidity at the same price point, the order price is adjusted low (for a buy) or higher (for a sell) by one penny to avoid taking that liquidity. If the order comes in at a price higher (for a buy) or lower (for a sell) than an order already sitting on the book, it becomes an IOC (immediate-or-cancel) order at the better price.
   public var postOnly: Bool {
     get {_storage._postOnly ?? false}
     set {_uniqueStorage()._postOnly = newValue}
@@ -1301,6 +1418,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `postOnly`. Subsequent reads from it will return its default value.
   public mutating func clearPostOnly() {_uniqueStorage()._postOnly = nil}
 
+  /// Set to true to allow orders to participate in the pre-open session from 4:00 - 9:30 am.
   public var allowPreOpen: Bool {
     get {_storage._allowPreOpen ?? false}
     set {_uniqueStorage()._allowPreOpen = newValue}
@@ -1310,6 +1428,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `allowPreOpen`. Subsequent reads from it will return its default value.
   public mutating func clearAllowPreOpen() {_uniqueStorage()._allowPreOpen = nil}
 
+  /// Set to true ignore the opening auction.
   public var ignoreOpenAuction: Bool {
     get {_storage._ignoreOpenAuction ?? false}
     set {_uniqueStorage()._ignoreOpenAuction = newValue}
@@ -1319,6 +1438,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `ignoreOpenAuction`. Subsequent reads from it will return its default value.
   public mutating func clearIgnoreOpenAuction() {_uniqueStorage()._ignoreOpenAuction = nil}
 
+  /// Set to true to seek a better price than that submitted with the order.
   public var seekPriceImprovement: Int32 {
     get {_storage._seekPriceImprovement ?? 0}
     set {_uniqueStorage()._seekPriceImprovement = newValue}
@@ -1328,6 +1448,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `seekPriceImprovement`. Subsequent reads from it will return its default value.
   public mutating func clearSeekPriceImprovement() {_uniqueStorage()._seekPriceImprovement = nil}
 
+  /// {0: Full order check, 1: Check margin requirements of the order, 2: Internal use only., 3: Projected destination for auto-routing. Internal use only., 4: Disregards trading hours. Internal use only., 7: Records display of Japan mutual fund prospectus. Internal use only., 8: Commission-only calculation. Internal use only. }.
   public var whatIfType: Int32 {
     get {_storage._whatIfType ?? 0}
     set {_uniqueStorage()._whatIfType = newValue}
@@ -1337,7 +1458,7 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   /// Clears the value of `whatIfType`. Subsequent reads from it will return its default value.
   public mutating func clearWhatIfType() {_uniqueStorage()._whatIfType = nil}
 
-  /// hedge orders
+  /// hedgeMaxSize (also referred to as "Max Hedging Size") is a user-supplied parameter that caps the maximum number of shares that can be shorted in a beta hedge child order. It provides an upper bound for risk and credit assessment purposes. Applied only to beta hedge orders (sell side only) for stocks in IB- cleared accounts.
   public var hedgeMaxSize: Int32 {
     get {_storage._hedgeMaxSize ?? 0}
     set {_uniqueStorage()._hedgeMaxSize = newValue}
@@ -1346,6 +1467,38 @@ public nonisolated struct IBPBOrder: @unchecked Sendable {
   public var hasHedgeMaxSize: Bool {_storage._hedgeMaxSize != nil}
   /// Clears the value of `hedgeMaxSize`. Subsequent reads from it will return its default value.
   public mutating func clearHedgeMaxSize() {_uniqueStorage()._hedgeMaxSize = nil}
+
+  /// Deprecated, use conditionsIncludeEarly. Declares that order conditions should be evaluated during the Overnight Trading session.
+  ///
+  /// NOTE: This field was marked as deprecated in the .proto file.
+  public var conditionsIncludeOvernight: Bool {
+    get {_storage._conditionsIncludeOvernight ?? false}
+    set {_uniqueStorage()._conditionsIncludeOvernight = newValue}
+  }
+  /// Returns true if `conditionsIncludeOvernight` has been explicitly set.
+  public var hasConditionsIncludeOvernight: Bool {_storage._conditionsIncludeOvernight != nil}
+  /// Clears the value of `conditionsIncludeOvernight`. Subsequent reads from it will return its default value.
+  public mutating func clearConditionsIncludeOvernight() {_uniqueStorage()._conditionsIncludeOvernight = nil}
+
+  /// Specify if the order should be filled during the Extended Trading Hours and Early Pre-session Trading. False (no Early) is set by default.
+  public var includeEarly: Bool {
+    get {_storage._includeEarly ?? false}
+    set {_uniqueStorage()._includeEarly = newValue}
+  }
+  /// Returns true if `includeEarly` has been explicitly set.
+  public var hasIncludeEarly: Bool {_storage._includeEarly != nil}
+  /// Clears the value of `includeEarly`. Subsequent reads from it will return its default value.
+  public mutating func clearIncludeEarly() {_uniqueStorage()._includeEarly = nil}
+
+  /// Declares that order conditions should be evaluated during the Early Pre-session Trading.
+  public var conditionsIncludeEarly: Bool {
+    get {_storage._conditionsIncludeEarly ?? false}
+    set {_uniqueStorage()._conditionsIncludeEarly = newValue}
+  }
+  /// Returns true if `conditionsIncludeEarly` has been explicitly set.
+  public var hasConditionsIncludeEarly: Bool {_storage._conditionsIncludeEarly != nil}
+  /// Clears the value of `conditionsIncludeEarly`. Subsequent reads from it will return its default value.
+  public mutating func clearConditionsIncludeEarly() {_uniqueStorage()._conditionsIncludeEarly = nil}
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -1360,7 +1513,7 @@ fileprivate nonisolated let _protobuf_package = "protobuf"
 
 nonisolated extension IBPBOrder: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   public static let protoMessageName: String = _protobuf_package + ".Order"
-  public static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}clientId\0\u{1}orderId\0\u{1}permId\0\u{1}parentId\0\u{1}action\0\u{1}totalQuantity\0\u{1}displaySize\0\u{1}orderType\0\u{1}lmtPrice\0\u{1}auxPrice\0\u{1}tif\0\u{1}account\0\u{1}settlingFirm\0\u{1}clearingAccount\0\u{1}clearingIntent\0\u{1}allOrNone\0\u{1}blockOrder\0\u{1}hidden\0\u{1}outsideRth\0\u{1}sweepToFill\0\u{1}percentOffset\0\u{1}trailingPercent\0\u{1}trailStopPrice\0\u{1}minQty\0\u{1}goodAfterTime\0\u{1}goodTillDate\0\u{1}ocaGroup\0\u{1}orderRef\0\u{1}rule80A\0\u{1}ocaType\0\u{1}triggerMethod\0\u{1}activeStartTime\0\u{1}activeStopTime\0\u{1}faGroup\0\u{1}faMethod\0\u{1}faPercentage\0\u{1}volatility\0\u{1}volatilityType\0\u{1}continuousUpdate\0\u{1}referencePriceType\0\u{1}deltaNeutralOrderType\0\u{1}deltaNeutralAuxPrice\0\u{1}deltaNeutralConId\0\u{1}deltaNeutralOpenClose\0\u{1}deltaNeutralShortSale\0\u{1}deltaNeutralShortSaleSlot\0\u{1}deltaNeutralDesignatedLocation\0\u{1}scaleInitLevelSize\0\u{1}scaleSubsLevelSize\0\u{1}scalePriceIncrement\0\u{1}scalePriceAdjustValue\0\u{1}scalePriceAdjustInterval\0\u{1}scaleProfitOffset\0\u{1}scaleAutoReset\0\u{1}scaleInitPosition\0\u{1}scaleInitFillQty\0\u{1}scaleRandomPercent\0\u{1}scaleTable\0\u{1}hedgeType\0\u{1}hedgeParam\0\u{1}algoStrategy\0\u{1}algoParams\0\u{1}algoId\0\u{1}smartComboRoutingParams\0\u{1}whatIf\0\u{1}transmit\0\u{1}overridePercentageConstraints\0\u{1}openClose\0\u{1}origin\0\u{1}shortSaleSlot\0\u{1}designatedLocation\0\u{1}exemptCode\0\u{1}deltaNeutralSettlingFirm\0\u{1}deltaNeutralClearingAccount\0\u{1}deltaNeutralClearingIntent\0\u{1}discretionaryAmt\0\u{1}optOutSmartRouting\0\u{1}startingPrice\0\u{1}stockRefPrice\0\u{1}delta\0\u{1}stockRangeLower\0\u{1}stockRangeUpper\0\u{1}notHeld\0\u{1}orderMiscOptions\0\u{1}solicited\0\u{1}randomizeSize\0\u{1}randomizePrice\0\u{1}referenceContractId\0\u{1}peggedChangeAmount\0\u{1}isPeggedChangeAmountDecrease\0\u{1}referenceChangeAmount\0\u{1}referenceExchangeId\0\u{1}adjustedOrderType\0\u{1}triggerPrice\0\u{1}adjustedStopPrice\0\u{1}adjustedStopLimitPrice\0\u{1}adjustedTrailingAmount\0\u{1}adjustableTrailingUnit\0\u{1}lmtPriceOffset\0\u{1}conditions\0\u{1}conditionsCancelOrder\0\u{1}conditionsIgnoreRth\0\u{1}modelCode\0\u{1}extOperator\0\u{1}softDollarTier\0\u{1}cashQty\0\u{1}mifid2DecisionMaker\0\u{1}mifid2DecisionAlgo\0\u{1}mifid2ExecutionTrader\0\u{1}mifid2ExecutionAlgo\0\u{1}dontUseAutoPriceForHedge\0\u{1}isOmsContainer\0\u{1}discretionaryUpToLimitPrice\0\u{1}autoCancelDate\0\u{1}filledQuantity\0\u{1}refFuturesConId\0\u{1}autoCancelParent\0\u{1}shareholder\0\u{1}imbalanceOnly\0\u{1}routeMarketableToBbo\0\u{1}parentPermId\0\u{1}usePriceMgmtAlgo\0\u{1}duration\0\u{1}postToAts\0\u{1}advancedErrorOverride\0\u{1}manualOrderTime\0\u{1}minTradeQty\0\u{1}minCompeteSize\0\u{1}competeAgainstBestOffset\0\u{1}midOffsetAtWhole\0\u{1}midOffsetAtHalf\0\u{1}customerAccount\0\u{1}professionalCustomer\0\u{1}bondAccruedInterest\0\u{1}includeOvernight\0\u{1}manualOrderIndicator\0\u{1}submitter\0\u{1}deactivate\0\u{1}postOnly\0\u{1}allowPreOpen\0\u{1}ignoreOpenAuction\0\u{1}seekPriceImprovement\0\u{1}whatIfType\0\u{1}hedgeMaxSize\0")
+  public static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}clientId\0\u{1}orderId\0\u{1}permId\0\u{1}parentId\0\u{1}action\0\u{1}totalQuantity\0\u{1}displaySize\0\u{1}orderType\0\u{1}lmtPrice\0\u{1}auxPrice\0\u{1}tif\0\u{1}account\0\u{1}settlingFirm\0\u{1}clearingAccount\0\u{1}clearingIntent\0\u{1}allOrNone\0\u{1}blockOrder\0\u{1}hidden\0\u{1}outsideRth\0\u{1}sweepToFill\0\u{1}percentOffset\0\u{1}trailingPercent\0\u{1}trailStopPrice\0\u{1}minQty\0\u{1}goodAfterTime\0\u{1}goodTillDate\0\u{1}ocaGroup\0\u{1}orderRef\0\u{1}rule80A\0\u{1}ocaType\0\u{1}triggerMethod\0\u{1}activeStartTime\0\u{1}activeStopTime\0\u{1}faGroup\0\u{1}faMethod\0\u{1}faPercentage\0\u{1}volatility\0\u{1}volatilityType\0\u{1}continuousUpdate\0\u{1}referencePriceType\0\u{1}deltaNeutralOrderType\0\u{1}deltaNeutralAuxPrice\0\u{1}deltaNeutralConId\0\u{1}deltaNeutralOpenClose\0\u{1}deltaNeutralShortSale\0\u{1}deltaNeutralShortSaleSlot\0\u{1}deltaNeutralDesignatedLocation\0\u{1}scaleInitLevelSize\0\u{1}scaleSubsLevelSize\0\u{1}scalePriceIncrement\0\u{1}scalePriceAdjustValue\0\u{1}scalePriceAdjustInterval\0\u{1}scaleProfitOffset\0\u{1}scaleAutoReset\0\u{1}scaleInitPosition\0\u{1}scaleInitFillQty\0\u{1}scaleRandomPercent\0\u{1}scaleTable\0\u{1}hedgeType\0\u{1}hedgeParam\0\u{1}algoStrategy\0\u{1}algoParams\0\u{1}algoId\0\u{1}smartComboRoutingParams\0\u{1}whatIf\0\u{1}transmit\0\u{1}overridePercentageConstraints\0\u{1}openClose\0\u{1}origin\0\u{1}shortSaleSlot\0\u{1}designatedLocation\0\u{1}exemptCode\0\u{1}deltaNeutralSettlingFirm\0\u{1}deltaNeutralClearingAccount\0\u{1}deltaNeutralClearingIntent\0\u{1}discretionaryAmt\0\u{1}optOutSmartRouting\0\u{1}startingPrice\0\u{1}stockRefPrice\0\u{1}delta\0\u{1}stockRangeLower\0\u{1}stockRangeUpper\0\u{1}notHeld\0\u{1}orderMiscOptions\0\u{1}solicited\0\u{1}randomizeSize\0\u{1}randomizePrice\0\u{1}referenceContractId\0\u{1}peggedChangeAmount\0\u{1}isPeggedChangeAmountDecrease\0\u{1}referenceChangeAmount\0\u{1}referenceExchangeId\0\u{1}adjustedOrderType\0\u{1}triggerPrice\0\u{1}adjustedStopPrice\0\u{1}adjustedStopLimitPrice\0\u{1}adjustedTrailingAmount\0\u{1}adjustableTrailingUnit\0\u{1}lmtPriceOffset\0\u{1}conditions\0\u{1}conditionsCancelOrder\0\u{1}conditionsIgnoreRth\0\u{1}modelCode\0\u{1}extOperator\0\u{1}softDollarTier\0\u{1}cashQty\0\u{1}mifid2DecisionMaker\0\u{1}mifid2DecisionAlgo\0\u{1}mifid2ExecutionTrader\0\u{1}mifid2ExecutionAlgo\0\u{1}dontUseAutoPriceForHedge\0\u{1}isOmsContainer\0\u{1}discretionaryUpToLimitPrice\0\u{1}autoCancelDate\0\u{1}filledQuantity\0\u{1}refFuturesConId\0\u{1}autoCancelParent\0\u{1}shareholder\0\u{1}imbalanceOnly\0\u{1}routeMarketableToBbo\0\u{1}parentPermId\0\u{1}usePriceMgmtAlgo\0\u{1}duration\0\u{1}postToAts\0\u{1}advancedErrorOverride\0\u{1}manualOrderTime\0\u{1}minTradeQty\0\u{1}minCompeteSize\0\u{1}competeAgainstBestOffset\0\u{1}midOffsetAtWhole\0\u{1}midOffsetAtHalf\0\u{1}customerAccount\0\u{1}professionalCustomer\0\u{1}bondAccruedInterest\0\u{1}includeOvernight\0\u{1}manualOrderIndicator\0\u{1}submitter\0\u{1}deactivate\0\u{1}postOnly\0\u{1}allowPreOpen\0\u{1}ignoreOpenAuction\0\u{1}seekPriceImprovement\0\u{1}whatIfType\0\u{1}hedgeMaxSize\0\u{1}conditionsIncludeOvernight\0\u{1}includeEarly\0\u{1}conditionsIncludeEarly\0")
 
   fileprivate class _StorageClass {
     var _clientID: Int32? = nil
@@ -1507,6 +1660,9 @@ nonisolated extension IBPBOrder: SwiftProtobuf.Message, SwiftProtobuf._MessageIm
     var _seekPriceImprovement: Int32? = nil
     var _whatIfType: Int32? = nil
     var _hedgeMaxSize: Int32? = nil
+    var _conditionsIncludeOvernight: Bool? = nil
+    var _includeEarly: Bool? = nil
+    var _conditionsIncludeEarly: Bool? = nil
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.
@@ -1661,6 +1817,9 @@ nonisolated extension IBPBOrder: SwiftProtobuf.Message, SwiftProtobuf._MessageIm
       _seekPriceImprovement = source._seekPriceImprovement
       _whatIfType = source._whatIfType
       _hedgeMaxSize = source._hedgeMaxSize
+      _conditionsIncludeOvernight = source._conditionsIncludeOvernight
+      _includeEarly = source._includeEarly
+      _conditionsIncludeEarly = source._conditionsIncludeEarly
     }
   }
 
@@ -1823,6 +1982,9 @@ nonisolated extension IBPBOrder: SwiftProtobuf.Message, SwiftProtobuf._MessageIm
         case 142: try { try decoder.decodeSingularInt32Field(value: &_storage._seekPriceImprovement) }()
         case 143: try { try decoder.decodeSingularInt32Field(value: &_storage._whatIfType) }()
         case 144: try { try decoder.decodeSingularInt32Field(value: &_storage._hedgeMaxSize) }()
+        case 145: try { try decoder.decodeSingularBoolField(value: &_storage._conditionsIncludeOvernight) }()
+        case 146: try { try decoder.decodeSingularBoolField(value: &_storage._includeEarly) }()
+        case 147: try { try decoder.decodeSingularBoolField(value: &_storage._conditionsIncludeEarly) }()
         default: break
         }
       }
@@ -2267,6 +2429,15 @@ nonisolated extension IBPBOrder: SwiftProtobuf.Message, SwiftProtobuf._MessageIm
       try { if let v = _storage._hedgeMaxSize {
         try visitor.visitSingularInt32Field(value: v, fieldNumber: 144)
       } }()
+      try { if let v = _storage._conditionsIncludeOvernight {
+        try visitor.visitSingularBoolField(value: v, fieldNumber: 145)
+      } }()
+      try { if let v = _storage._includeEarly {
+        try visitor.visitSingularBoolField(value: v, fieldNumber: 146)
+      } }()
+      try { if let v = _storage._conditionsIncludeEarly {
+        try visitor.visitSingularBoolField(value: v, fieldNumber: 147)
+      } }()
     }
     try unknownFields.traverse(visitor: &visitor)
   }
@@ -2420,6 +2591,9 @@ nonisolated extension IBPBOrder: SwiftProtobuf.Message, SwiftProtobuf._MessageIm
         if _storage._seekPriceImprovement != rhs_storage._seekPriceImprovement {return false}
         if _storage._whatIfType != rhs_storage._whatIfType {return false}
         if _storage._hedgeMaxSize != rhs_storage._hedgeMaxSize {return false}
+        if _storage._conditionsIncludeOvernight != rhs_storage._conditionsIncludeOvernight {return false}
+        if _storage._includeEarly != rhs_storage._includeEarly {return false}
+        if _storage._conditionsIncludeEarly != rhs_storage._conditionsIncludeEarly {return false}
         return true
       }
       if !storagesAreEqual {return false}

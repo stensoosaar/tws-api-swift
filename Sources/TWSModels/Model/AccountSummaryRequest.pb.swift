@@ -43,6 +43,7 @@ public nonisolated struct IBPBAccountSummaryRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBAccountSummaryRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Financial Advisor allocation group. Individual accounts should submit "All".
   public var group: String {
     get {_group ?? String()}
     set {_group = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBAccountSummaryRequest: Sendable {
   /// Clears the value of `group`. Subsequent reads from it will return its default value.
   public mutating func clearGroup() {self._group = nil}
 
+  /// List of tags to retrieve details for.
   public var tags: String {
     get {_tags ?? String()}
     set {_tags = newValue}

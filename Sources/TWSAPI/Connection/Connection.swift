@@ -52,16 +52,20 @@ public final class Connection: @unchecked Sendable {
 	
 	public private(set) var managedAccounts: [String] = []
 	
-	
 	// Message handling
 	private var messageStream: AsyncStream<Response>?
+	
 	private var messageContinuation: AsyncStream<Response>.Continuation?
+	
 	private var startupStream: AsyncStream<Response>?
+	
 	private var startupContinuation: AsyncStream<Response>.Continuation?
 	
 	// Handshake handling
 	private var handshakePromise: EventLoopPromise<HandshakeResponse>?
+	
 	private var pendingHandshakeResult: Result<HandshakeResponse, Error>?
+	
 	private var handshakeHandler: HandshakeHandler?
 	
 	// Reconnect handling (all on the event loop)
@@ -69,14 +73,19 @@ public final class Connection: @unchecked Sendable {
 	/// Counts connect attempts. Callbacks of an earlier attempt's channel carry an older number
 	/// and are dropped, so a dying socket cannot disturb the attempt that replaced it.
 	private var generation = 0
+	
 	/// `disconnect()` was called: nothing may reconnect or emit anymore.
 	private var userClosed = false
+	
 	/// The API was up at least once on this connect, so a lost socket counts as an outage.
 	private var sessionEstablished = false
+	
 	private var isReconnecting = false
+	
 	private var reconnectTask: Task<Void, Never>?
 	
 	private let eventLoopGroup: MultiThreadedEventLoopGroup
+	
 	private let eventLoop: EventLoop
 	
 	public var debug: Bool = false
@@ -367,7 +376,7 @@ public final class Connection: @unchecked Sendable {
 		}
 	
 	   // let pacingHandler = ResponsePacingHandler(interval: .milliseconds(20))
-	
+
 		// Every callback is tied to this attempt's generation: once a newer attempt exists,
 		// whatever this channel still reports is stale and dropped.
 		let connectionHandler = ConnectionHandler(
@@ -394,15 +403,40 @@ public final class Connection: @unchecked Sendable {
 			}
 		)
 	
-		// Inbound-only pipeline.
 		// MessageFrameDecoder is already in the pipeline from the bootstrap initializer.
+		// OutboundPacingHandler (if enabled) releases the pre-framed ByteBuffers that sendRequest(_:)
+		// writes one at a time, in order, with a minimum gap derived from `maxMessagesPerSecond`.
 		// ProtobufDecoder reads [msgId][proto] and emits ResponseEnvelope.
-		// No outbound handlers — sendRequest(_:) writes a pre-framed ByteBuffer directly.
-		try await channel.pipeline.addHandlers([
-			ProtobufDecoder(),
-		   // pacingHandler,
-			connectionHandler
-		]).get()
+		if let rate = config.maxMessagesPerSecond {
+			// A fresh pacing handler per channel: its window and queue start empty on every
+			// (re)connect, and whatever was still queued on the old channel failed when it closed.
+			let outboundPacing = OutboundPacingHandler(
+				minInterval: Connection.pacingInterval(forRate: rate),
+				maxPending: config.maxPendingMessages
+			)
+			try await channel.pipeline.addHandlers([
+				outboundPacing,
+				ProtobufDecoder(),
+				connectionHandler
+			]).get()
+		} else {
+			try await channel.pipeline.addHandlers([
+				ProtobufDecoder(),
+				connectionHandler
+			]).get()
+		}
+	}
+
+	/// The least time between two writes for a limit of `rate` messages per second.
+	///
+	/// Messages are spaced evenly, with no bursts, because IB does not document whether a burst
+	/// within one second is tolerated. The gap is 1.05 s divided by `rate`, rounded up: the extra
+	/// 5% is a guard for network jitter, since TWS sees arrival times, not our write times. For the
+	/// default 50 that is 21 ms, about 47.6 messages per second.
+	static func pacingInterval(forRate rate: Int) -> TimeAmount {
+		let rate = Int64(max(1, rate))
+		let guardedSecondInNanoseconds: Int64 = 1_050_000_000
+		return .nanoseconds((guardedSecondInNanoseconds + rate - 1) / rate)
 	}
 	
 	private func startApiAndAwaitReady() async throws {
@@ -604,12 +638,9 @@ public final class Connection: @unchecked Sendable {
 		
 		case .farm(let farm, let status, _):
 			switch farm {
-			case .marketData:
-				serviceStatus.marketDataFarm = status
-			case .historical:
-				serviceStatus.historicalFarm = status
-			case .securityDefinition:
-				serviceStatus.securityDefinitionFarm = status
+			case .marketData:			serviceStatus.marketDataFarm = status
+			case .historical:			serviceStatus.historicalFarm = status
+			case .securityDefinition:	serviceStatus.securityDefinitionFarm = status
 			}
 		
 		default:
@@ -630,8 +661,12 @@ public final class Connection: @unchecked Sendable {
 	
 	// MARK: - Message Sending
 	
+	/// Sends one request. With pacing on (`Configuration.maxMessagesPerSecond`), this returns when the
+	/// message has actually been written, which can be later than the call when many requests are
+	/// waiting. Requests leave in the order they were sent. If the connection drops first, this
+	/// throws `ConnectionError.connectionLost`.
 	public func sendRequest(_ request: any Request) async throws {
-		
+
 		//print(request)
 		
 		let payloadBytes = try request.serializedData()

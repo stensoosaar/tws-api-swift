@@ -2,7 +2,7 @@
 An open-source Swift library for the Interactive Brokers Trader Workstation (TWS) API. 
 This software is not an official product and is not affiliated with or endorsed by Interactive Brokers.
 
-![Version 10.49](https://img.shields.io/badge/Version-10.49-blue.svg)
+![Version 10.53](https://img.shields.io/badge/Version-10.53-blue.svg)
 [![License](https://img.shields.io/badge/license-GPL%203.0-blue.svg?style=flat)](https://github.com/stensoosaar/tws-api-swift#license)
 ![Swift](https://img.shields.io/badge/swift-6.3-blue.svg)
 ![macOS 26+](https://img.shields.io/badge/macOS-26.0%2B-blue.svg)

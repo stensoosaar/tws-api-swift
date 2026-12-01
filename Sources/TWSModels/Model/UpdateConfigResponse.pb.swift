@@ -43,6 +43,7 @@ public nonisolated struct IBPBUpdateConfigResponse: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBUpdateConfigResponse: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Current status of the order.
   public var status: String {
     get {_status ?? String()}
     set {_status = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBUpdateConfigResponse: Sendable {
   /// Clears the value of `status`. Subsequent reads from it will return its default value.
   public mutating func clearStatus() {self._status = nil}
 
+  /// The news bulletin context.
   public var message: String {
     get {_message ?? String()}
     set {_message = newValue}
@@ -70,10 +73,13 @@ public nonisolated struct IBPBUpdateConfigResponse: Sendable {
   /// Clears the value of `message`. Subsequent reads from it will return its default value.
   public mutating func clearMessage() {self._message = nil}
 
+  /// All fields changed from the UpdateConfigRequest.
   public var changedFields: [String] = []
 
+  /// Proto path that failed to update.
   public var errors: [String] = []
 
+  /// Object containing detailed warnings about setting modification.
   public var warnings: [IBPBUpdateConfigWarning] = []
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

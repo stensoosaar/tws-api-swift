@@ -43,6 +43,7 @@ public nonisolated struct IBPBAccountValue: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The value being updated.
   public var key: String {
     get {_key ?? String()}
     set {_key = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBAccountValue: Sendable {
   /// Clears the value of `key`. Subsequent reads from it will return its default value.
   public mutating func clearKey() {self._key = nil}
 
+  /// Representative information for a given Key.
   public var value: String {
     get {_value ?? String()}
     set {_value = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBAccountValue: Sendable {
   /// Clears the value of `value`. Subsequent reads from it will return its default value.
   public mutating func clearValue() {self._value = nil}
 
+  /// The underlying's currency.
   public var currency: String {
     get {_currency ?? String()}
     set {_currency = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBAccountValue: Sendable {
   /// Clears the value of `currency`. Subsequent reads from it will return its default value.
   public mutating func clearCurrency() {self._currency = nil}
 
+  /// The account identifier.
   public var accountName: String {
     get {_accountName ?? String()}
     set {_accountName = newValue}

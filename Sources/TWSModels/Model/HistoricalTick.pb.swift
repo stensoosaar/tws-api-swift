@@ -43,6 +43,7 @@ public nonisolated struct IBPBHistoricalTick: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Time affiliated with the trade.
   public var time: Int64 {
     get {_time ?? 0}
     set {_time = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBHistoricalTick: Sendable {
   /// Clears the value of `time`. Subsequent reads from it will return its default value.
   public mutating func clearTime() {self._time = nil}
 
+  /// Price affiliated with the trade.
   public var price: Double {
     get {_price ?? 0}
     set {_price = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBHistoricalTick: Sendable {
   /// Clears the value of `price`. Subsequent reads from it will return its default value.
   public mutating func clearPrice() {self._price = nil}
 
+  /// Size of the trade.
   public var size: String {
     get {_size ?? String()}
     set {_size = newValue}

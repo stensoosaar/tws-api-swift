@@ -43,6 +43,7 @@ public nonisolated struct IBPBMarketDataRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBMarketDataRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBMarketDataRequest: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// Comma separated ids of the available generic ticks.
   public var genericTickList: String {
     get {_genericTickList ?? String()}
     set {_genericTickList = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBMarketDataRequest: Sendable {
   /// Clears the value of `genericTickList`. Subsequent reads from it will return its default value.
   public mutating func clearGenericTickList() {self._genericTickList = nil}
 
+  /// Indicate that a snapshot should be requested rather than a data stream.
   public var snapshot: Bool {
     get {_snapshot ?? false}
     set {_snapshot = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBMarketDataRequest: Sendable {
   /// Clears the value of `snapshot`. Subsequent reads from it will return its default value.
   public mutating func clearSnapshot() {self._snapshot = nil}
 
+  /// Set to True for a paid, regulatory snapshot or False for live data.
   public var regulatorySnapshot: Bool {
     get {_regulatorySnapshot ?? false}
     set {_regulatorySnapshot = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBMarketDataRequest: Sendable {
   /// Clears the value of `regulatorySnapshot`. Subsequent reads from it will return its default value.
   public mutating func clearRegulatorySnapshot() {self._regulatorySnapshot = nil}
 
+  /// Internal use. Unique attributes for market data request.
   public var marketDataOptions: Dictionary<String,String> = [:]
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

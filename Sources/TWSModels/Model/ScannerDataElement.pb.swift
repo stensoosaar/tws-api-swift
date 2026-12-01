@@ -43,6 +43,7 @@ public nonisolated struct IBPBScannerDataElement: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Position of the sorted scanner results.
   public var rank: Int32 {
     get {_rank ?? 0}
     set {_rank = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBScannerDataElement: Sendable {
   /// Clears the value of `rank`. Subsequent reads from it will return its default value.
   public mutating func clearRank() {self._rank = nil}
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBScannerDataElement: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// Instrument's local name.
   public var marketName: String {
     get {_marketName ?? String()}
     set {_marketName = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBScannerDataElement: Sendable {
   /// Clears the value of `marketName`. Subsequent reads from it will return its default value.
   public mutating func clearMarketName() {self._marketName = nil}
 
+  /// Internal use only.
   public var distance: String {
     get {_distance ?? String()}
     set {_distance = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBScannerDataElement: Sendable {
   /// Clears the value of `distance`. Subsequent reads from it will return its default value.
   public mutating func clearDistance() {self._distance = nil}
 
+  /// Always returns an empty string.
   public var benchmark: String {
     get {_benchmark ?? String()}
     set {_benchmark = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBScannerDataElement: Sendable {
   /// Clears the value of `benchmark`. Subsequent reads from it will return its default value.
   public mutating func clearBenchmark() {self._benchmark = nil}
 
+  /// Internal use only.
   public var projection: String {
     get {_projection ?? String()}
     set {_projection = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBScannerDataElement: Sendable {
   /// Clears the value of `projection`. Subsequent reads from it will return its default value.
   public mutating func clearProjection() {self._projection = nil}
 
+  /// Describes the combo legs when the scanner is returning EFP.
   public var comboKey: String {
     get {_comboKey ?? String()}
     set {_comboKey = newValue}

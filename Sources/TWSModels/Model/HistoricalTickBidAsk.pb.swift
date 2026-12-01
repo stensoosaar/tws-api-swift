@@ -43,6 +43,7 @@ public nonisolated struct IBPBHistoricalTickBidAsk: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The UNIX timestamp of the historical tick.
   public var time: Int64 {
     get {_time ?? 0}
     set {_time = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBHistoricalTickBidAsk: Sendable {
   /// Clears the value of `time`. Subsequent reads from it will return its default value.
   public mutating func clearTime() {self._time = nil}
 
+  /// Unique attributes of the tick data.
   public var tickAttribBidAsk: IBPBTickAttribBidAsk {
     get {_tickAttribBidAsk ?? IBPBTickAttribBidAsk()}
     set {_tickAttribBidAsk = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBHistoricalTickBidAsk: Sendable {
   /// Clears the value of `tickAttribBidAsk`. Subsequent reads from it will return its default value.
   public mutating func clearTickAttribBidAsk() {self._tickAttribBidAsk = nil}
 
+  /// Buy side price of the order.
   public var priceBid: Double {
     get {_priceBid ?? 0}
     set {_priceBid = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBHistoricalTickBidAsk: Sendable {
   /// Clears the value of `priceBid`. Subsequent reads from it will return its default value.
   public mutating func clearPriceBid() {self._priceBid = nil}
 
+  /// Sell side price of the order.
   public var priceAsk: Double {
     get {_priceAsk ?? 0}
     set {_priceAsk = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBHistoricalTickBidAsk: Sendable {
   /// Clears the value of `priceAsk`. Subsequent reads from it will return its default value.
   public mutating func clearPriceAsk() {self._priceAsk = nil}
 
+  /// Number of shares in the buy side.
   public var sizeBid: String {
     get {_sizeBid ?? String()}
     set {_sizeBid = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBHistoricalTickBidAsk: Sendable {
   /// Clears the value of `sizeBid`. Subsequent reads from it will return its default value.
   public mutating func clearSizeBid() {self._sizeBid = nil}
 
+  /// Number of shares in the sell side.
   public var sizeAsk: String {
     get {_sizeAsk ?? String()}
     set {_sizeAsk = newValue}

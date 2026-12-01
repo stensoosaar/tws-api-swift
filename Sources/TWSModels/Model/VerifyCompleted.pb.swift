@@ -43,6 +43,7 @@ public nonisolated struct IBPBVerifyCompleted: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// States that verification succeeded.
   public var isSuccessful: Bool {
     get {_isSuccessful ?? false}
     set {_isSuccessful = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBVerifyCompleted: Sendable {
   /// Clears the value of `isSuccessful`. Subsequent reads from it will return its default value.
   public mutating func clearIsSuccessful() {self._isSuccessful = nil}
 
+  /// Failed verification text.
   public var errorText: String {
     get {_errorText ?? String()}
     set {_errorText = newValue}

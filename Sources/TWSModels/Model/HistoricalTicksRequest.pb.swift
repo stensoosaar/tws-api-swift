@@ -43,6 +43,7 @@ public nonisolated struct IBPBHistoricalTicksRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBHistoricalTicksRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBHistoricalTicksRequest: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// The datetime when the request should be submitted. Formatted as "YYYYMMDD-HH:mm:ss" to assume UTC or "YYYYMMDD HH:mm:ss TMZ".
   public var startDateTime: String {
     get {_startDateTime ?? String()}
     set {_startDateTime = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBHistoricalTicksRequest: Sendable {
   /// Clears the value of `startDateTime`. Subsequent reads from it will return its default value.
   public mutating func clearStartDateTime() {self._startDateTime = nil}
 
+  /// The request's end date and time. This should be formatted as "YYYYMMDD HH:mm:ss TMZ" or an empty string indicates current present moment.
   public var endDateTime: String {
     get {_endDateTime ?? String()}
     set {_endDateTime = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBHistoricalTicksRequest: Sendable {
   /// Clears the value of `endDateTime`. Subsequent reads from it will return its default value.
   public mutating func clearEndDateTime() {self._endDateTime = nil}
 
+  /// Number of distinct data points. Max is 1000 per request.
   public var numberOfTicks: Int32 {
     get {_numberOfTicks ?? 0}
     set {_numberOfTicks = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBHistoricalTicksRequest: Sendable {
   /// Clears the value of `numberOfTicks`. Subsequent reads from it will return its default value.
   public mutating func clearNumberOfTicks() {self._numberOfTicks = nil}
 
+  /// Data source type.
   public var whatToShow: String {
     get {_whatToShow ?? String()}
     set {_whatToShow = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBHistoricalTicksRequest: Sendable {
   /// Clears the value of `whatToShow`. Subsequent reads from it will return its default value.
   public mutating func clearWhatToShow() {self._whatToShow = nil}
 
+  /// Declare that the request should only include Regular Trading Hours. Extended trading hours will be excluded.
   public var useRth: Bool {
     get {_useRth ?? false}
     set {_useRth = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBHistoricalTicksRequest: Sendable {
   /// Clears the value of `useRth`. Subsequent reads from it will return its default value.
   public mutating func clearUseRth() {self._useRth = nil}
 
+  /// Omit updates that reflect only changes in size, and not price. Applicable to Bid\_Ask data requests.
   public var ignoreSize: Bool {
     get {_ignoreSize ?? false}
     set {_ignoreSize = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBHistoricalTicksRequest: Sendable {
   /// Clears the value of `ignoreSize`. Subsequent reads from it will return its default value.
   public mutating func clearIgnoreSize() {self._ignoreSize = nil}
 
+  /// Should be defined as *null*; reserved for internal use.
   public var miscOptions: Dictionary<String,String> = [:]
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

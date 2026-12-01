@@ -43,6 +43,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The unique IB contract identifier.
   public var conID: Int32 {
     get {_storage._conID ?? 0}
     set {_uniqueStorage()._conID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `conID`. Subsequent reads from it will return its default value.
   public mutating func clearConID() {_uniqueStorage()._conID = nil}
 
+  /// The underlying's asset symbol.
   public var symbol: String {
     get {_storage._symbol ?? String()}
     set {_uniqueStorage()._symbol = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `symbol`. Subsequent reads from it will return its default value.
   public mutating func clearSymbol() {_uniqueStorage()._symbol = nil}
 
+  /// The security's type: STK – stock (or ETF) OPT – option FUT – future IND – index FOP – futures option CASH – forex pair BAG – combo WAR – warrant BOND- bond CMDTY- commodity NEWS- news FUND- mutual fund.
   public var secType: String {
     get {_storage._secType ?? String()}
     set {_uniqueStorage()._secType = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `secType`. Subsequent reads from it will return its default value.
   public mutating func clearSecType() {_uniqueStorage()._secType = nil}
 
+  /// The contract's last trading day or contract month (for Options and Futures). Strings with format YYYYMM will be interpreted as the Contract Month whereas YYYYMMDD will be interpreted as Last Trading Day.
   public var lastTradeDateOrContractMonth: String {
     get {_storage._lastTradeDateOrContractMonth ?? String()}
     set {_uniqueStorage()._lastTradeDateOrContractMonth = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `lastTradeDateOrContractMonth`. Subsequent reads from it will return its default value.
   public mutating func clearLastTradeDateOrContractMonth() {_uniqueStorage()._lastTradeDateOrContractMonth = nil}
 
+  /// The option's strike price.
   public var strike: Double {
     get {_storage._strike ?? 0}
     set {_uniqueStorage()._strike = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `strike`. Subsequent reads from it will return its default value.
   public mutating func clearStrike() {_uniqueStorage()._strike = nil}
 
+  /// Either Put or Call (i.e. Options). Valid values are P, PUT, C, CALL.
   public var right: String {
     get {_storage._right ?? String()}
     set {_uniqueStorage()._right = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `right`. Subsequent reads from it will return its default value.
   public mutating func clearRight() {_uniqueStorage()._right = nil}
 
+  /// The instrument's multiplier (i.e. options, futures).
   public var multiplier: Double {
     get {_storage._multiplier ?? 0}
     set {_uniqueStorage()._multiplier = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `multiplier`. Subsequent reads from it will return its default value.
   public mutating func clearMultiplier() {_uniqueStorage()._multiplier = nil}
 
+  /// The destination exchange.
   public var exchange: String {
     get {_storage._exchange ?? String()}
     set {_uniqueStorage()._exchange = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `exchange`. Subsequent reads from it will return its default value.
   public mutating func clearExchange() {_uniqueStorage()._exchange = nil}
 
+  /// The contract's primary exchange. For smart routed contracts, used to define contract in case of ambiguity.Should be defined as native exchange of contract. For exchanges which contain a period in name, will only be part of exchange name prior to period, i.e. ENEXT for ENEXT.BE.
   public var primaryExch: String {
     get {_storage._primaryExch ?? String()}
     set {_uniqueStorage()._primaryExch = newValue}
@@ -124,6 +133,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `primaryExch`. Subsequent reads from it will return its default value.
   public mutating func clearPrimaryExch() {_uniqueStorage()._primaryExch = nil}
 
+  /// The underlying's currency.
   public var currency: String {
     get {_storage._currency ?? String()}
     set {_uniqueStorage()._currency = newValue}
@@ -133,6 +143,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `currency`. Subsequent reads from it will return its default value.
   public mutating func clearCurrency() {_uniqueStorage()._currency = nil}
 
+  /// The contract's symbol within its primary exchange. For options, this will be the OCC symbol.
   public var localSymbol: String {
     get {_storage._localSymbol ?? String()}
     set {_uniqueStorage()._localSymbol = newValue}
@@ -142,6 +153,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `localSymbol`. Subsequent reads from it will return its default value.
   public mutating func clearLocalSymbol() {_uniqueStorage()._localSymbol = nil}
 
+  /// The trading class name for this contract. Available in TWS contract description window as well. For example, weekly S&P options are "SPXW" compared to the monthly contract which uses "SPX".
   public var tradingClass: String {
     get {_storage._tradingClass ?? String()}
     set {_uniqueStorage()._tradingClass = newValue}
@@ -151,6 +163,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `tradingClass`. Subsequent reads from it will return its default value.
   public mutating func clearTradingClass() {_uniqueStorage()._tradingClass = nil}
 
+  /// Security's identifier when querying contract's details or placing orders ISIN – Example: Apple: US0378331005 CUSIP – Example: Apple: 037833100.
   public var secIDType: String {
     get {_storage._secIDType ?? String()}
     set {_uniqueStorage()._secIDType = newValue}
@@ -160,6 +173,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `secIDType`. Subsequent reads from it will return its default value.
   public mutating func clearSecIDType() {_uniqueStorage()._secIDType = nil}
 
+  /// Identifier of the security type.
   public var secID: String {
     get {_storage._secID ?? String()}
     set {_uniqueStorage()._secID = newValue}
@@ -169,6 +183,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `secID`. Subsequent reads from it will return its default value.
   public mutating func clearSecID() {_uniqueStorage()._secID = nil}
 
+  /// Description of the contract.
   public var description_p: String {
     get {_storage._description_p ?? String()}
     set {_uniqueStorage()._description_p = newValue}
@@ -178,6 +193,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `description_p`. Subsequent reads from it will return its default value.
   public mutating func clearDescription_p() {_uniqueStorage()._description_p = nil}
 
+  /// IssuerId of the contract.
   public var issuerID: String {
     get {_storage._issuerID ?? String()}
     set {_uniqueStorage()._issuerID = newValue}
@@ -187,6 +203,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `issuerID`. Subsequent reads from it will return its default value.
   public mutating func clearIssuerID() {_uniqueStorage()._issuerID = nil}
 
+  /// Delta and underlying price for Delta-Neutral combo orders. Underlying (STK or FUT).
   public var deltaNeutralContract: IBPBDeltaNeutralContract {
     get {_storage._deltaNeutralContract ?? IBPBDeltaNeutralContract()}
     set {_uniqueStorage()._deltaNeutralContract = newValue}
@@ -196,6 +213,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `deltaNeutralContract`. Subsequent reads from it will return its default value.
   public mutating func clearDeltaNeutralContract() {_uniqueStorage()._deltaNeutralContract = nil}
 
+  /// If set to true, contract details requests and historical data queries can be performed pertaining to expired futures contracts. Expired options or other instrument types are not available.
   public var includeExpired: Bool {
     get {_storage._includeExpired ?? false}
     set {_uniqueStorage()._includeExpired = newValue}
@@ -205,6 +223,7 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `includeExpired`. Subsequent reads from it will return its default value.
   public mutating func clearIncludeExpired() {_uniqueStorage()._includeExpired = nil}
 
+  /// Details for each leg of the combination contract. 
   public var comboLegsDescrip: String {
     get {_storage._comboLegsDescrip ?? String()}
     set {_uniqueStorage()._comboLegsDescrip = newValue}
@@ -214,11 +233,13 @@ public nonisolated struct IBPBContract: @unchecked Sendable {
   /// Clears the value of `comboLegsDescrip`. Subsequent reads from it will return its default value.
   public mutating func clearComboLegsDescrip() {_uniqueStorage()._comboLegsDescrip = nil}
 
+  /// The legs of a combined contract definition.
   public var comboLegs: [IBPBComboLeg] {
     get {_storage._comboLegs}
     set {_uniqueStorage()._comboLegs = newValue}
   }
 
+  /// The contract's last trading day.
   public var lastTradeDate: String {
     get {_storage._lastTradeDate ?? String()}
     set {_uniqueStorage()._lastTradeDate = newValue}

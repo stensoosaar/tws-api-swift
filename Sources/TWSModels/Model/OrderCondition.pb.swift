@@ -43,6 +43,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Type of order condition to be used. Supported values include: Price: 1, Time: 3, Margin: 4, Execution: 5, Volume: 6, PercentChange: 7.
   public var type: Int32 {
     get {_type ?? 0}
     set {_type = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   /// Clears the value of `type`. Subsequent reads from it will return its default value.
   public mutating func clearType() {self._type = nil}
 
+  /// true to declare multiple conditions must be met (AND). False to declare any conidition should trigger conditional logic.
   public var isConjunctionConnection: Bool {
     get {_isConjunctionConnection ?? false}
     set {_isConjunctionConnection = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   /// Clears the value of `isConjunctionConnection`. Subsequent reads from it will return its default value.
   public mutating func clearIsConjunctionConnection() {self._isConjunctionConnection = nil}
 
+  /// The order condition will trigger if greater than the indicated value.
   public var isMore: Bool {
     get {_isMore ?? false}
     set {_isMore = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   /// Clears the value of `isMore`. Subsequent reads from it will return its default value.
   public mutating func clearIsMore() {self._isMore = nil}
 
+  /// The unique IB contract identifier.
   public var conID: Int32 {
     get {_conID ?? 0}
     set {_conID = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   /// Clears the value of `conID`. Subsequent reads from it will return its default value.
   public mutating func clearConID() {self._conID = nil}
 
+  /// The destination exchange.
   public var exchange: String {
     get {_exchange ?? String()}
     set {_exchange = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   /// Clears the value of `exchange`. Subsequent reads from it will return its default value.
   public mutating func clearExchange() {self._exchange = nil}
 
+  /// The underlying's asset symbol.
   public var symbol: String {
     get {_symbol ?? String()}
     set {_symbol = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   /// Clears the value of `symbol`. Subsequent reads from it will return its default value.
   public mutating func clearSymbol() {self._symbol = nil}
 
+  /// The security's type: STK – stock (or ETF) OPT – option FUT – future IND – index FOP – futures option CASH – forex pair BAG – combo WAR – warrant BOND- bond CMDTY- commodity NEWS- news FUND- mutual fund.
   public var secType: String {
     get {_secType ?? String()}
     set {_secType = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   /// Clears the value of `secType`. Subsequent reads from it will return its default value.
   public mutating func clearSecType() {self._secType = nil}
 
+  /// Value to reflect percentage change to trigger a condition.
   public var percent: Int32 {
     get {_percent ?? 0}
     set {_percent = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   /// Clears the value of `percent`. Subsequent reads from it will return its default value.
   public mutating func clearPercent() {self._percent = nil}
 
+  /// Decimal value representing change to trigger a condition.
   public var changePercent: Double {
     get {_changePercent ?? 0}
     set {_changePercent = newValue}
@@ -124,6 +133,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   /// Clears the value of `changePercent`. Subsequent reads from it will return its default value.
   public mutating func clearChangePercent() {self._changePercent = nil}
 
+  /// The price for the condition to trigger.
   public var price: Double {
     get {_price ?? 0}
     set {_price = newValue}
@@ -133,6 +143,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   /// Clears the value of `price`. Subsequent reads from it will return its default value.
   public mutating func clearPrice() {self._price = nil}
 
+  /// Specifies how the stop should trigger.
   public var triggerMethod: Int32 {
     get {_triggerMethod ?? 0}
     set {_triggerMethod = newValue}
@@ -142,6 +153,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   /// Clears the value of `triggerMethod`. Subsequent reads from it will return its default value.
   public mutating func clearTriggerMethod() {self._triggerMethod = nil}
 
+  /// Trigger time for the request. Formatted as HH:MM:ss (UTC assumed if timezone note set).
   public var time: String {
     get {_time ?? String()}
     set {_time = newValue}
@@ -151,6 +163,7 @@ public nonisolated struct IBPBOrderCondition: Sendable {
   /// Clears the value of `time`. Subsequent reads from it will return its default value.
   public mutating func clearTime() {self._time = nil}
 
+  /// The bar's traded volume (only returned for TRADES data).
   public var volume: Int32 {
     get {_volume ?? 0}
     set {_volume = newValue}

@@ -43,6 +43,7 @@ public nonisolated struct IBPBRerouteMarketDepthRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBRerouteMarketDepthRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// The unique IB contract identifier.
   public var conID: Int32 {
     get {_conID ?? 0}
     set {_conID = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBRerouteMarketDepthRequest: Sendable {
   /// Clears the value of `conID`. Subsequent reads from it will return its default value.
   public mutating func clearConID() {self._conID = nil}
 
+  /// The destination exchange.
   public var exchange: String {
     get {_exchange ?? String()}
     set {_exchange = newValue}

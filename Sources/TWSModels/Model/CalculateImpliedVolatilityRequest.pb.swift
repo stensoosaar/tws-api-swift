@@ -43,6 +43,7 @@ public nonisolated struct IBPBCalculateImpliedVolatilityRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBCalculateImpliedVolatilityRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBCalculateImpliedVolatilityRequest: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// Hypothetical option price.
   public var optionPrice: Double {
     get {_optionPrice ?? 0}
     set {_optionPrice = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBCalculateImpliedVolatilityRequest: Sendable {
   /// Clears the value of `optionPrice`. Subsequent reads from it will return its default value.
   public mutating func clearOptionPrice() {self._optionPrice = nil}
 
+  /// Current price of the underlying contract.
   public var underPrice: Double {
     get {_underPrice ?? 0}
     set {_underPrice = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBCalculateImpliedVolatilityRequest: Sendable {
   /// Clears the value of `underPrice`. Subsequent reads from it will return its default value.
   public mutating func clearUnderPrice() {self._underPrice = nil}
 
+  /// Internal use only. Send an empty tag value list.
   public var impliedVolatilityOptions: Dictionary<String,String> = [:]
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

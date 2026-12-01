@@ -43,6 +43,7 @@ public nonisolated struct IBPBWshEventDataRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBWshEventDataRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// The unique IB contract identifier.
   public var conID: Int32 {
     get {_conID ?? 0}
     set {_conID = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBWshEventDataRequest: Sendable {
   /// Clears the value of `conID`. Subsequent reads from it will return its default value.
   public mutating func clearConID() {self._conID = nil}
 
+  /// The filter criteria used to determine which execution reports are returned.
   public var filter: String {
     get {_filter ?? String()}
     set {_filter = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBWshEventDataRequest: Sendable {
   /// Clears the value of `filter`. Subsequent reads from it will return its default value.
   public mutating func clearFilter() {self._filter = nil}
 
+  /// Automatically fill in values from your watchlist.
   public var fillWatchlist: Bool {
     get {_fillWatchlist ?? false}
     set {_fillWatchlist = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBWshEventDataRequest: Sendable {
   /// Clears the value of `fillWatchlist`. Subsequent reads from it will return its default value.
   public mutating func clearFillWatchlist() {self._fillWatchlist = nil}
 
+  /// Automatically fill in values from your portfolio.
   public var fillPortfolio: Bool {
     get {_fillPortfolio ?? false}
     set {_fillPortfolio = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBWshEventDataRequest: Sendable {
   /// Clears the value of `fillPortfolio`. Subsequent reads from it will return its default value.
   public mutating func clearFillPortfolio() {self._fillPortfolio = nil}
 
+  /// Automatically fill in competitor values of existing positions.
   public var fillCompetitors: Bool {
     get {_fillCompetitors ?? false}
     set {_fillCompetitors = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBWshEventDataRequest: Sendable {
   /// Clears the value of `fillCompetitors`. Subsequent reads from it will return its default value.
   public mutating func clearFillCompetitors() {self._fillCompetitors = nil}
 
+  /// The earliest starting point of the request. Formatted as "YYYYMMDD-HH:mm:ss" to assume UTC or "YYYYMMDD HH:mm:ss TMZ".
   public var startDate: String {
     get {_startDate ?? String()}
     set {_startDate = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBWshEventDataRequest: Sendable {
   /// Clears the value of `startDate`. Subsequent reads from it will return its default value.
   public mutating func clearStartDate() {self._startDate = nil}
 
+  /// Specify the end date of the event requests. Formatted as "YYYYMMDD".
   public var endDate: String {
     get {_endDate ?? String()}
     set {_endDate = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBWshEventDataRequest: Sendable {
   /// Clears the value of `endDate`. Subsequent reads from it will return its default value.
   public mutating func clearEndDate() {self._endDate = nil}
 
+  /// Maximum number of WSH Events that may be returned.
   public var totalLimit: Int32 {
     get {_totalLimit ?? 0}
     set {_totalLimit = newValue}

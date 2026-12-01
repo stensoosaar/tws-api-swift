@@ -43,6 +43,7 @@ public nonisolated struct IBPBErrorMessage: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The order's unique identifier. If a new order is placed with an order ID less than or equal to the order ID of a previous order an error will occur.
   public var id: Int32 {
     get {_id ?? 0}
     set {_id = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBErrorMessage: Sendable {
   /// Clears the value of `id`. Subsequent reads from it will return its default value.
   public mutating func clearID() {self._id = nil}
 
+  /// The Unix timestamp of when the error took place.
   public var errorTime: Int64 {
     get {_errorTime ?? 0}
     set {_errorTime = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBErrorMessage: Sendable {
   /// Clears the value of `errorTime`. Subsequent reads from it will return its default value.
   public mutating func clearErrorTime() {self._errorTime = nil}
 
+  /// The code identifying the error.
   public var errorCode: Int32 {
     get {_errorCode ?? 0}
     set {_errorCode = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBErrorMessage: Sendable {
   /// Clears the value of `errorCode`. Subsequent reads from it will return its default value.
   public mutating func clearErrorCode() {self._errorCode = nil}
 
+  /// The error's description.
   public var errorMsg: String {
     get {_errorMsg ?? String()}
     set {_errorMsg = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBErrorMessage: Sendable {
   /// Clears the value of `errorMsg`. Subsequent reads from it will return its default value.
   public mutating func clearErrorMsg() {self._errorMsg = nil}
 
+  /// Advanced order rejection message providing additional depth for error.
   public var advancedOrderRejectJson: String {
     get {_advancedOrderRejectJson ?? String()}
     set {_advancedOrderRejectJson = newValue}

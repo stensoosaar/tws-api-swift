@@ -41,12 +41,11 @@ Task{
 	
 	
 	var q = IBPBContract()
-	q.conID = 265598
-	//q.type = .stock
-	//q.idType = IDType.isin
-	//q.secID = "US0378331005"
-	//q.currency = "USD"
-	//q.primaryExch = "NASDAQ"
+	q.type = .stock
+	q.idType = IDType.isin
+	q.secID = "US0378331005"
+	q.currency = "USD"
+	q.primaryExch = "NASDAQ"
 	q.exchange = "SMART"
 	
 	var request = IBPBContractDataRequest()

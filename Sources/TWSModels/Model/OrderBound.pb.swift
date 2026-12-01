@@ -43,6 +43,7 @@ public nonisolated struct IBPBOrderBound: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The Host order identifier.
   public var permID: Int64 {
     get {_permID ?? 0}
     set {_permID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBOrderBound: Sendable {
   /// Clears the value of `permID`. Subsequent reads from it will return its default value.
   public mutating func clearPermID() {self._permID = nil}
 
+  /// The API client id which placed the order.
   public var clientID: Int32 {
     get {_clientID ?? 0}
     set {_clientID = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBOrderBound: Sendable {
   /// Clears the value of `clientID`. Subsequent reads from it will return its default value.
   public mutating func clearClientID() {self._clientID = nil}
 
+  /// The API client's order id.
   public var orderID: Int32 {
     get {_orderID ?? 0}
     set {_orderID = newValue}

@@ -43,6 +43,7 @@ public nonisolated struct IBPBHistogramDataRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBHistogramDataRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBHistogramDataRequest: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// Declare that the request should only include Regular Trading Hours. Extended trading hours will be excluded.
   public var useRth: Bool {
     get {_useRth ?? false}
     set {_useRth = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBHistogramDataRequest: Sendable {
   /// Clears the value of `useRth`. Subsequent reads from it will return its default value.
   public mutating func clearUseRth() {self._useRth = nil}
 
+  /// Range of time covered by historgram.
   public var timePeriod: String {
     get {_timePeriod ?? String()}
     set {_timePeriod = newValue}

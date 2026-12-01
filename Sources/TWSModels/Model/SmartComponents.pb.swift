@@ -43,6 +43,7 @@ public nonisolated struct IBPBSmartComponents: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBSmartComponents: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Exchange mapping identifiers (such as "a6" or "a9") used in the TWS API via the reqSmartComponents function to decode single-letter exchange routing codes and aggregate multi-venue quotes.
   public var smartComponents: [IBPBSmartComponent] = []
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

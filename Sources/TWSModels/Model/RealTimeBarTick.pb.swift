@@ -43,6 +43,7 @@ public nonisolated struct IBPBRealTimeBarTick: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBRealTimeBarTick: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Trigger time for the request. Formatted as HH:MM:ss (UTC assumed if timezone note set).
   public var time: Int64 {
     get {_time ?? 0}
     set {_time = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBRealTimeBarTick: Sendable {
   /// Clears the value of `time`. Subsequent reads from it will return its default value.
   public mutating func clearTime() {self._time = nil}
 
+  /// The bar's open point.
   public var `open`: Double {
     get {_open ?? 0}
     set {_open = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBRealTimeBarTick: Sendable {
   /// Clears the value of ``open``. Subsequent reads from it will return its default value.
   public mutating func clearOpen() {self._open = nil}
 
+  /// The bar's high point.
   public var high: Double {
     get {_high ?? 0}
     set {_high = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBRealTimeBarTick: Sendable {
   /// Clears the value of `high`. Subsequent reads from it will return its default value.
   public mutating func clearHigh() {self._high = nil}
 
+  /// The bar's low point.
   public var low: Double {
     get {_low ?? 0}
     set {_low = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBRealTimeBarTick: Sendable {
   /// Clears the value of `low`. Subsequent reads from it will return its default value.
   public mutating func clearLow() {self._low = nil}
 
+  /// The last execution price of the bar.
   public var close: Double {
     get {_close ?? 0}
     set {_close = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBRealTimeBarTick: Sendable {
   /// Clears the value of `close`. Subsequent reads from it will return its default value.
   public mutating func clearClose() {self._close = nil}
 
+  /// The bar's traded volume (only returned for TRADES data).
   public var volume: String {
     get {_volume ?? String()}
     set {_volume = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBRealTimeBarTick: Sendable {
   /// Clears the value of `volume`. Subsequent reads from it will return its default value.
   public mutating func clearVolume() {self._volume = nil}
 
+  /// Weighted Average Price of the returning bar.
   public var wap: String {
     get {_wap ?? String()}
     set {_wap = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBRealTimeBarTick: Sendable {
   /// Clears the value of `wap`. Subsequent reads from it will return its default value.
   public mutating func clearWap() {self._wap = nil}
 
+  /// Total trades within the bar.
   public var count: Int32 {
     get {_count ?? 0}
     set {_count = newValue}

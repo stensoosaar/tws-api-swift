@@ -43,6 +43,7 @@ public nonisolated struct IBPBVerifyRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Displays the third party API name.
   public var apiName: String {
     get {_apiName ?? String()}
     set {_apiName = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBVerifyRequest: Sendable {
   /// Clears the value of `apiName`. Subsequent reads from it will return its default value.
   public mutating func clearApiName() {self._apiName = nil}
 
+  /// Displays the Client Version of the API connection.
   public var apiVersion: String {
     get {_apiVersion ?? String()}
     set {_apiVersion = newValue}

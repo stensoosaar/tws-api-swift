@@ -43,6 +43,7 @@ public nonisolated struct IBPBMarketRule: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Market Rule ID requested.
   public var marketRuleID: Int32 {
     get {_marketRuleID ?? 0}
     set {_marketRuleID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBMarketRule: Sendable {
   /// Clears the value of `marketRuleID`. Subsequent reads from it will return its default value.
   public mutating func clearMarketRuleID() {self._marketRuleID = nil}
 
+  /// Returns the available price increments based on the market rule.
   public var priceIncrements: [IBPBPriceIncrement] = []
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

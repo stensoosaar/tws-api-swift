@@ -43,6 +43,7 @@ public nonisolated struct IBPBHistoricalDataBar: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The start date of the bar's covered data.
   public var date: String {
     get {_date ?? String()}
     set {_date = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBHistoricalDataBar: Sendable {
   /// Clears the value of `date`. Subsequent reads from it will return its default value.
   public mutating func clearDate() {self._date = nil}
 
+  /// The bar's open price.
   public var `open`: Double {
     get {_open ?? 0}
     set {_open = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBHistoricalDataBar: Sendable {
   /// Clears the value of ``open``. Subsequent reads from it will return its default value.
   public mutating func clearOpen() {self._open = nil}
 
+  /// The bar's high price.
   public var high: Double {
     get {_high ?? 0}
     set {_high = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBHistoricalDataBar: Sendable {
   /// Clears the value of `high`. Subsequent reads from it will return its default value.
   public mutating func clearHigh() {self._high = nil}
 
+  /// The bar's low price.
   public var low: Double {
     get {_low ?? 0}
     set {_low = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBHistoricalDataBar: Sendable {
   /// Clears the value of `low`. Subsequent reads from it will return its default value.
   public mutating func clearLow() {self._low = nil}
 
+  /// The bar's close price.
   public var close: Double {
     get {_close ?? 0}
     set {_close = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBHistoricalDataBar: Sendable {
   /// Clears the value of `close`. Subsequent reads from it will return its default value.
   public mutating func clearClose() {self._close = nil}
 
+  /// The bar's traded volume if available (only available for TRADES).
   public var volume: String {
     get {_volume ?? String()}
     set {_volume = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBHistoricalDataBar: Sendable {
   /// Clears the value of `volume`. Subsequent reads from it will return its default value.
   public mutating func clearVolume() {self._volume = nil}
 
+  /// The bar's Weighted Average Price (only available for TRADES).
   public var wap: String {
     get {_wap ?? String()}
     set {_wap = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBHistoricalDataBar: Sendable {
   /// Clears the value of `wap`. Subsequent reads from it will return its default value.
   public mutating func clearWap() {self._wap = nil}
 
+  /// The number of trades that took place through the course of trading.
   public var barCount: Int32 {
     get {_barCount ?? 0}
     set {_barCount = newValue}

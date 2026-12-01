@@ -43,6 +43,7 @@ public nonisolated struct IBPBPriceIncrement: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The minimum value for triggering the affiliate increment.
   public var lowEdge: Double {
     get {_lowEdge ?? 0}
     set {_lowEdge = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBPriceIncrement: Sendable {
   /// Clears the value of `lowEdge`. Subsequent reads from it will return its default value.
   public mutating func clearLowEdge() {self._lowEdge = nil}
 
+  /// The change in price or size value.
   public var increment: Double {
     get {_increment ?? 0}
     set {_increment = newValue}

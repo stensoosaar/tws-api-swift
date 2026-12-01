@@ -43,6 +43,7 @@ public nonisolated struct IBPBScannerSubscriptionRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBScannerSubscriptionRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// A scanner subscription objection containing all details required to request scanner data.
   public var scannerSubscription: IBPBScannerSubscription {
     get {_scannerSubscription ?? IBPBScannerSubscription()}
     set {_scannerSubscription = newValue}

@@ -43,6 +43,7 @@ public nonisolated struct IBPBMarketRuleRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Market Rule ID requested.
   public var marketRuleID: Int32 {
     get {_marketRuleID ?? 0}
     set {_marketRuleID = newValue}

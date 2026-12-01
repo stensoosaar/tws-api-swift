@@ -43,6 +43,7 @@ public nonisolated struct IBPBNewsBulletin: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique identifier to track a given news article.
   public var newsMsgID: Int32 {
     get {_newsMsgID ?? 0}
     set {_newsMsgID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBNewsBulletin: Sendable {
   /// Clears the value of `newsMsgID`. Subsequent reads from it will return its default value.
   public mutating func clearNewsMsgID() {self._newsMsgID = nil}
 
+  /// Bulletin type to define a given article.
   public var newsMsgType: Int32 {
     get {_newsMsgType ?? 0}
     set {_newsMsgType = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBNewsBulletin: Sendable {
   /// Clears the value of `newsMsgType`. Subsequent reads from it will return its default value.
   public mutating func clearNewsMsgType() {self._newsMsgType = nil}
 
+  /// Content of a given news article.
   public var newsMessage: String {
     get {_newsMessage ?? String()}
     set {_newsMessage = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBNewsBulletin: Sendable {
   /// Clears the value of `newsMessage`. Subsequent reads from it will return its default value.
   public mutating func clearNewsMessage() {self._newsMessage = nil}
 
+  /// Exchange reporting a bulletin.
   public var originatingExch: String {
     get {_originatingExch ?? String()}
     set {_originatingExch = newValue}

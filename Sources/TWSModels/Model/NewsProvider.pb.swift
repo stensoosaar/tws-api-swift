@@ -43,6 +43,7 @@ public nonisolated struct IBPBNewsProvider: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// News provider code based on requested data.
   public var providerCode: String {
     get {_providerCode ?? String()}
     set {_providerCode = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBNewsProvider: Sendable {
   /// Clears the value of `providerCode`. Subsequent reads from it will return its default value.
   public mutating func clearProviderCode() {self._providerCode = nil}
 
+  /// Cites the source producing the news article.
   public var providerName: String {
     get {_providerName ?? String()}
     set {_providerName = newValue}

@@ -43,6 +43,7 @@ public nonisolated struct IBPBGlobalCancelRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// An OrderCancel object that can receive the manualOrderCancelTime, manualOrderIndicator, and extOperator fields. See [OrderCancel](https://www.interactivebrokers.com/docs/tws-api/ref/order-cancel) for more insight on the OrderCancel class.
   public var orderCancel: IBPBOrderCancel {
     get {_orderCancel ?? IBPBOrderCancel()}
     set {_orderCancel = newValue}

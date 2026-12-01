@@ -43,6 +43,7 @@ public nonisolated struct IBPBStartApiRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The API client id which placed the order.
   public var clientID: Int32 {
     get {_clientID ?? 0}
     set {_clientID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBStartApiRequest: Sendable {
   /// Clears the value of `clientID`. Subsequent reads from it will return its default value.
   public mutating func clearClientID() {self._clientID = nil}
 
+  /// Additional behavior triggers when connecting the API.
   public var optionalCapabilities: String {
     get {_optionalCapabilities ?? String()}
     set {_optionalCapabilities = newValue}

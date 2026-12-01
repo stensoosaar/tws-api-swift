@@ -43,6 +43,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The API client's order Id. May not be unique to an account.
   public var orderID: Int32 {
     get {_storage._orderID ?? 0}
     set {_uniqueStorage()._orderID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `orderID`. Subsequent reads from it will return its default value.
   public mutating func clearOrderID() {_uniqueStorage()._orderID = nil}
 
+  /// The execution's identifier. Each partial fill has a separate ExecId. A correction is indicated by an ExecId which differs from a previous ExecId in only the digits after the final period.
   public var execID: String {
     get {_storage._execID ?? String()}
     set {_uniqueStorage()._execID = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `execID`. Subsequent reads from it will return its default value.
   public mutating func clearExecID() {_uniqueStorage()._execID = nil}
 
+  /// The execution's server time.
   public var time: String {
     get {_storage._time ?? String()}
     set {_uniqueStorage()._time = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `time`. Subsequent reads from it will return its default value.
   public mutating func clearTime() {_uniqueStorage()._time = nil}
 
+  /// The account to which the order was allocated.
   public var acctNumber: String {
     get {_storage._acctNumber ?? String()}
     set {_uniqueStorage()._acctNumber = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `acctNumber`. Subsequent reads from it will return its default value.
   public mutating func clearAcctNumber() {_uniqueStorage()._acctNumber = nil}
 
+  /// The exchange where the execution took place.
   public var exchange: String {
     get {_storage._exchange ?? String()}
     set {_uniqueStorage()._exchange = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `exchange`. Subsequent reads from it will return its default value.
   public mutating func clearExchange() {_uniqueStorage()._exchange = nil}
 
+  /// Specifies if the transaction was buy or sale BOT for bought.
   public var side: String {
     get {_storage._side ?? String()}
     set {_uniqueStorage()._side = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `side`. Subsequent reads from it will return its default value.
   public mutating func clearSide() {_uniqueStorage()._side = nil}
 
+  /// The number of shares filled.
   public var shares: String {
     get {_storage._shares ?? String()}
     set {_uniqueStorage()._shares = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `shares`. Subsequent reads from it will return its default value.
   public mutating func clearShares() {_uniqueStorage()._shares = nil}
 
+  /// The order's execution price excluding commissions.
   public var price: Double {
     get {_storage._price ?? 0}
     set {_uniqueStorage()._price = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `price`. Subsequent reads from it will return its default value.
   public mutating func clearPrice() {_uniqueStorage()._price = nil}
 
+  /// The TWS order identifier. The PermId can be 0 for trades originating outside IB.
   public var permID: Int64 {
     get {_storage._permID ?? 0}
     set {_uniqueStorage()._permID = newValue}
@@ -124,6 +133,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `permID`. Subsequent reads from it will return its default value.
   public mutating func clearPermID() {_uniqueStorage()._permID = nil}
 
+  /// The API client identifier which placed the order which originated this execution.
   public var clientID: Int32 {
     get {_storage._clientID ?? 0}
     set {_uniqueStorage()._clientID = newValue}
@@ -133,6 +143,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `clientID`. Subsequent reads from it will return its default value.
   public mutating func clearClientID() {_uniqueStorage()._clientID = nil}
 
+  /// Indicates the order was triggered as an IB Liquidation.
   public var isLiquidation: Bool {
     get {_storage._isLiquidation ?? false}
     set {_uniqueStorage()._isLiquidation = newValue}
@@ -142,6 +153,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `isLiquidation`. Subsequent reads from it will return its default value.
   public mutating func clearIsLiquidation() {_uniqueStorage()._isLiquidation = nil}
 
+  /// Cumulative quantity. Used in regular trades.
   public var cumQty: String {
     get {_storage._cumQty ?? String()}
     set {_uniqueStorage()._cumQty = newValue}
@@ -151,6 +163,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `cumQty`. Subsequent reads from it will return its default value.
   public mutating func clearCumQty() {_uniqueStorage()._cumQty = nil}
 
+  /// Average price. Used in regular trades.
   public var avgPrice: Double {
     get {_storage._avgPrice ?? 0}
     set {_uniqueStorage()._avgPrice = newValue}
@@ -160,6 +173,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `avgPrice`. Subsequent reads from it will return its default value.
   public mutating func clearAvgPrice() {_uniqueStorage()._avgPrice = nil}
 
+  /// The OrderRef is a user-customizable string that can be set from the API or TWS and will be associated with an order for its lifetime.
   public var orderRef: String {
     get {_storage._orderRef ?? String()}
     set {_uniqueStorage()._orderRef = newValue}
@@ -169,6 +183,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `orderRef`. Subsequent reads from it will return its default value.
   public mutating func clearOrderRef() {_uniqueStorage()._orderRef = nil}
 
+  /// The Economic Value Rule name and the respective optional argument. The two values should be separated by a colon. 
   public var evRule: String {
     get {_storage._evRule ?? String()}
     set {_uniqueStorage()._evRule = newValue}
@@ -178,6 +193,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `evRule`. Subsequent reads from it will return its default value.
   public mutating func clearEvRule() {_uniqueStorage()._evRule = nil}
 
+  /// Tells you approximately how much the market value of a contract would change if the price were to change by 1. It cannot be used to get market value by multiplying the price by the approximate multiplier.
   public var evMultiplier: Double {
     get {_storage._evMultiplier ?? 0}
     set {_uniqueStorage()._evMultiplier = newValue}
@@ -187,6 +203,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `evMultiplier`. Subsequent reads from it will return its default value.
   public mutating func clearEvMultiplier() {_uniqueStorage()._evMultiplier = nil}
 
+  /// Identifier of the financial advisor's model.
   public var modelCode: String {
     get {_storage._modelCode ?? String()}
     set {_uniqueStorage()._modelCode = newValue}
@@ -196,6 +213,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `modelCode`. Subsequent reads from it will return its default value.
   public mutating func clearModelCode() {_uniqueStorage()._modelCode = nil}
 
+  /// The liquidity type of the execution.
   public var lastLiquidity: Int32 {
     get {_storage._lastLiquidity ?? 0}
     set {_uniqueStorage()._lastLiquidity = newValue}
@@ -205,6 +223,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `lastLiquidity`. Subsequent reads from it will return its default value.
   public mutating func clearLastLiquidity() {_uniqueStorage()._lastLiquidity = nil}
 
+  /// Indicates the price the order executed as may be changed.
   public var isPriceRevisionPending: Bool {
     get {_storage._isPriceRevisionPending ?? false}
     set {_uniqueStorage()._isPriceRevisionPending = newValue}
@@ -214,6 +233,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `isPriceRevisionPending`. Subsequent reads from it will return its default value.
   public mutating func clearIsPriceRevisionPending() {_uniqueStorage()._isPriceRevisionPending = nil}
 
+  /// Username that placed the executing order.
   public var submitter: String {
     get {_storage._submitter ?? String()}
     set {_uniqueStorage()._submitter = newValue}
@@ -223,6 +243,7 @@ public nonisolated struct IBPBExecution: @unchecked Sendable {
   /// Clears the value of `submitter`. Subsequent reads from it will return its default value.
   public mutating func clearSubmitter() {_uniqueStorage()._submitter = nil}
 
+  /// Flags the type of exercise that traded the order.
   public var optExerciseOrLapseType: Int32 {
     get {_storage._optExerciseOrLapseType ?? 0}
     set {_uniqueStorage()._optExerciseOrLapseType = newValue}

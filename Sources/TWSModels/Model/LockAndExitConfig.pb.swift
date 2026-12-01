@@ -43,6 +43,7 @@ public nonisolated struct IBPBLockAndExitConfig: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Define the 12-hour time to logoff or restart. Formatted as "HH:MM".
   public var autoLogoffTime: String {
     get {_autoLogoffTime ?? String()}
     set {_autoLogoffTime = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBLockAndExitConfig: Sendable {
   /// Clears the value of `autoLogoffTime`. Subsequent reads from it will return its default value.
   public mutating func clearAutoLogoffTime() {self._autoLogoffTime = nil}
 
+  /// Declare "AM" or "PM" for your logout time.
   public var autoLogoffPeriod: String {
     get {_autoLogoffPeriod ?? String()}
     set {_autoLogoffPeriod = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBLockAndExitConfig: Sendable {
   /// Clears the value of `autoLogoffPeriod`. Subsequent reads from it will return its default value.
   public mutating func clearAutoLogoffPeriod() {self._autoLogoffPeriod = nil}
 
+  /// Declare if the system should "logoff" or "restart" at the defined time.
   public var autoLogoffType: String {
     get {_autoLogoffType ?? String()}
     set {_autoLogoffType = newValue}

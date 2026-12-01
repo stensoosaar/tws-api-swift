@@ -43,6 +43,7 @@ public nonisolated struct IBPBIdsRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// This parameter will not affect the value returned to nextValidId but is required.
   public var numIds: Int32 {
     get {_numIds ?? 0}
     set {_numIds = newValue}

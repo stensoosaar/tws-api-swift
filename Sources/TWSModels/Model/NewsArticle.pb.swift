@@ -43,6 +43,7 @@ public nonisolated struct IBPBNewsArticle: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBNewsArticle: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// The type of news article (0 – plain text or html, 1 – binary data / pdf).
   public var articleType: Int32 {
     get {_articleType ?? 0}
     set {_articleType = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBNewsArticle: Sendable {
   /// Clears the value of `articleType`. Subsequent reads from it will return its default value.
   public mutating func clearArticleType() {self._articleType = nil}
 
+  /// The body of article. If articleType == 1, the binary data is encoded using the Base64 scheme.
   public var articleText: String {
     get {_articleText ?? String()}
     set {_articleText = newValue}

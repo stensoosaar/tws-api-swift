@@ -43,6 +43,7 @@ public nonisolated struct IBPBNextValidId: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The API client's order id.
   public var orderID: Int32 {
     get {_orderID ?? 0}
     set {_orderID = newValue}

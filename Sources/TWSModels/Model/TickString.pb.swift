@@ -43,6 +43,7 @@ public nonisolated struct IBPBTickString: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBTickString: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Type of data the tick represents.
   public var tickType: Int32 {
     get {_tickType ?? 0}
     set {_tickType = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBTickString: Sendable {
   /// Clears the value of `tickType`. Subsequent reads from it will return its default value.
   public mutating func clearTickType() {self._tickType = nil}
 
+  /// Representative information for a given Key.
   public var value: String {
     get {_value ?? String()}
     set {_value = newValue}

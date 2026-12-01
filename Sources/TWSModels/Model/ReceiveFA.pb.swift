@@ -43,6 +43,7 @@ public nonisolated struct IBPBReceiveFA: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Receive the faDataType value specified in the requestFA. See [FA Data Types](#fa-data-types).
   public var faDataType: Int32 {
     get {_faDataType ?? 0}
     set {_faDataType = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBReceiveFA: Sendable {
   /// Clears the value of `faDataType`. Subsequent reads from it will return its default value.
   public mutating func clearFaDataType() {self._faDataType = nil}
 
+  /// String Representation of an XML document.
   public var xml: String {
     get {_xml ?? String()}
     set {_xml = newValue}

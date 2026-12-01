@@ -43,6 +43,7 @@ public nonisolated struct IBPBUpdateDisplayGroupRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBUpdateDisplayGroupRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// The encoded value that uniquely represents the contract in IB. Possible values include:[none: empty selection, contractID@exchange: any non-combination contract., combo: if any combo is selected.].
   public var contractInfo: String {
     get {_contractInfo ?? String()}
     set {_contractInfo = newValue}

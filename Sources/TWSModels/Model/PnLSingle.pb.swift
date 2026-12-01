@@ -43,6 +43,7 @@ public nonisolated struct IBPBPnLSingle: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBPnLSingle: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// The number of shares held for the contract.
   public var position: String {
     get {_position ?? String()}
     set {_position = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBPnLSingle: Sendable {
   /// Clears the value of `position`. Subsequent reads from it will return its default value.
   public mutating func clearPosition() {self._position = nil}
 
+  /// Current day's total profit and loss.
   public var dailyPnL: Double {
     get {_dailyPnL ?? 0}
     set {_dailyPnL = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBPnLSingle: Sendable {
   /// Clears the value of `dailyPnL`. Subsequent reads from it will return its default value.
   public mutating func clearDailyPnL() {self._dailyPnL = nil}
 
+  /// Unrealized profit and loss for the current day's trading session.
   public var unrealizedPnL: Double {
     get {_unrealizedPnL ?? 0}
     set {_unrealizedPnL = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBPnLSingle: Sendable {
   /// Clears the value of `unrealizedPnL`. Subsequent reads from it will return its default value.
   public mutating func clearUnrealizedPnL() {self._unrealizedPnL = nil}
 
+  /// Daily realized profit and loss on the position.
   public var realizedPnL: Double {
     get {_realizedPnL ?? 0}
     set {_realizedPnL = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBPnLSingle: Sendable {
   /// Clears the value of `realizedPnL`. Subsequent reads from it will return its default value.
   public mutating func clearRealizedPnL() {self._realizedPnL = nil}
 
+  /// Representative information for a given Key.
   public var value: Double {
     get {_value ?? 0}
     set {_value = newValue}

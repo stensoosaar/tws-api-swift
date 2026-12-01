@@ -43,6 +43,7 @@ public nonisolated struct IBPBDepthMarketDataDescription: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The destination exchange.
   public var exchange: String {
     get {_exchange ?? String()}
     set {_exchange = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBDepthMarketDataDescription: Sendable {
   /// Clears the value of `exchange`. Subsequent reads from it will return its default value.
   public mutating func clearExchange() {self._exchange = nil}
 
+  /// The security's type: STK – stock (or ETF) OPT – option FUT – future IND – index FOP – futures option CASH – forex pair BAG – combo WAR – warrant BOND- bond CMDTY- commodity NEWS- news FUND- mutual fund.
   public var secType: String {
     get {_secType ?? String()}
     set {_secType = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBDepthMarketDataDescription: Sendable {
   /// Clears the value of `secType`. Subsequent reads from it will return its default value.
   public mutating func clearSecType() {self._secType = nil}
 
+  /// The primary exchange where the contract is listed.
   public var listingExch: String {
     get {_listingExch ?? String()}
     set {_listingExch = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBDepthMarketDataDescription: Sendable {
   /// Clears the value of `listingExch`. Subsequent reads from it will return its default value.
   public mutating func clearListingExch() {self._listingExch = nil}
 
+  /// A list containing all available exchanges offering market depth.
   public var serviceDataType: String {
     get {_serviceDataType ?? String()}
     set {_serviceDataType = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBDepthMarketDataDescription: Sendable {
   /// Clears the value of `serviceDataType`. Subsequent reads from it will return its default value.
   public mutating func clearServiceDataType() {self._serviceDataType = nil}
 
+  /// Aggregated group Indicates the smart-routing group to which a contract belongs. contracts which cannot be smart-routed have aggGroup = -1.
   public var aggGroup: Int32 {
     get {_aggGroup ?? 0}
     set {_aggGroup = newValue}

@@ -43,6 +43,7 @@ public nonisolated struct IBPBOrdersConfig: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Proto object containing data for how SMART routing should behave.
   public var smartRouting: IBPBOrdersSmartRoutingConfig {
     get {_smartRouting ?? IBPBOrdersSmartRoutingConfig()}
     set {_smartRouting = newValue}

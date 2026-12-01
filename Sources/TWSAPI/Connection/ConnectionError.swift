@@ -39,6 +39,8 @@ public enum ConnectionError: Error, Sendable {
     case networkError(Error)
     case writeError(Error)
     case readError(Error)
+    /// More messages are waiting to be paced out than `Configuration.maxPendingMessages` allows.
+    case outboundQueueFull
 }
 
 
@@ -101,7 +103,10 @@ extension ConnectionError: LocalizedError {
 			
 		case .readError(let error):
 			return "Read error: \(error.localizedDescription)"
-			
+
+		case .outboundQueueFull:
+			return "Too many outgoing messages are waiting to be sent"
+
 		}
     }
 }

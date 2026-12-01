@@ -43,6 +43,7 @@ public nonisolated struct IBPBOpenOrder: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The API client's order id.
   public var orderID: Int32 {
     get {_orderID ?? 0}
     set {_orderID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBOpenOrder: Sendable {
   /// Clears the value of `orderID`. Subsequent reads from it will return its default value.
   public mutating func clearOrderID() {self._orderID = nil}
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBOpenOrder: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// The currently active Order.
   public var order: IBPBOrder {
     get {_order ?? IBPBOrder()}
     set {_order = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBOpenOrder: Sendable {
   /// Clears the value of `order`. Subsequent reads from it will return its default value.
   public mutating func clearOrder() {self._order = nil}
 
+  /// The order's OrderState.
   public var orderState: IBPBOrderState {
     get {_orderState ?? IBPBOrderState()}
     set {_orderState = newValue}

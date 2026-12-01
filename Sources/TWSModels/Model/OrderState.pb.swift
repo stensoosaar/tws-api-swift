@@ -43,6 +43,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The order's current status.
   public var status: String {
     get {_storage._status ?? String()}
     set {_uniqueStorage()._status = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `status`. Subsequent reads from it will return its default value.
   public mutating func clearStatus() {_uniqueStorage()._status = nil}
 
+  /// The account's current initial margin.
   public var initMarginBefore: Double {
     get {_storage._initMarginBefore ?? 0}
     set {_uniqueStorage()._initMarginBefore = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `initMarginBefore`. Subsequent reads from it will return its default value.
   public mutating func clearInitMarginBefore() {_uniqueStorage()._initMarginBefore = nil}
 
+  /// The account's current maintenance margin.
   public var maintMarginBefore: Double {
     get {_storage._maintMarginBefore ?? 0}
     set {_uniqueStorage()._maintMarginBefore = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `maintMarginBefore`. Subsequent reads from it will return its default value.
   public mutating func clearMaintMarginBefore() {_uniqueStorage()._maintMarginBefore = nil}
 
+  /// The account's current equity with loan.
   public var equityWithLoanBefore: Double {
     get {_storage._equityWithLoanBefore ?? 0}
     set {_uniqueStorage()._equityWithLoanBefore = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `equityWithLoanBefore`. Subsequent reads from it will return its default value.
   public mutating func clearEquityWithLoanBefore() {_uniqueStorage()._equityWithLoanBefore = nil}
 
+  /// The change of the account's initial margin.
   public var initMarginChange: Double {
     get {_storage._initMarginChange ?? 0}
     set {_uniqueStorage()._initMarginChange = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `initMarginChange`. Subsequent reads from it will return its default value.
   public mutating func clearInitMarginChange() {_uniqueStorage()._initMarginChange = nil}
 
+  /// The change of the account's maintenance margin.
   public var maintMarginChange: Double {
     get {_storage._maintMarginChange ?? 0}
     set {_uniqueStorage()._maintMarginChange = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `maintMarginChange`. Subsequent reads from it will return its default value.
   public mutating func clearMaintMarginChange() {_uniqueStorage()._maintMarginChange = nil}
 
+  /// The change of the account's equity with loan.
   public var equityWithLoanChange: Double {
     get {_storage._equityWithLoanChange ?? 0}
     set {_uniqueStorage()._equityWithLoanChange = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `equityWithLoanChange`. Subsequent reads from it will return its default value.
   public mutating func clearEquityWithLoanChange() {_uniqueStorage()._equityWithLoanChange = nil}
 
+  /// The order's impact on the account's initial margin.
   public var initMarginAfter: Double {
     get {_storage._initMarginAfter ?? 0}
     set {_uniqueStorage()._initMarginAfter = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `initMarginAfter`. Subsequent reads from it will return its default value.
   public mutating func clearInitMarginAfter() {_uniqueStorage()._initMarginAfter = nil}
 
+  /// The order's impact on the account's maintenance margin.
   public var maintMarginAfter: Double {
     get {_storage._maintMarginAfter ?? 0}
     set {_uniqueStorage()._maintMarginAfter = newValue}
@@ -124,6 +133,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `maintMarginAfter`. Subsequent reads from it will return its default value.
   public mutating func clearMaintMarginAfter() {_uniqueStorage()._maintMarginAfter = nil}
 
+  /// Shows the impact the order would have on the account's equity with loan.
   public var equityWithLoanAfter: Double {
     get {_storage._equityWithLoanAfter ?? 0}
     set {_uniqueStorage()._equityWithLoanAfter = newValue}
@@ -133,6 +143,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `equityWithLoanAfter`. Subsequent reads from it will return its default value.
   public mutating func clearEquityWithLoanAfter() {_uniqueStorage()._equityWithLoanAfter = nil}
 
+  /// Additional order cost for fees and commissions.
   public var commissionAndFees: Double {
     get {_storage._commissionAndFees ?? 0}
     set {_uniqueStorage()._commissionAndFees = newValue}
@@ -142,6 +153,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `commissionAndFees`. Subsequent reads from it will return its default value.
   public mutating func clearCommissionAndFees() {_uniqueStorage()._commissionAndFees = nil}
 
+  /// Lowest possible commission and fee value for the order.
   public var minCommissionAndFees: Double {
     get {_storage._minCommissionAndFees ?? 0}
     set {_uniqueStorage()._minCommissionAndFees = newValue}
@@ -151,6 +163,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `minCommissionAndFees`. Subsequent reads from it will return its default value.
   public mutating func clearMinCommissionAndFees() {_uniqueStorage()._minCommissionAndFees = nil}
 
+  /// Highest possible commission and fee value for the order.
   public var maxCommissionAndFees: Double {
     get {_storage._maxCommissionAndFees ?? 0}
     set {_uniqueStorage()._maxCommissionAndFees = newValue}
@@ -160,6 +173,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `maxCommissionAndFees`. Subsequent reads from it will return its default value.
   public mutating func clearMaxCommissionAndFees() {_uniqueStorage()._maxCommissionAndFees = nil}
 
+  /// Type of currency representing commissions and fee values.
   public var commissionAndFeesCurrency: String {
     get {_storage._commissionAndFeesCurrency ?? String()}
     set {_uniqueStorage()._commissionAndFeesCurrency = newValue}
@@ -169,6 +183,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `commissionAndFeesCurrency`. Subsequent reads from it will return its default value.
   public mutating func clearCommissionAndFeesCurrency() {_uniqueStorage()._commissionAndFeesCurrency = nil}
 
+  /// Type of currency representing margin values.
   public var marginCurrency: String {
     get {_storage._marginCurrency ?? String()}
     set {_uniqueStorage()._marginCurrency = newValue}
@@ -178,6 +193,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `marginCurrency`. Subsequent reads from it will return its default value.
   public mutating func clearMarginCurrency() {_uniqueStorage()._marginCurrency = nil}
 
+  /// The account's expected initial margin outside of regular trading hours.
   public var initMarginBeforeOutsideRth: Double {
     get {_storage._initMarginBeforeOutsideRth ?? 0}
     set {_uniqueStorage()._initMarginBeforeOutsideRth = newValue}
@@ -187,6 +203,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `initMarginBeforeOutsideRth`. Subsequent reads from it will return its default value.
   public mutating func clearInitMarginBeforeOutsideRth() {_uniqueStorage()._initMarginBeforeOutsideRth = nil}
 
+  /// The account's expected maintenance margin outside of regular trading hours.
   public var maintMarginBeforeOutsideRth: Double {
     get {_storage._maintMarginBeforeOutsideRth ?? 0}
     set {_uniqueStorage()._maintMarginBeforeOutsideRth = newValue}
@@ -196,6 +213,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `maintMarginBeforeOutsideRth`. Subsequent reads from it will return its default value.
   public mutating func clearMaintMarginBeforeOutsideRth() {_uniqueStorage()._maintMarginBeforeOutsideRth = nil}
 
+  /// The account's expected equity with loan outside of regular trading hours.
   public var equityWithLoanBeforeOutsideRth: Double {
     get {_storage._equityWithLoanBeforeOutsideRth ?? 0}
     set {_uniqueStorage()._equityWithLoanBeforeOutsideRth = newValue}
@@ -205,6 +223,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `equityWithLoanBeforeOutsideRth`. Subsequent reads from it will return its default value.
   public mutating func clearEquityWithLoanBeforeOutsideRth() {_uniqueStorage()._equityWithLoanBeforeOutsideRth = nil}
 
+  /// The expected change of the account's initial margin outside of regular trading hours.
   public var initMarginChangeOutsideRth: Double {
     get {_storage._initMarginChangeOutsideRth ?? 0}
     set {_uniqueStorage()._initMarginChangeOutsideRth = newValue}
@@ -214,6 +233,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `initMarginChangeOutsideRth`. Subsequent reads from it will return its default value.
   public mutating func clearInitMarginChangeOutsideRth() {_uniqueStorage()._initMarginChangeOutsideRth = nil}
 
+  /// The expected change of the account's maintenance margin outside of regular trading hours.
   public var maintMarginChangeOutsideRth: Double {
     get {_storage._maintMarginChangeOutsideRth ?? 0}
     set {_uniqueStorage()._maintMarginChangeOutsideRth = newValue}
@@ -223,6 +243,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `maintMarginChangeOutsideRth`. Subsequent reads from it will return its default value.
   public mutating func clearMaintMarginChangeOutsideRth() {_uniqueStorage()._maintMarginChangeOutsideRth = nil}
 
+  /// The expected change of the account's equity with loan outside of regular trading hours.
   public var equityWithLoanChangeOutsideRth: Double {
     get {_storage._equityWithLoanChangeOutsideRth ?? 0}
     set {_uniqueStorage()._equityWithLoanChangeOutsideRth = newValue}
@@ -232,6 +253,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `equityWithLoanChangeOutsideRth`. Subsequent reads from it will return its default value.
   public mutating func clearEquityWithLoanChangeOutsideRth() {_uniqueStorage()._equityWithLoanChangeOutsideRth = nil}
 
+  /// The order's expected impact on the account's initial margin outside of regular trading hours.
   public var initMarginAfterOutsideRth: Double {
     get {_storage._initMarginAfterOutsideRth ?? 0}
     set {_uniqueStorage()._initMarginAfterOutsideRth = newValue}
@@ -241,6 +263,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `initMarginAfterOutsideRth`. Subsequent reads from it will return its default value.
   public mutating func clearInitMarginAfterOutsideRth() {_uniqueStorage()._initMarginAfterOutsideRth = nil}
 
+  /// The order's expected impact on the account's maintenance margin outside of regular trading hours.
   public var maintMarginAfterOutsideRth: Double {
     get {_storage._maintMarginAfterOutsideRth ?? 0}
     set {_uniqueStorage()._maintMarginAfterOutsideRth = newValue}
@@ -250,6 +273,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `maintMarginAfterOutsideRth`. Subsequent reads from it will return its default value.
   public mutating func clearMaintMarginAfterOutsideRth() {_uniqueStorage()._maintMarginAfterOutsideRth = nil}
 
+  /// Shows the expected impact the order would have on the account's equity with loan outside of regular trading hours.
   public var equityWithLoanAfterOutsideRth: Double {
     get {_storage._equityWithLoanAfterOutsideRth ?? 0}
     set {_uniqueStorage()._equityWithLoanAfterOutsideRth = newValue}
@@ -259,6 +283,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `equityWithLoanAfterOutsideRth`. Subsequent reads from it will return its default value.
   public mutating func clearEquityWithLoanAfterOutsideRth() {_uniqueStorage()._equityWithLoanAfterOutsideRth = nil}
 
+  /// Suggested size of the order based on account balances. 
   public var suggestedSize: String {
     get {_storage._suggestedSize ?? String()}
     set {_uniqueStorage()._suggestedSize = newValue}
@@ -268,6 +293,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `suggestedSize`. Subsequent reads from it will return its default value.
   public mutating func clearSuggestedSize() {_uniqueStorage()._suggestedSize = nil}
 
+  /// Audit trail details for why the order was rejected. 
   public var rejectReason: String {
     get {_storage._rejectReason ?? String()}
     set {_uniqueStorage()._rejectReason = newValue}
@@ -277,11 +303,13 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `rejectReason`. Subsequent reads from it will return its default value.
   public mutating func clearRejectReason() {_uniqueStorage()._rejectReason = nil}
 
+  /// Proto object containing order allocation behaviors.
   public var orderAllocations: [IBPBOrderAllocation] {
     get {_storage._orderAllocations}
     set {_uniqueStorage()._orderAllocations = newValue}
   }
 
+  /// If the order is warranted, a descriptive message will be provided.
   public var warningText: String {
     get {_storage._warningText ?? String()}
     set {_uniqueStorage()._warningText = newValue}
@@ -291,6 +319,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `warningText`. Subsequent reads from it will return its default value.
   public mutating func clearWarningText() {_uniqueStorage()._warningText = nil}
 
+  /// Time when the order was completed.
   public var completedTime: String {
     get {_storage._completedTime ?? String()}
     set {_uniqueStorage()._completedTime = newValue}
@@ -300,6 +329,7 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   /// Clears the value of `completedTime`. Subsequent reads from it will return its default value.
   public mutating func clearCompletedTime() {_uniqueStorage()._completedTime = nil}
 
+  /// The current status of the order. Supports "Inactive", "PendingSubmit", "PreSubmitted", "Submitted", "Filled", "PendingCancel", "PreCancelled", "Cancelled", "WarnState".
   public var completedStatus: String {
     get {_storage._completedStatus ?? String()}
     set {_uniqueStorage()._completedStatus = newValue}
@@ -308,6 +338,136 @@ public nonisolated struct IBPBOrderState: @unchecked Sendable {
   public var hasCompletedStatus: Bool {_storage._completedStatus != nil}
   /// Clears the value of `completedStatus`. Subsequent reads from it will return its default value.
   public mutating func clearCompletedStatus() {_uniqueStorage()._completedStatus = nil}
+
+  /// The average fill price of the order.
+  public var averagePrice: Double {
+    get {_storage._averagePrice ?? 0}
+    set {_uniqueStorage()._averagePrice = newValue}
+  }
+  /// Returns true if `averagePrice` has been explicitly set.
+  public var hasAveragePrice: Bool {_storage._averagePrice != nil}
+  /// Clears the value of `averagePrice`. Subsequent reads from it will return its default value.
+  public mutating func clearAveragePrice() {_uniqueStorage()._averagePrice = nil}
+
+  /// The quantity of the order that has been submitted.
+  public var submittedQuantity: String {
+    get {_storage._submittedQuantity ?? String()}
+    set {_uniqueStorage()._submittedQuantity = newValue}
+  }
+  /// Returns true if `submittedQuantity` has been explicitly set.
+  public var hasSubmittedQuantity: Bool {_storage._submittedQuantity != nil}
+  /// Clears the value of `submittedQuantity`. Subsequent reads from it will return its default value.
+  public mutating func clearSubmittedQuantity() {_uniqueStorage()._submittedQuantity = nil}
+
+  /// The current price of the order.
+  public var currentPrice: Double {
+    get {_storage._currentPrice ?? 0}
+    set {_uniqueStorage()._currentPrice = newValue}
+  }
+  /// Returns true if `currentPrice` has been explicitly set.
+  public var hasCurrentPrice: Bool {_storage._currentPrice != nil}
+  /// Clears the value of `currentPrice`. Subsequent reads from it will return its default value.
+  public mutating func clearCurrentPrice() {_uniqueStorage()._currentPrice = nil}
+
+  /// The number assigned by the broker to the client.
+  public var brokerToClientAssignedNumber: String {
+    get {_storage._brokerToClientAssignedNumber ?? String()}
+    set {_uniqueStorage()._brokerToClientAssignedNumber = newValue}
+  }
+  /// Returns true if `brokerToClientAssignedNumber` has been explicitly set.
+  public var hasBrokerToClientAssignedNumber: Bool {_storage._brokerToClientAssignedNumber != nil}
+  /// Clears the value of `brokerToClientAssignedNumber`. Subsequent reads from it will return its default value.
+  public mutating func clearBrokerToClientAssignedNumber() {_uniqueStorage()._brokerToClientAssignedNumber = nil}
+
+  /// The exchange to which the order is funded.
+  public var exchangeToFund: String {
+    get {_storage._exchangeToFund ?? String()}
+    set {_uniqueStorage()._exchangeToFund = newValue}
+  }
+  /// Returns true if `exchangeToFund` has been explicitly set.
+  public var hasExchangeToFund: Bool {_storage._exchangeToFund != nil}
+  /// Clears the value of `exchangeToFund`. Subsequent reads from it will return its default value.
+  public mutating func clearExchangeToFund() {_uniqueStorage()._exchangeToFund = nil}
+
+  /// Time when the order was most recently submitted or modified.
+  public var recentSubmitModifyTime: String {
+    get {_storage._recentSubmitModifyTime ?? String()}
+    set {_uniqueStorage()._recentSubmitModifyTime = newValue}
+  }
+  /// Returns true if `recentSubmitModifyTime` has been explicitly set.
+  public var hasRecentSubmitModifyTime: Bool {_storage._recentSubmitModifyTime != nil}
+  /// Clears the value of `recentSubmitModifyTime`. Subsequent reads from it will return its default value.
+  public mutating func clearRecentSubmitModifyTime() {_uniqueStorage()._recentSubmitModifyTime = nil}
+
+  /// Time when the order was submitted.
+  public var submitTime: String {
+    get {_storage._submitTime ?? String()}
+    set {_uniqueStorage()._submitTime = newValue}
+  }
+  /// Returns true if `submitTime` has been explicitly set.
+  public var hasSubmitTime: Bool {_storage._submitTime != nil}
+  /// Clears the value of `submitTime`. Subsequent reads from it will return its default value.
+  public mutating func clearSubmitTime() {_uniqueStorage()._submitTime = nil}
+
+  /// The routing strategy used for the order.
+  public var routingStrategy: String {
+    get {_storage._routingStrategy ?? String()}
+    set {_uniqueStorage()._routingStrategy = newValue}
+  }
+  /// Returns true if `routingStrategy` has been explicitly set.
+  public var hasRoutingStrategy: Bool {_storage._routingStrategy != nil}
+  /// Clears the value of `routingStrategy`. Subsequent reads from it will return its default value.
+  public mutating func clearRoutingStrategy() {_uniqueStorage()._routingStrategy = nil}
+
+  /// The user or desk the order is assigned to.
+  public var assignedTo: String {
+    get {_storage._assignedTo ?? String()}
+    set {_uniqueStorage()._assignedTo = newValue}
+  }
+  /// Returns true if `assignedTo` has been explicitly set.
+  public var hasAssignedTo: Bool {_storage._assignedTo != nil}
+  /// Clears the value of `assignedTo`. Subsequent reads from it will return its default value.
+  public mutating func clearAssignedTo() {_uniqueStorage()._assignedTo = nil}
+
+  /// Key identifying the trailing order.
+  public var trailingKey: String {
+    get {_storage._trailingKey ?? String()}
+    set {_uniqueStorage()._trailingKey = newValue}
+  }
+  /// Returns true if `trailingKey` has been explicitly set.
+  public var hasTrailingKey: Bool {_storage._trailingKey != nil}
+  /// Clears the value of `trailingKey`. Subsequent reads from it will return its default value.
+  public mutating func clearTrailingKey() {_uniqueStorage()._trailingKey = nil}
+
+  /// The cross type of the order.
+  public var crossType: String {
+    get {_storage._crossType ?? String()}
+    set {_uniqueStorage()._crossType = newValue}
+  }
+  /// Returns true if `crossType` has been explicitly set.
+  public var hasCrossType: Bool {_storage._crossType != nil}
+  /// Clears the value of `crossType`. Subsequent reads from it will return its default value.
+  public mutating func clearCrossType() {_uniqueStorage()._crossType = nil}
+
+  /// The session that owns the order ticket.
+  public var ticketOwnerSession: String {
+    get {_storage._ticketOwnerSession ?? String()}
+    set {_uniqueStorage()._ticketOwnerSession = newValue}
+  }
+  /// Returns true if `ticketOwnerSession` has been explicitly set.
+  public var hasTicketOwnerSession: Bool {_storage._ticketOwnerSession != nil}
+  /// Clears the value of `ticketOwnerSession`. Subsequent reads from it will return its default value.
+  public mutating func clearTicketOwnerSession() {_uniqueStorage()._ticketOwnerSession = nil}
+
+  /// The progress of a scale order.
+  public var scaleProgress: Int32 {
+    get {_storage._scaleProgress ?? 0}
+    set {_uniqueStorage()._scaleProgress = newValue}
+  }
+  /// Returns true if `scaleProgress` has been explicitly set.
+  public var hasScaleProgress: Bool {_storage._scaleProgress != nil}
+  /// Clears the value of `scaleProgress`. Subsequent reads from it will return its default value.
+  public mutating func clearScaleProgress() {_uniqueStorage()._scaleProgress = nil}
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()
 
@@ -322,7 +482,7 @@ fileprivate nonisolated let _protobuf_package = "protobuf"
 
 nonisolated extension IBPBOrderState: SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase, SwiftProtobuf._ProtoNameProviding {
   public static let protoMessageName: String = _protobuf_package + ".OrderState"
-  public static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}status\0\u{1}initMarginBefore\0\u{1}maintMarginBefore\0\u{1}equityWithLoanBefore\0\u{1}initMarginChange\0\u{1}maintMarginChange\0\u{1}equityWithLoanChange\0\u{1}initMarginAfter\0\u{1}maintMarginAfter\0\u{1}equityWithLoanAfter\0\u{1}commissionAndFees\0\u{1}minCommissionAndFees\0\u{1}maxCommissionAndFees\0\u{1}commissionAndFeesCurrency\0\u{1}marginCurrency\0\u{1}initMarginBeforeOutsideRTH\0\u{1}maintMarginBeforeOutsideRTH\0\u{1}equityWithLoanBeforeOutsideRTH\0\u{1}initMarginChangeOutsideRTH\0\u{1}maintMarginChangeOutsideRTH\0\u{1}equityWithLoanChangeOutsideRTH\0\u{1}initMarginAfterOutsideRTH\0\u{1}maintMarginAfterOutsideRTH\0\u{1}equityWithLoanAfterOutsideRTH\0\u{1}suggestedSize\0\u{1}rejectReason\0\u{1}orderAllocations\0\u{1}warningText\0\u{1}completedTime\0\u{1}completedStatus\0")
+  public static let _protobuf_nameMap = SwiftProtobuf._NameMap(bytecode: "\0\u{1}status\0\u{1}initMarginBefore\0\u{1}maintMarginBefore\0\u{1}equityWithLoanBefore\0\u{1}initMarginChange\0\u{1}maintMarginChange\0\u{1}equityWithLoanChange\0\u{1}initMarginAfter\0\u{1}maintMarginAfter\0\u{1}equityWithLoanAfter\0\u{1}commissionAndFees\0\u{1}minCommissionAndFees\0\u{1}maxCommissionAndFees\0\u{1}commissionAndFeesCurrency\0\u{1}marginCurrency\0\u{1}initMarginBeforeOutsideRTH\0\u{1}maintMarginBeforeOutsideRTH\0\u{1}equityWithLoanBeforeOutsideRTH\0\u{1}initMarginChangeOutsideRTH\0\u{1}maintMarginChangeOutsideRTH\0\u{1}equityWithLoanChangeOutsideRTH\0\u{1}initMarginAfterOutsideRTH\0\u{1}maintMarginAfterOutsideRTH\0\u{1}equityWithLoanAfterOutsideRTH\0\u{1}suggestedSize\0\u{1}rejectReason\0\u{1}orderAllocations\0\u{1}warningText\0\u{1}completedTime\0\u{1}completedStatus\0\u{1}averagePrice\0\u{1}submittedQuantity\0\u{1}currentPrice\0\u{1}brokerToClientAssignedNumber\0\u{1}exchangeToFund\0\u{1}recentSubmitModifyTime\0\u{1}submitTime\0\u{1}routingStrategy\0\u{1}assignedTo\0\u{1}trailingKey\0\u{1}crossType\0\u{1}ticketOwnerSession\0\u{1}scaleProgress\0")
 
   fileprivate class _StorageClass {
     var _status: String? = nil
@@ -355,6 +515,19 @@ nonisolated extension IBPBOrderState: SwiftProtobuf.Message, SwiftProtobuf._Mess
     var _warningText: String? = nil
     var _completedTime: String? = nil
     var _completedStatus: String? = nil
+    var _averagePrice: Double? = nil
+    var _submittedQuantity: String? = nil
+    var _currentPrice: Double? = nil
+    var _brokerToClientAssignedNumber: String? = nil
+    var _exchangeToFund: String? = nil
+    var _recentSubmitModifyTime: String? = nil
+    var _submitTime: String? = nil
+    var _routingStrategy: String? = nil
+    var _assignedTo: String? = nil
+    var _trailingKey: String? = nil
+    var _crossType: String? = nil
+    var _ticketOwnerSession: String? = nil
+    var _scaleProgress: Int32? = nil
 
       // This property is used as the initial default value for new instances of the type.
       // The type itself is protecting the reference to its storage via CoW semantics.
@@ -395,6 +568,19 @@ nonisolated extension IBPBOrderState: SwiftProtobuf.Message, SwiftProtobuf._Mess
       _warningText = source._warningText
       _completedTime = source._completedTime
       _completedStatus = source._completedStatus
+      _averagePrice = source._averagePrice
+      _submittedQuantity = source._submittedQuantity
+      _currentPrice = source._currentPrice
+      _brokerToClientAssignedNumber = source._brokerToClientAssignedNumber
+      _exchangeToFund = source._exchangeToFund
+      _recentSubmitModifyTime = source._recentSubmitModifyTime
+      _submitTime = source._submitTime
+      _routingStrategy = source._routingStrategy
+      _assignedTo = source._assignedTo
+      _trailingKey = source._trailingKey
+      _crossType = source._crossType
+      _ticketOwnerSession = source._ticketOwnerSession
+      _scaleProgress = source._scaleProgress
     }
   }
 
@@ -443,6 +629,19 @@ nonisolated extension IBPBOrderState: SwiftProtobuf.Message, SwiftProtobuf._Mess
         case 28: try { try decoder.decodeSingularStringField(value: &_storage._warningText) }()
         case 29: try { try decoder.decodeSingularStringField(value: &_storage._completedTime) }()
         case 30: try { try decoder.decodeSingularStringField(value: &_storage._completedStatus) }()
+        case 31: try { try decoder.decodeSingularDoubleField(value: &_storage._averagePrice) }()
+        case 32: try { try decoder.decodeSingularStringField(value: &_storage._submittedQuantity) }()
+        case 33: try { try decoder.decodeSingularDoubleField(value: &_storage._currentPrice) }()
+        case 34: try { try decoder.decodeSingularStringField(value: &_storage._brokerToClientAssignedNumber) }()
+        case 35: try { try decoder.decodeSingularStringField(value: &_storage._exchangeToFund) }()
+        case 36: try { try decoder.decodeSingularStringField(value: &_storage._recentSubmitModifyTime) }()
+        case 37: try { try decoder.decodeSingularStringField(value: &_storage._submitTime) }()
+        case 38: try { try decoder.decodeSingularStringField(value: &_storage._routingStrategy) }()
+        case 39: try { try decoder.decodeSingularStringField(value: &_storage._assignedTo) }()
+        case 40: try { try decoder.decodeSingularStringField(value: &_storage._trailingKey) }()
+        case 41: try { try decoder.decodeSingularStringField(value: &_storage._crossType) }()
+        case 42: try { try decoder.decodeSingularStringField(value: &_storage._ticketOwnerSession) }()
+        case 43: try { try decoder.decodeSingularInt32Field(value: &_storage._scaleProgress) }()
         default: break
         }
       }
@@ -545,6 +744,45 @@ nonisolated extension IBPBOrderState: SwiftProtobuf.Message, SwiftProtobuf._Mess
       try { if let v = _storage._completedStatus {
         try visitor.visitSingularStringField(value: v, fieldNumber: 30)
       } }()
+      try { if let v = _storage._averagePrice {
+        try visitor.visitSingularDoubleField(value: v, fieldNumber: 31)
+      } }()
+      try { if let v = _storage._submittedQuantity {
+        try visitor.visitSingularStringField(value: v, fieldNumber: 32)
+      } }()
+      try { if let v = _storage._currentPrice {
+        try visitor.visitSingularDoubleField(value: v, fieldNumber: 33)
+      } }()
+      try { if let v = _storage._brokerToClientAssignedNumber {
+        try visitor.visitSingularStringField(value: v, fieldNumber: 34)
+      } }()
+      try { if let v = _storage._exchangeToFund {
+        try visitor.visitSingularStringField(value: v, fieldNumber: 35)
+      } }()
+      try { if let v = _storage._recentSubmitModifyTime {
+        try visitor.visitSingularStringField(value: v, fieldNumber: 36)
+      } }()
+      try { if let v = _storage._submitTime {
+        try visitor.visitSingularStringField(value: v, fieldNumber: 37)
+      } }()
+      try { if let v = _storage._routingStrategy {
+        try visitor.visitSingularStringField(value: v, fieldNumber: 38)
+      } }()
+      try { if let v = _storage._assignedTo {
+        try visitor.visitSingularStringField(value: v, fieldNumber: 39)
+      } }()
+      try { if let v = _storage._trailingKey {
+        try visitor.visitSingularStringField(value: v, fieldNumber: 40)
+      } }()
+      try { if let v = _storage._crossType {
+        try visitor.visitSingularStringField(value: v, fieldNumber: 41)
+      } }()
+      try { if let v = _storage._ticketOwnerSession {
+        try visitor.visitSingularStringField(value: v, fieldNumber: 42)
+      } }()
+      try { if let v = _storage._scaleProgress {
+        try visitor.visitSingularInt32Field(value: v, fieldNumber: 43)
+      } }()
     }
     try unknownFields.traverse(visitor: &visitor)
   }
@@ -584,6 +822,19 @@ nonisolated extension IBPBOrderState: SwiftProtobuf.Message, SwiftProtobuf._Mess
         if _storage._warningText != rhs_storage._warningText {return false}
         if _storage._completedTime != rhs_storage._completedTime {return false}
         if _storage._completedStatus != rhs_storage._completedStatus {return false}
+        if _storage._averagePrice != rhs_storage._averagePrice {return false}
+        if _storage._submittedQuantity != rhs_storage._submittedQuantity {return false}
+        if _storage._currentPrice != rhs_storage._currentPrice {return false}
+        if _storage._brokerToClientAssignedNumber != rhs_storage._brokerToClientAssignedNumber {return false}
+        if _storage._exchangeToFund != rhs_storage._exchangeToFund {return false}
+        if _storage._recentSubmitModifyTime != rhs_storage._recentSubmitModifyTime {return false}
+        if _storage._submitTime != rhs_storage._submitTime {return false}
+        if _storage._routingStrategy != rhs_storage._routingStrategy {return false}
+        if _storage._assignedTo != rhs_storage._assignedTo {return false}
+        if _storage._trailingKey != rhs_storage._trailingKey {return false}
+        if _storage._crossType != rhs_storage._crossType {return false}
+        if _storage._ticketOwnerSession != rhs_storage._ticketOwnerSession {return false}
+        if _storage._scaleProgress != rhs_storage._scaleProgress {return false}
         return true
       }
       if !storagesAreEqual {return false}

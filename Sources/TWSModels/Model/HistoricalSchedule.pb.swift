@@ -43,6 +43,7 @@ public nonisolated struct IBPBHistoricalSchedule: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBHistoricalSchedule: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// The datetime when the request should be submitted. Formatted as "YYYYMMDD-HH:mm:ss" to assume UTC or "YYYYMMDD HH:mm:ss TMZ".
   public var startDateTime: String {
     get {_startDateTime ?? String()}
     set {_startDateTime = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBHistoricalSchedule: Sendable {
   /// Clears the value of `startDateTime`. Subsequent reads from it will return its default value.
   public mutating func clearStartDateTime() {self._startDateTime = nil}
 
+  /// The request's end date and time. This should be formatted as "YYYYMMDD HH:mm:ss TMZ" or an empty string indicates current present moment.
   public var endDateTime: String {
     get {_endDateTime ?? String()}
     set {_endDateTime = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBHistoricalSchedule: Sendable {
   /// Clears the value of `endDateTime`. Subsequent reads from it will return its default value.
   public mutating func clearEndDateTime() {self._endDateTime = nil}
 
+  /// Timezone of the schedule request.
   public var timeZone: String {
     get {_timeZone ?? String()}
     set {_timeZone = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBHistoricalSchedule: Sendable {
   /// Clears the value of `timeZone`. Subsequent reads from it will return its default value.
   public mutating func clearTimeZone() {self._timeZone = nil}
 
+  /// An array of objects containing Start, End, and Ref Date.
   public var historicalSessions: [IBPBHistoricalSession] = []
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

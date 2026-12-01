@@ -43,6 +43,7 @@ public nonisolated struct IBPBTickAttribLast: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Indicate that a price is beyond the prior limit.
   public var pastLimit: Bool {
     get {_pastLimit ?? false}
     set {_pastLimit = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBTickAttribLast: Sendable {
   /// Clears the value of `pastLimit`. Subsequent reads from it will return its default value.
   public mutating func clearPastLimit() {self._pastLimit = nil}
 
+  /// Flag if the tick was initially unreported.
   public var unreported: Bool {
     get {_unreported ?? false}
     set {_unreported = newValue}

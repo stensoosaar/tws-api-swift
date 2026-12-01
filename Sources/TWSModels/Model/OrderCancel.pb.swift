@@ -43,6 +43,7 @@ public nonisolated struct IBPBOrderCancel: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Used by brokers and advisors when manually entering an order cancellation request. Format should be "YYYYMMDD-HH:mm:ss" using UTC as the timezone value.
   public var manualOrderCancelTime: String {
     get {_manualOrderCancelTime ?? String()}
     set {_manualOrderCancelTime = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBOrderCancel: Sendable {
   /// Clears the value of `manualOrderCancelTime`. Subsequent reads from it will return its default value.
   public mutating func clearManualOrderCancelTime() {self._manualOrderCancelTime = nil}
 
+  /// Following [CME Rule 576](https://www.cmegroup.com/rulebook/files/cme-group-Rule-576.pdf), the ExtOperator field will signify the unique API operator at the time of trading for order management.
   public var extOperator: String {
     get {_extOperator ?? String()}
     set {_extOperator = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBOrderCancel: Sendable {
   /// Clears the value of `extOperator`. Subsequent reads from it will return its default value.
   public mutating func clearExtOperator() {self._extOperator = nil}
 
+  /// Following [CME Rule 576](https://www.cmegroup.com/rulebook/files/cme-group-Rule-576.pdf), the ManualOrderIndicator field will signify if an order is manual (1) or automated (0).
   public var manualOrderIndicator: Int32 {
     get {_manualOrderIndicator ?? 0}
     set {_manualOrderIndicator = newValue}

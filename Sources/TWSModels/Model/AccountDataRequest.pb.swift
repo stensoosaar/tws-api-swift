@@ -43,6 +43,7 @@ public nonisolated struct IBPBAccountDataRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Indicate if data should be continuously returned.
   public var subscribe: Bool {
     get {_subscribe ?? false}
     set {_subscribe = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBAccountDataRequest: Sendable {
   /// Clears the value of `subscribe`. Subsequent reads from it will return its default value.
   public mutating func clearSubscribe() {self._subscribe = nil}
 
+  /// Account code identifying the account to receive updates for.
   public var acctCode: String {
     get {_acctCode ?? String()}
     set {_acctCode = newValue}

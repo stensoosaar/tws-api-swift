@@ -43,6 +43,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The market name for this product.
   public var marketName: String {
     get {_storage._marketName ?? String()}
     set {_uniqueStorage()._marketName = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `marketName`. Subsequent reads from it will return its default value.
   public mutating func clearMarketName() {_uniqueStorage()._marketName = nil}
 
+  /// The minimum allowed price variation. Note that many securities vary their minimum tick size according to their price. This value will only show the smallest of the different minimum tick sizes regardless of the product's price. Full information about the minimum increment price structure can be obtained with the reqMarketRule function or the IB Contract and Security Search site.
   public var minTick: String {
     get {_storage._minTick ?? String()}
     set {_uniqueStorage()._minTick = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `minTick`. Subsequent reads from it will return its default value.
   public mutating func clearMinTick() {_uniqueStorage()._minTick = nil}
 
+  /// Supported order types for this product.
   public var orderTypes: String {
     get {_storage._orderTypes ?? String()}
     set {_uniqueStorage()._orderTypes = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `orderTypes`. Subsequent reads from it will return its default value.
   public mutating func clearOrderTypes() {_uniqueStorage()._orderTypes = nil}
 
+  /// Valid exchange fields when placing an order for this contract.
   public var validExchanges: String {
     get {_storage._validExchanges ?? String()}
     set {_uniqueStorage()._validExchanges = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `validExchanges`. Subsequent reads from it will return its default value.
   public mutating func clearValidExchanges() {_uniqueStorage()._validExchanges = nil}
 
+  /// Price scaling indicating distinction of the market data or order prices against the traded currency. As an example, SHEL@LSE maintains a currency in Great British Pounds; however, quotes are displayed in Pence, so the displayed price is 100x (magnified) what an order is submitted as.  
   public var priceMagnifier: Int32 {
     get {_storage._priceMagnifier ?? 0}
     set {_uniqueStorage()._priceMagnifier = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `priceMagnifier`. Subsequent reads from it will return its default value.
   public mutating func clearPriceMagnifier() {_uniqueStorage()._priceMagnifier = nil}
 
+  /// Underlying contract identifier for our derivative contract.
   public var underConID: Int32 {
     get {_storage._underConID ?? 0}
     set {_uniqueStorage()._underConID = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `underConID`. Subsequent reads from it will return its default value.
   public mutating func clearUnderConID() {_uniqueStorage()._underConID = nil}
 
+  /// Descriptive name of the product.
   public var longName: String {
     get {_storage._longName ?? String()}
     set {_uniqueStorage()._longName = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `longName`. Subsequent reads from it will return its default value.
   public mutating func clearLongName() {_uniqueStorage()._longName = nil}
 
+  /// The contract month of the underlying for a Future contract.
   public var contractMonth: String {
     get {_storage._contractMonth ?? String()}
     set {_uniqueStorage()._contractMonth = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `contractMonth`. Subsequent reads from it will return its default value.
   public mutating func clearContractMonth() {_uniqueStorage()._contractMonth = nil}
 
+  /// The industry classification of the underlying/product.
   public var industry: String {
     get {_storage._industry ?? String()}
     set {_uniqueStorage()._industry = newValue}
@@ -124,6 +133,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `industry`. Subsequent reads from it will return its default value.
   public mutating func clearIndustry() {_uniqueStorage()._industry = nil}
 
+  /// The industry category of the underlying.
   public var category: String {
     get {_storage._category ?? String()}
     set {_uniqueStorage()._category = newValue}
@@ -133,6 +143,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `category`. Subsequent reads from it will return its default value.
   public mutating func clearCategory() {_uniqueStorage()._category = nil}
 
+  /// The industry subcategory of the underlying.
   public var subcategory: String {
     get {_storage._subcategory ?? String()}
     set {_uniqueStorage()._subcategory = newValue}
@@ -142,6 +153,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `subcategory`. Subsequent reads from it will return its default value.
   public mutating func clearSubcategory() {_uniqueStorage()._subcategory = nil}
 
+  /// The time zone for the trading hours of the product.
   public var timeZoneID: String {
     get {_storage._timeZoneID ?? String()}
     set {_uniqueStorage()._timeZoneID = newValue}
@@ -151,6 +163,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `timeZoneID`. Subsequent reads from it will return its default value.
   public mutating func clearTimeZoneID() {_uniqueStorage()._timeZoneID = nil}
 
+  /// The trading hours of the product. This value will contain the trading hours of the current day as well as the next's.
   public var tradingHours: String {
     get {_storage._tradingHours ?? String()}
     set {_uniqueStorage()._tradingHours = newValue}
@@ -160,6 +173,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `tradingHours`. Subsequent reads from it will return its default value.
   public mutating func clearTradingHours() {_uniqueStorage()._tradingHours = nil}
 
+  /// The liquid hours of the product. This value will contain the liquid hours (regular trading hours) of the contract on the specified exchange. 
   public var liquidHours: String {
     get {_storage._liquidHours ?? String()}
     set {_uniqueStorage()._liquidHours = newValue}
@@ -169,6 +183,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `liquidHours`. Subsequent reads from it will return its default value.
   public mutating func clearLiquidHours() {_uniqueStorage()._liquidHours = nil}
 
+  /// Contains the Economic Value Rule name and the respective optional argument. The two values should be separated by a colon.
   public var evRule: String {
     get {_storage._evRule ?? String()}
     set {_uniqueStorage()._evRule = newValue}
@@ -178,6 +193,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `evRule`. Subsequent reads from it will return its default value.
   public mutating func clearEvRule() {_uniqueStorage()._evRule = nil}
 
+  /// Tells you approximately how much the market value of a contract would change if the price were to change by 1. It cannot be used to get market value by multiplying the price by the approximate multiplier.
   public var evMultiplier: Double {
     get {_storage._evMultiplier ?? 0}
     set {_uniqueStorage()._evMultiplier = newValue}
@@ -187,11 +203,13 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `evMultiplier`. Subsequent reads from it will return its default value.
   public mutating func clearEvMultiplier() {_uniqueStorage()._evMultiplier = nil}
 
+  /// A list of contract identifiers that the customer is allowed to view. CUSIP/ISIN/etc. For US stocks.
   public var secIDList: Dictionary<String,String> {
     get {_storage._secIDList}
     set {_uniqueStorage()._secIDList = newValue}
   }
 
+  /// Aggregated group Indicates the smart-routing group to which a contract belongs. contracts which cannot be smart-routed have aggGroup = -1.
   public var aggGroup: Int32 {
     get {_storage._aggGroup ?? 0}
     set {_uniqueStorage()._aggGroup = newValue}
@@ -201,6 +219,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `aggGroup`. Subsequent reads from it will return its default value.
   public mutating func clearAggGroup() {_uniqueStorage()._aggGroup = nil}
 
+  /// Underlying contract's symbol for our derivative contract.
   public var underSymbol: String {
     get {_storage._underSymbol ?? String()}
     set {_uniqueStorage()._underSymbol = newValue}
@@ -210,6 +229,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `underSymbol`. Subsequent reads from it will return its default value.
   public mutating func clearUnderSymbol() {_uniqueStorage()._underSymbol = nil}
 
+  /// Underlying contract's security type (STK, IND) for our derivative contract.
   public var underSecType: String {
     get {_storage._underSecType ?? String()}
     set {_uniqueStorage()._underSecType = newValue}
@@ -219,6 +239,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `underSecType`. Subsequent reads from it will return its default value.
   public mutating func clearUnderSecType() {_uniqueStorage()._underSecType = nil}
 
+  /// The list of market rule IDs separated by comma Market rule IDs can be used to determine the minimum price increment at a given price.
   public var marketRuleIds: String {
     get {_storage._marketRuleIds ?? String()}
     set {_uniqueStorage()._marketRuleIds = newValue}
@@ -228,6 +249,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `marketRuleIds`. Subsequent reads from it will return its default value.
   public mutating func clearMarketRuleIds() {_uniqueStorage()._marketRuleIds = nil}
 
+  /// Expiration date for the contract in contrast to the last trading date.
   public var realExpirationDate: String {
     get {_storage._realExpirationDate ?? String()}
     set {_uniqueStorage()._realExpirationDate = newValue}
@@ -237,6 +259,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `realExpirationDate`. Subsequent reads from it will return its default value.
   public mutating func clearRealExpirationDate() {_uniqueStorage()._realExpirationDate = nil}
 
+  /// Stock type: Common, CORP, ADR, ETF, ETN, REIT, CEF, ETMF, EFN.
   public var stockType: String {
     get {_storage._stockType ?? String()}
     set {_uniqueStorage()._stockType = newValue}
@@ -246,6 +269,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `stockType`. Subsequent reads from it will return its default value.
   public mutating func clearStockType() {_uniqueStorage()._stockType = nil}
 
+  /// Order's minimal size.
   public var minSize: String {
     get {_storage._minSize ?? String()}
     set {_uniqueStorage()._minSize = newValue}
@@ -255,6 +279,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `minSize`. Subsequent reads from it will return its default value.
   public mutating func clearMinSize() {_uniqueStorage()._minSize = nil}
 
+  /// Order's size increment.
   public var sizeIncrement: String {
     get {_storage._sizeIncrement ?? String()}
     set {_uniqueStorage()._sizeIncrement = newValue}
@@ -264,6 +289,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `sizeIncrement`. Subsequent reads from it will return its default value.
   public mutating func clearSizeIncrement() {_uniqueStorage()._sizeIncrement = nil}
 
+  /// Order's suggested size increment.
   public var suggestedSizeIncrement: String {
     get {_storage._suggestedSizeIncrement ?? String()}
     set {_uniqueStorage()._suggestedSizeIncrement = newValue}
@@ -273,7 +299,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `suggestedSizeIncrement`. Subsequent reads from it will return its default value.
   public mutating func clearSuggestedSizeIncrement() {_uniqueStorage()._suggestedSizeIncrement = nil}
 
-  /// fund	fields
+  /// Fund's name.
   public var fundName: String {
     get {_storage._fundName ?? String()}
     set {_uniqueStorage()._fundName = newValue}
@@ -283,6 +309,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundName`. Subsequent reads from it will return its default value.
   public mutating func clearFundName() {_uniqueStorage()._fundName = nil}
 
+  /// Fund's family.
   public var fundFamily: String {
     get {_storage._fundFamily ?? String()}
     set {_uniqueStorage()._fundFamily = newValue}
@@ -292,6 +319,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundFamily`. Subsequent reads from it will return its default value.
   public mutating func clearFundFamily() {_uniqueStorage()._fundFamily = nil}
 
+  /// Fund's type.
   public var fundType: String {
     get {_storage._fundType ?? String()}
     set {_uniqueStorage()._fundType = newValue}
@@ -301,6 +329,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundType`. Subsequent reads from it will return its default value.
   public mutating func clearFundType() {_uniqueStorage()._fundType = nil}
 
+  /// Fund's front load.
   public var fundFrontLoad: String {
     get {_storage._fundFrontLoad ?? String()}
     set {_uniqueStorage()._fundFrontLoad = newValue}
@@ -310,6 +339,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundFrontLoad`. Subsequent reads from it will return its default value.
   public mutating func clearFundFrontLoad() {_uniqueStorage()._fundFrontLoad = nil}
 
+  /// Fund's back load.
   public var fundBackLoad: String {
     get {_storage._fundBackLoad ?? String()}
     set {_uniqueStorage()._fundBackLoad = newValue}
@@ -319,6 +349,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundBackLoad`. Subsequent reads from it will return its default value.
   public mutating func clearFundBackLoad() {_uniqueStorage()._fundBackLoad = nil}
 
+  /// Fund's back load time interval.
   public var fundBackLoadTimeInterval: String {
     get {_storage._fundBackLoadTimeInterval ?? String()}
     set {_uniqueStorage()._fundBackLoadTimeInterval = newValue}
@@ -328,6 +359,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundBackLoadTimeInterval`. Subsequent reads from it will return its default value.
   public mutating func clearFundBackLoadTimeInterval() {_uniqueStorage()._fundBackLoadTimeInterval = nil}
 
+  /// Fund's management fee.
   public var fundManagementFee: String {
     get {_storage._fundManagementFee ?? String()}
     set {_uniqueStorage()._fundManagementFee = newValue}
@@ -337,6 +369,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundManagementFee`. Subsequent reads from it will return its default value.
   public mutating func clearFundManagementFee() {_uniqueStorage()._fundManagementFee = nil}
 
+  /// Fund closed flag.
   public var fundClosed: Bool {
     get {_storage._fundClosed ?? false}
     set {_uniqueStorage()._fundClosed = newValue}
@@ -346,6 +379,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundClosed`. Subsequent reads from it will return its default value.
   public mutating func clearFundClosed() {_uniqueStorage()._fundClosed = nil}
 
+  /// Fund closed for new investors flag.
   public var fundClosedForNewInvestors: Bool {
     get {_storage._fundClosedForNewInvestors ?? false}
     set {_uniqueStorage()._fundClosedForNewInvestors = newValue}
@@ -355,6 +389,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundClosedForNewInvestors`. Subsequent reads from it will return its default value.
   public mutating func clearFundClosedForNewInvestors() {_uniqueStorage()._fundClosedForNewInvestors = nil}
 
+  /// Fund closed for new money flag.
   public var fundClosedForNewMoney: Bool {
     get {_storage._fundClosedForNewMoney ?? false}
     set {_uniqueStorage()._fundClosedForNewMoney = newValue}
@@ -364,6 +399,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundClosedForNewMoney`. Subsequent reads from it will return its default value.
   public mutating func clearFundClosedForNewMoney() {_uniqueStorage()._fundClosedForNewMoney = nil}
 
+  /// Fund's notify amount.
   public var fundNotifyAmount: String {
     get {_storage._fundNotifyAmount ?? String()}
     set {_uniqueStorage()._fundNotifyAmount = newValue}
@@ -373,6 +409,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundNotifyAmount`. Subsequent reads from it will return its default value.
   public mutating func clearFundNotifyAmount() {_uniqueStorage()._fundNotifyAmount = nil}
 
+  /// Fund's minimum initial purchase.
   public var fundMinimumInitialPurchase: String {
     get {_storage._fundMinimumInitialPurchase ?? String()}
     set {_uniqueStorage()._fundMinimumInitialPurchase = newValue}
@@ -382,6 +419,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundMinimumInitialPurchase`. Subsequent reads from it will return its default value.
   public mutating func clearFundMinimumInitialPurchase() {_uniqueStorage()._fundMinimumInitialPurchase = nil}
 
+  /// Minimum purchase for additional fund contracts.
   public var fundMinimumSubsequentPurchase: String {
     get {_storage._fundMinimumSubsequentPurchase ?? String()}
     set {_uniqueStorage()._fundMinimumSubsequentPurchase = newValue}
@@ -391,6 +429,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundMinimumSubsequentPurchase`. Subsequent reads from it will return its default value.
   public mutating func clearFundMinimumSubsequentPurchase() {_uniqueStorage()._fundMinimumSubsequentPurchase = nil}
 
+  /// Home state for the fund's Blue Sky filing.
   public var fundBlueSkyStates: String {
     get {_storage._fundBlueSkyStates ?? String()}
     set {_uniqueStorage()._fundBlueSkyStates = newValue}
@@ -400,6 +439,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundBlueSkyStates`. Subsequent reads from it will return its default value.
   public mutating func clearFundBlueSkyStates() {_uniqueStorage()._fundBlueSkyStates = nil}
 
+  /// Home territory for the fund's Blue Sky filing.
   public var fundBlueSkyTerritories: String {
     get {_storage._fundBlueSkyTerritories ?? String()}
     set {_uniqueStorage()._fundBlueSkyTerritories = newValue}
@@ -409,6 +449,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundBlueSkyTerritories`. Subsequent reads from it will return its default value.
   public mutating func clearFundBlueSkyTerritories() {_uniqueStorage()._fundBlueSkyTerritories = nil}
 
+  /// Fund's distribution policy indicator.
   public var fundDistributionPolicyIndicator: String {
     get {_storage._fundDistributionPolicyIndicator ?? String()}
     set {_uniqueStorage()._fundDistributionPolicyIndicator = newValue}
@@ -418,6 +459,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundDistributionPolicyIndicator`. Subsequent reads from it will return its default value.
   public mutating func clearFundDistributionPolicyIndicator() {_uniqueStorage()._fundDistributionPolicyIndicator = nil}
 
+  /// Fund's asset type.
   public var fundAssetType: String {
     get {_storage._fundAssetType ?? String()}
     set {_uniqueStorage()._fundAssetType = newValue}
@@ -427,7 +469,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `fundAssetType`. Subsequent reads from it will return its default value.
   public mutating func clearFundAssetType() {_uniqueStorage()._fundAssetType = nil}
 
-  /// bond fields
+  /// The nine-character bond CUSIP. For Bonds only. Receiving CUSIPs requires a CUSIP market data subscription.
   public var cusip: String {
     get {_storage._cusip ?? String()}
     set {_uniqueStorage()._cusip = newValue}
@@ -437,6 +479,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `cusip`. Subsequent reads from it will return its default value.
   public mutating func clearCusip() {_uniqueStorage()._cusip = nil}
 
+  /// The date the bond was issued. This field is currently not available from the TWS API. For Bonds only. Not currently implemented due to bond market data restrictions.
   public var issueDate: String {
     get {_storage._issueDate ?? String()}
     set {_uniqueStorage()._issueDate = newValue}
@@ -446,6 +489,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `issueDate`. Subsequent reads from it will return its default value.
   public mutating func clearIssueDate() {_uniqueStorage()._issueDate = nil}
 
+  /// Identifies the credit rating of the issuer. This field is not currently available from the TWS API. For Bonds only. A higher credit rating generally indicates a less risky investment. Bond ratings are from Moody's and S&P respectively. Not currently implemented due to bond market data restrictions.
   public var ratings: String {
     get {_storage._ratings ?? String()}
     set {_uniqueStorage()._ratings = newValue}
@@ -455,6 +499,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `ratings`. Subsequent reads from it will return its default value.
   public mutating func clearRatings() {_uniqueStorage()._ratings = nil}
 
+  /// The type of bond.
   public var bondType: String {
     get {_storage._bondType ?? String()}
     set {_uniqueStorage()._bondType = newValue}
@@ -464,6 +509,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `bondType`. Subsequent reads from it will return its default value.
   public mutating func clearBondType() {_uniqueStorage()._bondType = nil}
 
+  /// The interest rate used to calculate the amount you will receive in interest payments over the course of the year. This field is currently not available from the TWS API. For Bonds only.
   public var coupon: Double {
     get {_storage._coupon ?? 0}
     set {_uniqueStorage()._coupon = newValue}
@@ -473,6 +519,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `coupon`. Subsequent reads from it will return its default value.
   public mutating func clearCoupon() {_uniqueStorage()._coupon = nil}
 
+  /// The type of bond coupon. This field is currently not available from the TWS API. For Bonds only.
   public var couponType: String {
     get {_storage._couponType ?? String()}
     set {_uniqueStorage()._couponType = newValue}
@@ -482,6 +529,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `couponType`. Subsequent reads from it will return its default value.
   public mutating func clearCouponType() {_uniqueStorage()._couponType = nil}
 
+  /// Indicates a debt instrument that can be converted into stock (equity) at a predetermined time at the discretion of the bondholder.
   public var convertible: Bool {
     get {_storage._convertible ?? false}
     set {_uniqueStorage()._convertible = newValue}
@@ -491,6 +539,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `convertible`. Subsequent reads from it will return its default value.
   public mutating func clearConvertible() {_uniqueStorage()._convertible = nil}
 
+  /// Indicates a debt security that lets the issuer buy back or redeem the principal before the scheduled maturity date.
   public var callable: Bool {
     get {_storage._callable ?? false}
     set {_uniqueStorage()._callable = newValue}
@@ -500,6 +549,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `callable`. Subsequent reads from it will return its default value.
   public mutating func clearCallable() {_uniqueStorage()._callable = nil}
 
+  /// Indicates a debt security that lets the bondholder require the issuer to repurchase the bond at specified dates before its maturity.
   public var puttable: Bool {
     get {_storage._puttable ?? false}
     set {_uniqueStorage()._puttable = newValue}
@@ -509,6 +559,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `puttable`. Subsequent reads from it will return its default value.
   public mutating func clearPuttable() {_uniqueStorage()._puttable = nil}
 
+  /// A description string containing further descriptive information about the bond. For Bonds only.
   public var descAppend: String {
     get {_storage._descAppend ?? String()}
     set {_uniqueStorage()._descAppend = newValue}
@@ -518,6 +569,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `descAppend`. Subsequent reads from it will return its default value.
   public mutating func clearDescAppend() {_uniqueStorage()._descAppend = nil}
 
+  /// Only if bond has embedded options. This field is currently not available from the TWS API. Refers to callable bonds and puttable bonds. Available in TWS description window for bonds.
   public var nextOptionDate: String {
     get {_storage._nextOptionDate ?? String()}
     set {_uniqueStorage()._nextOptionDate = newValue}
@@ -527,6 +579,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `nextOptionDate`. Subsequent reads from it will return its default value.
   public mutating func clearNextOptionDate() {_uniqueStorage()._nextOptionDate = nil}
 
+  /// Type of embedded option. This field is currently not available from the TWS API. Only if bond has embedded options.
   public var nextOptionType: String {
     get {_storage._nextOptionType ?? String()}
     set {_uniqueStorage()._nextOptionType = newValue}
@@ -536,6 +589,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `nextOptionType`. Subsequent reads from it will return its default value.
   public mutating func clearNextOptionType() {_uniqueStorage()._nextOptionType = nil}
 
+  /// Only if bond has embedded options. This field is currently not available from the TWS API. For Bonds only.
   public var nextOptionPartial: Bool {
     get {_storage._nextOptionPartial ?? false}
     set {_uniqueStorage()._nextOptionPartial = newValue}
@@ -545,6 +599,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `nextOptionPartial`. Subsequent reads from it will return its default value.
   public mutating func clearNextOptionPartial() {_uniqueStorage()._nextOptionPartial = nil}
 
+  /// Additional context regarding bond behavior.
   public var bondNotes: String {
     get {_storage._bondNotes ?? String()}
     set {_uniqueStorage()._bondNotes = newValue}
@@ -554,12 +609,13 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `bondNotes`. Subsequent reads from it will return its default value.
   public mutating func clearBondNotes() {_uniqueStorage()._bondNotes = nil}
 
+  /// List of details why the account cannot trade the given security.
   public var ineligibilityReasonList: [IBPBIneligibilityReason] {
     get {_storage._ineligibilityReasonList}
     set {_uniqueStorage()._ineligibilityReasonList = newValue}
   }
 
-  /// event contract fields
+  /// Event Contract's topic.
   public var eventContract1: String {
     get {_storage._eventContract1 ?? String()}
     set {_uniqueStorage()._eventContract1 = newValue}
@@ -569,6 +625,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `eventContract1`. Subsequent reads from it will return its default value.
   public mutating func clearEventContract1() {_uniqueStorage()._eventContract1 = nil}
 
+  /// Event contract's strike, expiry, and right.
   public var eventContractDescription1: String {
     get {_storage._eventContractDescription1 ?? String()}
     set {_uniqueStorage()._eventContractDescription1 = newValue}
@@ -578,6 +635,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `eventContractDescription1`. Subsequent reads from it will return its default value.
   public mutating func clearEventContractDescription1() {_uniqueStorage()._eventContractDescription1 = nil}
 
+  /// Complete event contract question.
   public var eventContractDescription2: String {
     get {_storage._eventContractDescription2 ?? String()}
     set {_uniqueStorage()._eventContractDescription2 = newValue}
@@ -587,6 +645,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `eventContractDescription2`. Subsequent reads from it will return its default value.
   public mutating func clearEventContractDescription2() {_uniqueStorage()._eventContractDescription2 = nil}
 
+  /// Smallest order quantity for an algorithmic order.
   public var minAlgoSize: String {
     get {_storage._minAlgoSize ?? String()}
     set {_uniqueStorage()._minAlgoSize = newValue}
@@ -596,6 +655,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `minAlgoSize`. Subsequent reads from it will return its default value.
   public mutating func clearMinAlgoSize() {_uniqueStorage()._minAlgoSize = nil}
 
+  /// Decimal level rounding for the contract.
   public var lastPricePrecision: String {
     get {_storage._lastPricePrecision ?? String()}
     set {_uniqueStorage()._lastPricePrecision = newValue}
@@ -605,6 +665,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `lastPricePrecision`. Subsequent reads from it will return its default value.
   public mutating func clearLastPricePrecision() {_uniqueStorage()._lastPricePrecision = nil}
 
+  /// Floating point rounding for order sizes.
   public var lastSizePrecision: String {
     get {_storage._lastSizePrecision ?? String()}
     set {_uniqueStorage()._lastSizePrecision = newValue}
@@ -614,6 +675,7 @@ public nonisolated struct IBPBContractDetails: @unchecked Sendable {
   /// Clears the value of `lastSizePrecision`. Subsequent reads from it will return its default value.
   public mutating func clearLastSizePrecision() {_uniqueStorage()._lastSizePrecision = nil}
 
+  /// How a product may settle on expiry. Supports "Physical" and "Cash".
   public var settlementMethod: String {
     get {_storage._settlementMethod ?? String()}
     set {_uniqueStorage()._settlementMethod = newValue}

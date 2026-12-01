@@ -43,6 +43,7 @@ public nonisolated struct IBPBApiConfig: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Proto object containing API Precaution settings.
   public var precautions: IBPBApiPrecautionsConfig {
     get {_precautions ?? IBPBApiPrecautionsConfig()}
     set {_precautions = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBApiConfig: Sendable {
   /// Clears the value of `precautions`. Subsequent reads from it will return its default value.
   public mutating func clearPrecautions() {self._precautions = nil}
 
+  /// Represents an ApiSettingsConfig object to be submitted with the API Config.
   public var settings: IBPBApiSettingsConfig {
     get {_settings ?? IBPBApiSettingsConfig()}
     set {_settings = newValue}

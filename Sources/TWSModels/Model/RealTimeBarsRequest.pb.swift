@@ -43,6 +43,7 @@ public nonisolated struct IBPBRealTimeBarsRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBRealTimeBarsRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBRealTimeBarsRequest: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// Currently being ignored.
   public var barSize: Int32 {
     get {_barSize ?? 0}
     set {_barSize = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBRealTimeBarsRequest: Sendable {
   /// Clears the value of `barSize`. Subsequent reads from it will return its default value.
   public mutating func clearBarSize() {self._barSize = nil}
 
+  /// Data source type.
   public var whatToShow: String {
     get {_whatToShow ?? String()}
     set {_whatToShow = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBRealTimeBarsRequest: Sendable {
   /// Clears the value of `whatToShow`. Subsequent reads from it will return its default value.
   public mutating func clearWhatToShow() {self._whatToShow = nil}
 
+  /// Declare that the request should only include Regular Trading Hours. Extended trading hours will be excluded.
   public var useRth: Bool {
     get {_useRth ?? false}
     set {_useRth = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBRealTimeBarsRequest: Sendable {
   /// Clears the value of `useRth`. Subsequent reads from it will return its default value.
   public mutating func clearUseRth() {self._useRth = nil}
 
+  /// Internal use. Flag special behavior or properties for real time bar rquests.
   public var realTimeBarsOptions: Dictionary<String,String> = [:]
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

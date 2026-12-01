@@ -43,6 +43,7 @@ public nonisolated struct IBPBHistoricalTickLast: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The UNIX timestamp of the historical tick.
   public var time: Int64 {
     get {_time ?? 0}
     set {_time = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBHistoricalTickLast: Sendable {
   /// Clears the value of `time`. Subsequent reads from it will return its default value.
   public mutating func clearTime() {self._time = nil}
 
+  /// Tick attribs of historical last tick.
   public var tickAttribLast: IBPBTickAttribLast {
     get {_tickAttribLast ?? IBPBTickAttribLast()}
     set {_tickAttribLast = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBHistoricalTickLast: Sendable {
   /// Clears the value of `tickAttribLast`. Subsequent reads from it will return its default value.
   public mutating func clearTickAttribLast() {self._tickAttribLast = nil}
 
+  /// The last price of the historical tick.
   public var price: Double {
     get {_price ?? 0}
     set {_price = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBHistoricalTickLast: Sendable {
   /// Clears the value of `price`. Subsequent reads from it will return its default value.
   public mutating func clearPrice() {self._price = nil}
 
+  /// The last size of the historical tick.
   public var size: String {
     get {_size ?? String()}
     set {_size = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBHistoricalTickLast: Sendable {
   /// Clears the value of `size`. Subsequent reads from it will return its default value.
   public mutating func clearSize() {self._size = nil}
 
+  /// The source exchange of the historical tick.
   public var exchange: String {
     get {_exchange ?? String()}
     set {_exchange = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBHistoricalTickLast: Sendable {
   /// Clears the value of `exchange`. Subsequent reads from it will return its default value.
   public mutating func clearExchange() {self._exchange = nil}
 
+  /// The conditions of the historical tick. Refer to [Trade Conditions](https://www.interactivebrokers.com/en/index.php?f=7235) page for more details.
   public var specialConditions: String {
     get {_specialConditions ?? String()}
     set {_specialConditions = newValue}

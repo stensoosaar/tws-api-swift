@@ -43,6 +43,7 @@ public nonisolated struct IBPBMarketDepthData: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The ranking position in the DOM ladder.
   public var position: Int32 {
     get {_position ?? 0}
     set {_position = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBMarketDepthData: Sendable {
   /// Clears the value of `position`. Subsequent reads from it will return its default value.
   public mutating func clearPosition() {self._position = nil}
 
+  /// Indicates a change in the row's value.
   public var operation: Int32 {
     get {_operation ?? 0}
     set {_operation = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBMarketDepthData: Sendable {
   /// Clears the value of `operation`. Subsequent reads from it will return its default value.
   public mutating func clearOperation() {self._operation = nil}
 
+  /// 0 for ask, 1 for bid.
   public var side: Int32 {
     get {_side ?? 0}
     set {_side = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBMarketDepthData: Sendable {
   /// Clears the value of `side`. Subsequent reads from it will return its default value.
   public mutating func clearSide() {self._side = nil}
 
+  /// The order's price.
   public var price: Double {
     get {_price ?? 0}
     set {_price = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBMarketDepthData: Sendable {
   /// Clears the value of `price`. Subsequent reads from it will return its default value.
   public mutating func clearPrice() {self._price = nil}
 
+  /// Represents volume of the order data.
   public var size: String {
     get {_size ?? String()}
     set {_size = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBMarketDepthData: Sendable {
   /// Clears the value of `size`. Subsequent reads from it will return its default value.
   public mutating func clearSize() {self._size = nil}
 
+  /// The exchange holding the order if isSmartDepth is True, otherwise the MPID of the market maker.
   public var marketMaker: String {
     get {_marketMaker ?? String()}
     set {_marketMaker = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBMarketDepthData: Sendable {
   /// Clears the value of `marketMaker`. Subsequent reads from it will return its default value.
   public mutating func clearMarketMaker() {self._marketMaker = nil}
 
+  /// True to request market data from SMART rather than a direct exchange.
   public var isSmartDepth: Bool {
     get {_isSmartDepth ?? false}
     set {_isSmartDepth = newValue}

@@ -43,6 +43,7 @@ public nonisolated struct IBPBCommissionAndFeesReport: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The execution's identifier affiliated with this commission.
   public var execID: String {
     get {_execID ?? String()}
     set {_execID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBCommissionAndFeesReport: Sendable {
   /// Clears the value of `execID`. Subsequent reads from it will return its default value.
   public mutating func clearExecID() {self._execID = nil}
 
+  /// The combined cost of commissions and fees.
   public var commissionAndFees: Double {
     get {_commissionAndFees ?? 0}
     set {_commissionAndFees = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBCommissionAndFeesReport: Sendable {
   /// Clears the value of `commissionAndFees`. Subsequent reads from it will return its default value.
   public mutating func clearCommissionAndFees() {self._commissionAndFees = nil}
 
+  /// The currency denoting the value of the commissionAndFees.
   public var currency: String {
     get {_currency ?? String()}
     set {_currency = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBCommissionAndFeesReport: Sendable {
   /// Clears the value of `currency`. Subsequent reads from it will return its default value.
   public mutating func clearCurrency() {self._currency = nil}
 
+  /// The realized profit and loss from the execution.
   public var realizedPnl: Double {
     get {_realizedPnl ?? 0}
     set {_realizedPnl = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBCommissionAndFeesReport: Sendable {
   /// Clears the value of `realizedPnl`. Subsequent reads from it will return its default value.
   public mutating func clearRealizedPnl() {self._realizedPnl = nil}
 
+  /// Annual interest divided by mark price.
   public var bondYield: Double {
     get {_bondYield ?? 0}
     set {_bondYield = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBCommissionAndFeesReport: Sendable {
   /// Clears the value of `bondYield`. Subsequent reads from it will return its default value.
   public mutating func clearBondYield() {self._bondYield = nil}
 
+  /// date expressed in yyyymmdd format.
   public var yieldRedemptionDate: String {
     get {_yieldRedemptionDate ?? String()}
     set {_yieldRedemptionDate = newValue}

@@ -43,6 +43,7 @@ public nonisolated struct IBPBApiPrecautionsConfig: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// If set to true, all order precautions will be bypassed and directly submitted without warning.
   public var bypassOrderPrecautions: Bool {
     get {_bypassOrderPrecautions ?? false}
     set {_bypassOrderPrecautions = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBApiPrecautionsConfig: Sendable {
   /// Clears the value of `bypassOrderPrecautions`. Subsequent reads from it will return its default value.
   public mutating func clearBypassOrderPrecautions() {self._bypassOrderPrecautions = nil}
 
+  /// Bypass order precautions related to Bond trading.
   public var bypassBondWarning: Bool {
     get {_bypassBondWarning ?? false}
     set {_bypassBondWarning = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBApiPrecautionsConfig: Sendable {
   /// Clears the value of `bypassBondWarning`. Subsequent reads from it will return its default value.
   public mutating func clearBypassBondWarning() {self._bypassBondWarning = nil}
 
+  /// If true, you are electing to bypass any warning that your API-transmitted order will result in a negative yield to worst (YTW), excluding commissions. These orders will be executed without warning.
   public var bypassNegativeYieldConfirmation: Bool {
     get {_bypassNegativeYieldConfirmation ?? false}
     set {_bypassNegativeYieldConfirmation = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBApiPrecautionsConfig: Sendable {
   /// Clears the value of `bypassNegativeYieldConfirmation`. Subsequent reads from it will return its default value.
   public mutating func clearBypassNegativeYieldConfirmation() {self._bypassNegativeYieldConfirmation = nil}
 
+  /// If set to true, you are electing to bypass warning regarding called bond contract used in order.
   public var bypassCalledBondWarning: Bool {
     get {_bypassCalledBondWarning ?? false}
     set {_bypassCalledBondWarning = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBApiPrecautionsConfig: Sendable {
   /// Clears the value of `bypassCalledBondWarning`. Subsequent reads from it will return its default value.
   public mutating func clearBypassCalledBondWarning() {self._bypassCalledBondWarning = nil}
 
+  /// If set to true, orders will submit for same-action combos without warning.
   public var bypassSameActionPairTradeWarning: Bool {
     get {_bypassSameActionPairTradeWarning ?? false}
     set {_bypassSameActionPairTradeWarning = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBApiPrecautionsConfig: Sendable {
   /// Clears the value of `bypassSameActionPairTradeWarning`. Subsequent reads from it will return its default value.
   public mutating func clearBypassSameActionPairTradeWarning() {self._bypassSameActionPairTradeWarning = nil}
 
+  /// Bypass warnings against flagged accounts submitting orders.
   public var bypassFlaggedAccountsWarning: Bool {
     get {_bypassFlaggedAccountsWarning ?? false}
     set {_bypassFlaggedAccountsWarning = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBApiPrecautionsConfig: Sendable {
   /// Clears the value of `bypassFlaggedAccountsWarning`. Subsequent reads from it will return its default value.
   public mutating func clearBypassFlaggedAccountsWarning() {self._bypassFlaggedAccountsWarning = nil}
 
+  /// If set to true, order will be submitted in spite of volatility concerns for the order.
   public var bypassPriceBasedVolatilityWarning: Bool {
     get {_bypassPriceBasedVolatilityWarning ?? false}
     set {_bypassPriceBasedVolatilityWarning = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBApiPrecautionsConfig: Sendable {
   /// Clears the value of `bypassPriceBasedVolatilityWarning`. Subsequent reads from it will return its default value.
   public mutating func clearBypassPriceBasedVolatilityWarning() {self._bypassPriceBasedVolatilityWarning = nil}
 
+  /// If set to true, direct routed orders will be submitted without warning.
   public var bypassRedirectOrderWarning: Bool {
     get {_bypassRedirectOrderWarning ?? false}
     set {_bypassRedirectOrderWarning = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBApiPrecautionsConfig: Sendable {
   /// Clears the value of `bypassRedirectOrderWarning`. Subsequent reads from it will return its default value.
   public mutating func clearBypassRedirectOrderWarning() {self._bypassRedirectOrderWarning = nil}
 
+  /// Waive warnings that your submitted order is being passed without overfill protection.
   public var bypassNoOverfillProtection: Bool {
     get {_bypassNoOverfillProtection ?? false}
     set {_bypassNoOverfillProtection = newValue}
@@ -124,6 +133,7 @@ public nonisolated struct IBPBApiPrecautionsConfig: Sendable {
   /// Clears the value of `bypassNoOverfillProtection`. Subsequent reads from it will return its default value.
   public mutating func clearBypassNoOverfillProtection() {self._bypassNoOverfillProtection = nil}
 
+  /// If set to true, orders will route to designated exchanges regardless of current best bid and offer.
   public var bypassRouteMarketableToBbo: Bool {
     get {_bypassRouteMarketableToBbo ?? false}
     set {_bypassRouteMarketableToBbo = newValue}

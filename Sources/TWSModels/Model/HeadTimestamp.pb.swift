@@ -43,6 +43,7 @@ public nonisolated struct IBPBHeadTimestamp: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBHeadTimestamp: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Value identifying earliest data date.
   public var headTimestamp: String {
     get {_headTimestamp ?? String()}
     set {_headTimestamp = newValue}

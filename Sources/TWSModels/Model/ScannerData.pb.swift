@@ -43,6 +43,7 @@ public nonisolated struct IBPBScannerData: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBScannerData: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Represents a single scanner data object, which contains rank, contract, marketName, distance, benchmark, projection, and comboKey.
   public var scannerDataElement: [IBPBScannerDataElement] = []
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

@@ -43,6 +43,7 @@ public nonisolated struct IBPBCurrentTimeInMillis: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// 13 digit timestamp indicating current Epoch timestamp with millisecond precision.
   public var currentTimeInMillis: Int64 {
     get {_currentTimeInMillis ?? 0}
     set {_currentTimeInMillis = newValue}

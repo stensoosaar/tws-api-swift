@@ -43,6 +43,7 @@ public nonisolated struct IBPBMarketDepthRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBMarketDepthRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBMarketDepthRequest: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// The number of rows on each side of the order book.
   public var numRows: Int32 {
     get {_numRows ?? 0}
     set {_numRows = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBMarketDepthRequest: Sendable {
   /// Clears the value of `numRows`. Subsequent reads from it will return its default value.
   public mutating func clearNumRows() {self._numRows = nil}
 
+  /// True to request market data from SMART rather than a direct exchange.
   public var isSmartDepth: Bool {
     get {_isSmartDepth ?? false}
     set {_isSmartDepth = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBMarketDepthRequest: Sendable {
   /// Clears the value of `isSmartDepth`. Subsequent reads from it will return its default value.
   public mutating func clearIsSmartDepth() {self._isSmartDepth = nil}
 
+  /// Internal use. Unique attributes for market data request.
   public var marketDepthOptions: Dictionary<String,String> = [:]
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

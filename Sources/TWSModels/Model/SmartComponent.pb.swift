@@ -43,6 +43,7 @@ public nonisolated struct IBPBSmartComponent: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Bit number to uniquely distinguish value.
   public var bitNumber: Int32 {
     get {_bitNumber ?? 0}
     set {_bitNumber = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBSmartComponent: Sendable {
   /// Clears the value of `bitNumber`. Subsequent reads from it will return its default value.
   public mutating func clearBitNumber() {self._bitNumber = nil}
 
+  /// The destination exchange.
   public var exchange: String {
     get {_exchange ?? String()}
     set {_exchange = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBSmartComponent: Sendable {
   /// Clears the value of `exchange`. Subsequent reads from it will return its default value.
   public mutating func clearExchange() {self._exchange = nil}
 
+  /// Exchange symbol value.
   public var exchangeLetter: String {
     get {_exchangeLetter ?? String()}
     set {_exchangeLetter = newValue}

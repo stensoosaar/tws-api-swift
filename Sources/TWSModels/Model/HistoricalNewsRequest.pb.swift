@@ -43,6 +43,7 @@ public nonisolated struct IBPBHistoricalNewsRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBHistoricalNewsRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// The unique IB contract identifier.
   public var conID: Int32 {
     get {_conID ?? 0}
     set {_conID = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBHistoricalNewsRequest: Sendable {
   /// Clears the value of `conID`. Subsequent reads from it will return its default value.
   public mutating func clearConID() {self._conID = nil}
 
+  /// A '+'-separated list of provider codes.
   public var providerCodes: String {
     get {_providerCodes ?? String()}
     set {_providerCodes = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBHistoricalNewsRequest: Sendable {
   /// Clears the value of `providerCodes`. Subsequent reads from it will return its default value.
   public mutating func clearProviderCodes() {self._providerCodes = nil}
 
+  /// The datetime when the request should be submitted. Formatted as "YYYYMMDD-HH:mm:ss" to assume UTC or "YYYYMMDD HH:mm:ss TMZ".
   public var startDateTime: String {
     get {_startDateTime ?? String()}
     set {_startDateTime = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBHistoricalNewsRequest: Sendable {
   /// Clears the value of `startDateTime`. Subsequent reads from it will return its default value.
   public mutating func clearStartDateTime() {self._startDateTime = nil}
 
+  /// The request's end date and time. This should be formatted as "YYYYMMDD HH:mm:ss TMZ" or an empty string indicates current present moment.
   public var endDateTime: String {
     get {_endDateTime ?? String()}
     set {_endDateTime = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBHistoricalNewsRequest: Sendable {
   /// Clears the value of `endDateTime`. Subsequent reads from it will return its default value.
   public mutating func clearEndDateTime() {self._endDateTime = nil}
 
+  /// Total number of news articles matching the request.
   public var totalResults: Int32 {
     get {_totalResults ?? 0}
     set {_totalResults = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBHistoricalNewsRequest: Sendable {
   /// Clears the value of `totalResults`. Subsequent reads from it will return its default value.
   public mutating func clearTotalResults() {self._totalResults = nil}
 
+  /// Reserved for internal use. Should be defined as null.
   public var historicalNewsOptions: Dictionary<String,String> = [:]
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

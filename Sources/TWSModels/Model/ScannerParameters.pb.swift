@@ -43,6 +43,7 @@ public nonisolated struct IBPBScannerParameters: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// String Representation of an XML document.
   public var xml: String {
     get {_xml ?? String()}
     set {_xml = newValue}

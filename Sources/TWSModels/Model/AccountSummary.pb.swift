@@ -43,6 +43,7 @@ public nonisolated struct IBPBAccountSummary: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBAccountSummary: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// The IBKR account identifier to affiliate the request with.
   public var account: String {
     get {_account ?? String()}
     set {_account = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBAccountSummary: Sendable {
   /// Clears the value of `account`. Subsequent reads from it will return its default value.
   public mutating func clearAccount() {self._account = nil}
 
+  /// Unique tag indicating return data.
   public var tag: String {
     get {_tag ?? String()}
     set {_tag = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBAccountSummary: Sendable {
   /// Clears the value of `tag`. Subsequent reads from it will return its default value.
   public mutating func clearTag() {self._tag = nil}
 
+  /// Representative information for a given Key.
   public var value: String {
     get {_value ?? String()}
     set {_value = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBAccountSummary: Sendable {
   /// Clears the value of `value`. Subsequent reads from it will return its default value.
   public mutating func clearValue() {self._value = nil}
 
+  /// The underlying's currency.
   public var currency: String {
     get {_currency ?? String()}
     set {_currency = newValue}

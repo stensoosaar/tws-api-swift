@@ -43,6 +43,7 @@ public nonisolated struct IBPBExerciseOptionsRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The API client's order id.
   public var orderID: Int32 {
     get {_orderID ?? 0}
     set {_orderID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBExerciseOptionsRequest: Sendable {
   /// Clears the value of `orderID`. Subsequent reads from it will return its default value.
   public mutating func clearOrderID() {self._orderID = nil}
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBExerciseOptionsRequest: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// Set to 1 to exercise the option, set to 2 to let the option lapse.
   public var exerciseAction: Int32 {
     get {_exerciseAction ?? 0}
     set {_exerciseAction = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBExerciseOptionsRequest: Sendable {
   /// Clears the value of `exerciseAction`. Subsequent reads from it will return its default value.
   public mutating func clearExerciseAction() {self._exerciseAction = nil}
 
+  /// Number of contracts to be exercised.
   public var exerciseQuantity: Int32 {
     get {_exerciseQuantity ?? 0}
     set {_exerciseQuantity = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBExerciseOptionsRequest: Sendable {
   /// Clears the value of `exerciseQuantity`. Subsequent reads from it will return its default value.
   public mutating func clearExerciseQuantity() {self._exerciseQuantity = nil}
 
+  /// The IBKR account identifier to affiliate the request with.
   public var account: String {
     get {_account ?? String()}
     set {_account = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBExerciseOptionsRequest: Sendable {
   /// Clears the value of `account`. Subsequent reads from it will return its default value.
   public mutating func clearAccount() {self._account = nil}
 
+  /// Indicate if the default options exercise behavior should be overwritten.
   public var override: Bool {
     get {_override ?? false}
     set {_override = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBExerciseOptionsRequest: Sendable {
   /// Clears the value of `override`. Subsequent reads from it will return its default value.
   public mutating func clearOverride() {self._override = nil}
 
+  /// Used by brokers and advisors when manually entering an order request. Format should be "YYYYMMDD-HH:mm:ss" using UTC as the timezone value.
   public var manualOrderTime: String {
     get {_manualOrderTime ?? String()}
     set {_manualOrderTime = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBExerciseOptionsRequest: Sendable {
   /// Clears the value of `manualOrderTime`. Subsequent reads from it will return its default value.
   public mutating func clearManualOrderTime() {self._manualOrderTime = nil}
 
+  /// Required for Nondisclosed Omnibus Accounts. A unique identifier for each account within the Omnibus structure to signify the account holder being traded. Best practice (Not Required): clients should look to hash this value, using something along the lines of 5 digits of SHA1 of the account number. This should not be implemented for non-omnibus accounts.
   public var customerAccount: String {
     get {_customerAccount ?? String()}
     set {_customerAccount = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBExerciseOptionsRequest: Sendable {
   /// Clears the value of `customerAccount`. Subsequent reads from it will return its default value.
   public mutating func clearCustomerAccount() {self._customerAccount = nil}
 
+  /// true indicates account represents an institutional or professional trader.
   public var professionalCustomer: Bool {
     get {_professionalCustomer ?? false}
     set {_professionalCustomer = newValue}

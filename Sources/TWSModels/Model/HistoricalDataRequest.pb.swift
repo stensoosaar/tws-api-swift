@@ -43,6 +43,7 @@ public nonisolated struct IBPBHistoricalDataRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBHistoricalDataRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBHistoricalDataRequest: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// The request's end date and time. This should be formatted as "YYYYMMDD HH:mm:ss TMZ" or an empty string indicates current present moment.
   public var endDateTime: String {
     get {_endDateTime ?? String()}
     set {_endDateTime = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBHistoricalDataRequest: Sendable {
   /// Clears the value of `endDateTime`. Subsequent reads from it will return its default value.
   public mutating func clearEndDateTime() {self._endDateTime = nil}
 
+  /// The data’s granularity or Valid Bar Sizes.
   public var barSizeSetting: String {
     get {_barSizeSetting ?? String()}
     set {_barSizeSetting = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBHistoricalDataRequest: Sendable {
   /// Clears the value of `barSizeSetting`. Subsequent reads from it will return its default value.
   public mutating func clearBarSizeSetting() {self._barSizeSetting = nil}
 
+  /// Specifies the number of seconds the order should remain active. For GTD orders only. Users that would prefer to specify an exact date should user the "GoodTillDate" parameter instead. Both values cannot be specified at the same time.
   public var duration: String {
     get {_duration ?? String()}
     set {_duration = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBHistoricalDataRequest: Sendable {
   /// Clears the value of `duration`. Subsequent reads from it will return its default value.
   public mutating func clearDuration() {self._duration = nil}
 
+  /// Declare that the request should only include Regular Trading Hours. Extended trading hours will be excluded.
   public var useRth: Bool {
     get {_useRth ?? false}
     set {_useRth = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBHistoricalDataRequest: Sendable {
   /// Clears the value of `useRth`. Subsequent reads from it will return its default value.
   public mutating func clearUseRth() {self._useRth = nil}
 
+  /// Data source type.
   public var whatToShow: String {
     get {_whatToShow ?? String()}
     set {_whatToShow = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBHistoricalDataRequest: Sendable {
   /// Clears the value of `whatToShow`. Subsequent reads from it will return its default value.
   public mutating func clearWhatToShow() {self._whatToShow = nil}
 
+  /// Using 1 will return UTC time in YYYYMMDD-hh:mm:ss format. Using 2 will return epoch time.
   public var formatDate: Int32 {
     get {_formatDate ?? 0}
     set {_formatDate = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBHistoricalDataRequest: Sendable {
   /// Clears the value of `formatDate`. Subsequent reads from it will return its default value.
   public mutating func clearFormatDate() {self._formatDate = nil}
 
+  /// true indicates that historical data should be continuously delivered to EWrapper.HistoricalDataUpdate.
   public var keepUpToDate: Bool {
     get {_keepUpToDate ?? false}
     set {_keepUpToDate = newValue}
@@ -124,6 +133,7 @@ public nonisolated struct IBPBHistoricalDataRequest: Sendable {
   /// Clears the value of `keepUpToDate`. Subsequent reads from it will return its default value.
   public mutating func clearKeepUpToDate() {self._keepUpToDate = nil}
 
+  /// This is a field used exclusively for internal use.
   public var chartOptions: Dictionary<String,String> = [:]
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

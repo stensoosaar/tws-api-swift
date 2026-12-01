@@ -43,6 +43,7 @@ public nonisolated struct IBPBTickOptionComputation: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBTickOptionComputation: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Type of data the tick represents.
   public var tickType: Int32 {
     get {_tickType ?? 0}
     set {_tickType = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBTickOptionComputation: Sendable {
   /// Clears the value of `tickType`. Subsequent reads from it will return its default value.
   public mutating func clearTickType() {self._tickType = nil}
 
+  /// Defines TickAttrib.canAutoExecute.
   public var tickAttrib: Int32 {
     get {_tickAttrib ?? 0}
     set {_tickAttrib = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBTickOptionComputation: Sendable {
   /// Clears the value of `tickAttrib`. Subsequent reads from it will return its default value.
   public mutating func clearTickAttrib() {self._tickAttrib = nil}
 
+  /// Implied volatility of the Option.
   public var impliedVol: Double {
     get {_impliedVol ?? 0}
     set {_impliedVol = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBTickOptionComputation: Sendable {
   /// Clears the value of `impliedVol`. Subsequent reads from it will return its default value.
   public mutating func clearImpliedVol() {self._impliedVol = nil}
 
+  /// The stock's Delta. For orders on BOX only.
   public var delta: Double {
     get {_delta ?? 0}
     set {_delta = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBTickOptionComputation: Sendable {
   /// Clears the value of `delta`. Subsequent reads from it will return its default value.
   public mutating func clearDelta() {self._delta = nil}
 
+  /// The option price.
   public var optPrice: Double {
     get {_optPrice ?? 0}
     set {_optPrice = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBTickOptionComputation: Sendable {
   /// Clears the value of `optPrice`. Subsequent reads from it will return its default value.
   public mutating func clearOptPrice() {self._optPrice = nil}
 
+  /// The present value of dividends expected on the option's underlying.
   public var pvDividend: Double {
     get {_pvDividend ?? 0}
     set {_pvDividend = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBTickOptionComputation: Sendable {
   /// Clears the value of `pvDividend`. Subsequent reads from it will return its default value.
   public mutating func clearPvDividend() {self._pvDividend = nil}
 
+  /// The option Gamma value.
   public var gamma: Double {
     get {_gamma ?? 0}
     set {_gamma = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBTickOptionComputation: Sendable {
   /// Clears the value of `gamma`. Subsequent reads from it will return its default value.
   public mutating func clearGamma() {self._gamma = nil}
 
+  /// Option greek Vega.
   public var vega: Double {
     get {_vega ?? 0}
     set {_vega = newValue}
@@ -124,6 +133,7 @@ public nonisolated struct IBPBTickOptionComputation: Sendable {
   /// Clears the value of `vega`. Subsequent reads from it will return its default value.
   public mutating func clearVega() {self._vega = nil}
 
+  /// Option Greek Theta.
   public var theta: Double {
     get {_theta ?? 0}
     set {_theta = newValue}
@@ -133,6 +143,7 @@ public nonisolated struct IBPBTickOptionComputation: Sendable {
   /// Clears the value of `theta`. Subsequent reads from it will return its default value.
   public mutating func clearTheta() {self._theta = nil}
 
+  /// Current price of the underlying contract.
   public var undPrice: Double {
     get {_undPrice ?? 0}
     set {_undPrice = newValue}

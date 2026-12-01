@@ -43,6 +43,7 @@ public nonisolated struct IBPBNewsBulletinsRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Indicate if all bulletins should be returned.
   public var allMessages: Bool {
     get {_allMessages ?? false}
     set {_allMessages = newValue}

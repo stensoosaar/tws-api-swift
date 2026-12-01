@@ -41,7 +41,12 @@ let package = Package(
         ),
         .testTarget(
             name: "TWSAPITests",
-            dependencies: ["TWSAPI", "TWSModels"]
+            dependencies: [
+				"TWSAPI",
+				"TWSModels",
+				.product(name: "NIOCore", package: "swift-nio"),
+				.product(name: "NIOEmbedded", package: "swift-nio")
+			]
         ),
 		.testTarget(
 			name: "TWSModelsTests",

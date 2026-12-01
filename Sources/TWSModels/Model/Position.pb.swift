@@ -43,6 +43,7 @@ public nonisolated struct IBPBPosition: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The IBKR account identifier to affiliate the request with.
   public var account: String {
     get {_account ?? String()}
     set {_account = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBPosition: Sendable {
   /// Clears the value of `account`. Subsequent reads from it will return its default value.
   public mutating func clearAccount() {self._account = nil}
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBPosition: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// The number of shares held.
   public var position: String {
     get {_position ?? String()}
     set {_position = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBPosition: Sendable {
   /// Clears the value of `position`. Subsequent reads from it will return its default value.
   public mutating func clearPosition() {self._position = nil}
 
+  /// Average cost of the overall position.
   public var avgCost: Double {
     get {_avgCost ?? 0}
     set {_avgCost = newValue}

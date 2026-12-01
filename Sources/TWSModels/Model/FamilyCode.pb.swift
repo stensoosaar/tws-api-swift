@@ -43,6 +43,7 @@ public nonisolated struct IBPBFamilyCode: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The account identifier.
   public var accountID: String {
     get {_accountID ?? String()}
     set {_accountID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBFamilyCode: Sendable {
   /// Clears the value of `accountID`. Subsequent reads from it will return its default value.
   public mutating func clearAccountID() {self._accountID = nil}
 
+  /// Account identifiers.
   public var familyCode: String {
     get {_familyCode ?? String()}
     set {_familyCode = newValue}

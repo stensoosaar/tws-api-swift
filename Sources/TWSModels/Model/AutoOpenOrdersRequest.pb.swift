@@ -43,6 +43,7 @@ public nonisolated struct IBPBAutoOpenOrdersRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// If set to true, the newly created orders will be assigned an API order ID and implicitly associated with this client. If set to false, future orders will continue to bind to original client ID.
   public var autoBind: Bool {
     get {_autoBind ?? false}
     set {_autoBind = newValue}

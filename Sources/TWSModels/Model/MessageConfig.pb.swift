@@ -43,6 +43,7 @@ public nonisolated struct IBPBMessageConfig: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The order's unique identifier. If a new order is placed with an order ID less than or equal to the order ID of a previous order an error will occur.
   public var id: Int32 {
     get {_id ?? 0}
     set {_id = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBMessageConfig: Sendable {
   /// Clears the value of `id`. Subsequent reads from it will return its default value.
   public mutating func clearID() {self._id = nil}
 
+  /// Message headline or summary.
   public var title: String {
     get {_title ?? String()}
     set {_title = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBMessageConfig: Sendable {
   /// Clears the value of `title`. Subsequent reads from it will return its default value.
   public mutating func clearTitle() {self._title = nil}
 
+  /// The news bulletin context.
   public var message: String {
     get {_message ?? String()}
     set {_message = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBMessageConfig: Sendable {
   /// Clears the value of `message`. Subsequent reads from it will return its default value.
   public mutating func clearMessage() {self._message = nil}
 
+  /// Default action for handling the message. Supports "Yes", "No", and "Hidden".
   public var defaultAction: String {
     get {_defaultAction ?? String()}
     set {_defaultAction = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBMessageConfig: Sendable {
   /// Clears the value of `defaultAction`. Subsequent reads from it will return its default value.
   public mutating func clearDefaultAction() {self._defaultAction = nil}
 
+  /// Declare that the message should be enabled to warn based on given actions.
   public var enabled: Bool {
     get {_enabled ?? false}
     set {_enabled = newValue}

@@ -43,6 +43,7 @@ public nonisolated struct IBPBExecutionFilter: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Client identifier the order was submitted through.
   public var clientID: Int32 {
     get {_clientID ?? 0}
     set {_clientID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBExecutionFilter: Sendable {
   /// Clears the value of `clientID`. Subsequent reads from it will return its default value.
   public mutating func clearClientID() {self._clientID = nil}
 
+  /// Account identifier that executed the trade.
   public var acctCode: String {
     get {_acctCode ?? String()}
     set {_acctCode = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBExecutionFilter: Sendable {
   /// Clears the value of `acctCode`. Subsequent reads from it will return its default value.
   public mutating func clearAcctCode() {self._acctCode = nil}
 
+  /// Declare the date/time to receive executions at and after the designated time. Can be used in combination with LastNDays or SpecificDates. Requests should be formatted as "YYYYMMDD HH:mm:ss TMZ" or in UTC as "YYYYMMDD-HH:mm:ss". If no date is passed, the current date is assumed.
   public var time: String {
     get {_time ?? String()}
     set {_time = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBExecutionFilter: Sendable {
   /// Clears the value of `time`. Subsequent reads from it will return its default value.
   public mutating func clearTime() {self._time = nil}
 
+  /// Instrument's symbol.
   public var symbol: String {
     get {_symbol ?? String()}
     set {_symbol = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBExecutionFilter: Sendable {
   /// Clears the value of `symbol`. Subsequent reads from it will return its default value.
   public mutating func clearSymbol() {self._symbol = nil}
 
+  /// Asset type being monitored.
   public var secType: String {
     get {_secType ?? String()}
     set {_secType = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBExecutionFilter: Sendable {
   /// Clears the value of `secType`. Subsequent reads from it will return its default value.
   public mutating func clearSecType() {self._secType = nil}
 
+  /// Exchange where the symbol was traded.
   public var exchange: String {
     get {_exchange ?? String()}
     set {_exchange = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBExecutionFilter: Sendable {
   /// Clears the value of `exchange`. Subsequent reads from it will return its default value.
   public mutating func clearExchange() {self._exchange = nil}
 
+  /// Determine if only Buy or Sell orders are returned.
   public var side: String {
     get {_side ?? String()}
     set {_side = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBExecutionFilter: Sendable {
   /// Clears the value of `side`. Subsequent reads from it will return its default value.
   public mutating func clearSide() {self._side = nil}
 
+  /// Number of previous days to receive trades for. Maximum 7.
   public var lastNdays: Int32 {
     get {_lastNdays ?? 0}
     set {_lastNdays = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBExecutionFilter: Sendable {
   /// Clears the value of `lastNdays`. Subsequent reads from it will return its default value.
   public mutating func clearLastNdays() {self._lastNdays = nil}
 
+  /// Retrieve a specific date within the past week to receive executions for. May be used with Time, but only the executions on the Specified Dates will return. Array formatted as [YYYYMMDD].
   public var specificDates: [Int32] = []
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

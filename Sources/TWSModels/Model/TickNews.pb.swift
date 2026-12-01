@@ -43,6 +43,7 @@ public nonisolated struct IBPBTickNews: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBTickNews: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Epoch timestamp of the response.
   public var timestamp: Int64 {
     get {_timestamp ?? 0}
     set {_timestamp = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBTickNews: Sendable {
   /// Clears the value of `timestamp`. Subsequent reads from it will return its default value.
   public mutating func clearTimestamp() {self._timestamp = nil}
 
+  /// News provider code based on requested data.
   public var providerCode: String {
     get {_providerCode ?? String()}
     set {_providerCode = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBTickNews: Sendable {
   /// Clears the value of `providerCode`. Subsequent reads from it will return its default value.
   public mutating func clearProviderCode() {self._providerCode = nil}
 
+  /// Identifier used to track the news article. See [EClient.reqNewsArticle](/tws-api/doc/news/news-articles/request-news-articles) for more details.
   public var articleID: String {
     get {_articleID ?? String()}
     set {_articleID = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBTickNews: Sendable {
   /// Clears the value of `articleID`. Subsequent reads from it will return its default value.
   public mutating func clearArticleID() {self._articleID = nil}
 
+  /// Headline of the provided news article.
   public var headline: String {
     get {_headline ?? String()}
     set {_headline = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBTickNews: Sendable {
   /// Clears the value of `headline`. Subsequent reads from it will return its default value.
   public mutating func clearHeadline() {self._headline = nil}
 
+  /// Returns any additional data available about the article.
   public var extraData: String {
     get {_extraData ?? String()}
     set {_extraData = newValue}

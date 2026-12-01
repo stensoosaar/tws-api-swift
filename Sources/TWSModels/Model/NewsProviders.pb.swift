@@ -43,6 +43,7 @@ public nonisolated struct IBPBNewsProviders: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique array containing all available news sources.
   public var newsProviders: [IBPBNewsProvider] = []
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

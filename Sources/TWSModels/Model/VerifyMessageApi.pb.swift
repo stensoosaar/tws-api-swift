@@ -43,6 +43,7 @@ public nonisolated struct IBPBVerifyMessageApi: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Displays data coming from a third party resource.
   public var apiData: String {
     get {_apiData ?? String()}
     set {_apiData = newValue}

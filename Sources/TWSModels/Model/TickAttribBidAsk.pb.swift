@@ -43,6 +43,7 @@ public nonisolated struct IBPBTickAttribBidAsk: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Indicates the bid price is below the current Low for the day.
   public var bidPastLow: Bool {
     get {_bidPastLow ?? false}
     set {_bidPastLow = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBTickAttribBidAsk: Sendable {
   /// Clears the value of `bidPastLow`. Subsequent reads from it will return its default value.
   public mutating func clearBidPastLow() {self._bidPastLow = nil}
 
+  /// Indicates the ask price is above the current High for the day.
   public var askPastHigh: Bool {
     get {_askPastHigh ?? false}
     set {_askPastHigh = newValue}

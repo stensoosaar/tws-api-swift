@@ -43,6 +43,7 @@ public nonisolated struct IBPBMarketDataTypeRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Type of market data to retrieve.
   public var marketDataType: Int32 {
     get {_marketDataType ?? 0}
     set {_marketDataType = newValue}

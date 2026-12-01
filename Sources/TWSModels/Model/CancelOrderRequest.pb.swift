@@ -43,6 +43,7 @@ public nonisolated struct IBPBCancelOrderRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The API client's order id.
   public var orderID: Int32 {
     get {_orderID ?? 0}
     set {_orderID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBCancelOrderRequest: Sendable {
   /// Clears the value of `orderID`. Subsequent reads from it will return its default value.
   public mutating func clearOrderID() {self._orderID = nil}
 
+  /// An OrderCancel object that can receive the manualOrderCancelTime, manualOrderIndicator, and extOperator fields. See OrderCancel Reference for more insight on the [OrderCancel class](https://www.interactivebrokers.com/docs/tws-api/ref/order-cancel).
   public var orderCancel: IBPBOrderCancel {
     get {_orderCancel ?? IBPBOrderCancel()}
     set {_orderCancel = newValue}

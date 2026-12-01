@@ -43,6 +43,7 @@ public nonisolated struct IBPBContractDescription: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBContractDescription: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// Comma-separated list of available derivative security types.
   public var derivativeSecTypes: [String] = []
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

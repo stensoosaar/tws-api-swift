@@ -43,6 +43,7 @@ public nonisolated struct IBPBAccountUpdateMulti: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBAccountUpdateMulti: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// The IBKR account identifier to affiliate the request with.
   public var account: String {
     get {_account ?? String()}
     set {_account = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBAccountUpdateMulti: Sendable {
   /// Clears the value of `account`. Subsequent reads from it will return its default value.
   public mutating func clearAccount() {self._account = nil}
 
+  /// Financial advisor model portfolio code identifier. Individual accounts should pass an empty string.
   public var modelCode: String {
     get {_modelCode ?? String()}
     set {_modelCode = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBAccountUpdateMulti: Sendable {
   /// Clears the value of `modelCode`. Subsequent reads from it will return its default value.
   public mutating func clearModelCode() {self._modelCode = nil}
 
+  /// The value being updated.
   public var key: String {
     get {_key ?? String()}
     set {_key = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBAccountUpdateMulti: Sendable {
   /// Clears the value of `key`. Subsequent reads from it will return its default value.
   public mutating func clearKey() {self._key = nil}
 
+  /// Representative information for a given Key.
   public var value: String {
     get {_value ?? String()}
     set {_value = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBAccountUpdateMulti: Sendable {
   /// Clears the value of `value`. Subsequent reads from it will return its default value.
   public mutating func clearValue() {self._value = nil}
 
+  /// The underlying's currency.
   public var currency: String {
     get {_currency ?? String()}
     set {_currency = newValue}

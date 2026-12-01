@@ -43,6 +43,7 @@ public nonisolated struct IBPBHistoricalDataEnd: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBHistoricalDataEnd: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// The start of the returned historical data. Formatted as "YYYYMMDD-HH:mm:ss" for UTC or "YYYYMMDD HH:mm:ss TMZ".
   public var startDateStr: String {
     get {_startDateStr ?? String()}
     set {_startDateStr = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBHistoricalDataEnd: Sendable {
   /// Clears the value of `startDateStr`. Subsequent reads from it will return its default value.
   public mutating func clearStartDateStr() {self._startDateStr = nil}
 
+  /// Indicates the final bar returned. Formatted as "YYYYMMDD-HH:mm:ss" for UTC or "YYYYMMDD HH:mm:ss TMZ".
   public var endDateStr: String {
     get {_endDateStr ?? String()}
     set {_endDateStr = newValue}

@@ -43,6 +43,7 @@ public nonisolated struct IBPBTickReqParams: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBTickReqParams: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Minimum number of ticks returned.
   public var minTick: String {
     get {_minTick ?? String()}
     set {_minTick = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBTickReqParams: Sendable {
   /// Clears the value of `minTick`. Subsequent reads from it will return its default value.
   public mutating func clearMinTick() {self._minTick = nil}
 
+  /// Identifier for the exchange with the best bid and offer.
   public var bboExchange: String {
     get {_bboExchange ?? String()}
     set {_bboExchange = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBTickReqParams: Sendable {
   /// Clears the value of `bboExchange`. Subsequent reads from it will return its default value.
   public mutating func clearBboExchange() {self._bboExchange = nil}
 
+  /// Market data permissions to retrieve instrument data.
   public var snapshotPermissions: Int32 {
     get {_snapshotPermissions ?? 0}
     set {_snapshotPermissions = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBTickReqParams: Sendable {
   /// Clears the value of `snapshotPermissions`. Subsequent reads from it will return its default value.
   public mutating func clearSnapshotPermissions() {self._snapshotPermissions = nil}
 
+  /// The decimal precision for supported prices.
   public var lastPricePrecision: String {
     get {_lastPricePrecision ?? String()}
     set {_lastPricePrecision = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBTickReqParams: Sendable {
   /// Clears the value of `lastPricePrecision`. Subsequent reads from it will return its default value.
   public mutating func clearLastPricePrecision() {self._lastPricePrecision = nil}
 
+  /// The decimal precision supported for order sizes.
   public var lastSizePrecision: String {
     get {_lastSizePrecision ?? String()}
     set {_lastSizePrecision = newValue}

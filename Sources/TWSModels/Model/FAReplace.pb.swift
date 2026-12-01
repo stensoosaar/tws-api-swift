@@ -43,6 +43,7 @@ public nonisolated struct IBPBFAReplace: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBFAReplace: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Receive the faDataType value specified in the requestFA. See [FA Data Types](#fa-data-types).
   public var faDataType: Int32 {
     get {_faDataType ?? 0}
     set {_faDataType = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBFAReplace: Sendable {
   /// Clears the value of `faDataType`. Subsequent reads from it will return its default value.
   public mutating func clearFaDataType() {self._faDataType = nil}
 
+  /// String Representation of an XML document.
   public var xml: String {
     get {_xml ?? String()}
     set {_xml = newValue}

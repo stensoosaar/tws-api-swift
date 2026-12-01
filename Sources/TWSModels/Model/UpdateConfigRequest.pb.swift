@@ -43,6 +43,7 @@ public nonisolated struct IBPBUpdateConfigRequest: @unchecked Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_storage._reqID ?? 0}
     set {_uniqueStorage()._reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBUpdateConfigRequest: @unchecked Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {_uniqueStorage()._reqID = nil}
 
+  /// API Settings configuration for the "Lock and Exit" Global Configuration page.
   public var lockAndExit: IBPBLockAndExitConfig {
     get {_storage._lockAndExit ?? IBPBLockAndExitConfig()}
     set {_uniqueStorage()._lockAndExit = newValue}
@@ -61,11 +63,13 @@ public nonisolated struct IBPBUpdateConfigRequest: @unchecked Sendable {
   /// Clears the value of `lockAndExit`. Subsequent reads from it will return its default value.
   public mutating func clearLockAndExit() {_uniqueStorage()._lockAndExit = nil}
 
+  /// Complementary messages identifying settings.
   public var messages: [IBPBMessageConfig] {
     get {_storage._messages}
     set {_uniqueStorage()._messages = newValue}
   }
 
+  /// Host object of all Global Configuration -> API sub-menu settings.
   public var api: IBPBApiConfig {
     get {_storage._api ?? IBPBApiConfig()}
     set {_uniqueStorage()._api = newValue}
@@ -75,6 +79,7 @@ public nonisolated struct IBPBUpdateConfigRequest: @unchecked Sendable {
   /// Clears the value of `api`. Subsequent reads from it will return its default value.
   public mutating func clearApi() {_uniqueStorage()._api = nil}
 
+  /// Order configuration settings from the Global Configuration.
   public var orders: IBPBOrdersConfig {
     get {_storage._orders ?? IBPBOrdersConfig()}
     set {_uniqueStorage()._orders = newValue}
@@ -84,11 +89,13 @@ public nonisolated struct IBPBUpdateConfigRequest: @unchecked Sendable {
   /// Clears the value of `orders`. Subsequent reads from it will return its default value.
   public mutating func clearOrders() {_uniqueStorage()._orders = nil}
 
+  /// A list of warning messages displayed in the Global Configuration -> Messages.
   public var acceptedWarnings: [IBPBUpdateConfigWarning] {
     get {_storage._acceptedWarnings}
     set {_uniqueStorage()._acceptedWarnings = newValue}
   }
 
+  /// Submit as true to reset the orderId sequence back to 0.
   public var resetApiorderSequence: Bool {
     get {_storage._resetApiorderSequence ?? false}
     set {_uniqueStorage()._resetApiorderSequence = newValue}

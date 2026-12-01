@@ -43,6 +43,7 @@ public nonisolated struct IBPBOrdersSmartRoutingConfig: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Indicate an order should look for better pricing values beyond what was submitted.
   public var seekPriceImprovement: Bool {
     get {_seekPriceImprovement ?? false}
     set {_seekPriceImprovement = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBOrdersSmartRoutingConfig: Sendable {
   /// Clears the value of `seekPriceImprovement`. Subsequent reads from it will return its default value.
   public mutating func clearSeekPriceImprovement() {self._seekPriceImprovement = nil}
 
+  /// For orders submitted before the open, true ensures your orders are routed prior to the open. This directive only applies to stocks listed on a major exchange that are routed using IB SmartRouting.
   public var preOpenReroute: Bool {
     get {_preOpenReroute ?? false}
     set {_preOpenReroute = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBOrdersSmartRoutingConfig: Sendable {
   /// Clears the value of `preOpenReroute`. Subsequent reads from it will return its default value.
   public mutating func clearPreOpenReroute() {self._preOpenReroute = nil}
 
+  /// Declare that orders should not go through Interactive Brokers' Dark Pool.
   public var doNotRouteToDarkPools: Bool {
     get {_doNotRouteToDarkPools ?? false}
     set {_doNotRouteToDarkPools = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBOrdersSmartRoutingConfig: Sendable {
   /// Clears the value of `doNotRouteToDarkPools`. Subsequent reads from it will return its default value.
   public mutating func clearDoNotRouteToDarkPools() {self._doNotRouteToDarkPools = nil}
 
+  /// Default routing algorith when submitting orders as Smart. Supports "SMART", "SMART MaxRebate", "SMART PreferRebate", "SMART PreferFill", "SMART MaxFill", "SMART Primary", "SMART VRebate", "SMART VLowFee", "SMART DarkOnly".
   public var defaultAlgorithm: String {
     get {_defaultAlgorithm ?? String()}
     set {_defaultAlgorithm = newValue}

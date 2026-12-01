@@ -43,6 +43,7 @@ public nonisolated struct IBPBSoftDollarTier: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The name of the Soft Dollar Tier.
   public var name: String {
     get {_name ?? String()}
     set {_name = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBSoftDollarTier: Sendable {
   /// Clears the value of `name`. Subsequent reads from it will return its default value.
   public mutating func clearName() {self._name = nil}
 
+  /// The value of the Soft Dollar Tier.
   public var value: String {
     get {_value ?? String()}
     set {_value = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBSoftDollarTier: Sendable {
   /// Clears the value of `value`. Subsequent reads from it will return its default value.
   public mutating func clearValue() {self._value = nil}
 
+  /// The display name of the Soft Dollar Tier.
   public var displayName: String {
     get {_displayName ?? String()}
     set {_displayName = newValue}

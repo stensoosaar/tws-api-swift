@@ -43,6 +43,7 @@ public nonisolated struct IBPBOrderStatus: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The API client's order id.
   public var orderID: Int32 {
     get {_orderID ?? 0}
     set {_orderID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBOrderStatus: Sendable {
   /// Clears the value of `orderID`. Subsequent reads from it will return its default value.
   public mutating func clearOrderID() {self._orderID = nil}
 
+  /// Current status of the order.
   public var status: String {
     get {_status ?? String()}
     set {_status = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBOrderStatus: Sendable {
   /// Clears the value of `status`. Subsequent reads from it will return its default value.
   public mutating func clearStatus() {self._status = nil}
 
+  /// Number of shares filled.
   public var filled: String {
     get {_filled ?? String()}
     set {_filled = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBOrderStatus: Sendable {
   /// Clears the value of `filled`. Subsequent reads from it will return its default value.
   public mutating func clearFilled() {self._filled = nil}
 
+  /// The remaining shares of the order.
   public var remaining: String {
     get {_remaining ?? String()}
     set {_remaining = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBOrderStatus: Sendable {
   /// Clears the value of `remaining`. Subsequent reads from it will return its default value.
   public mutating func clearRemaining() {self._remaining = nil}
 
+  /// Average execution price of shares in the order.
   public var avgFillPrice: Double {
     get {_avgFillPrice ?? 0}
     set {_avgFillPrice = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBOrderStatus: Sendable {
   /// Clears the value of `avgFillPrice`. Subsequent reads from it will return its default value.
   public mutating func clearAvgFillPrice() {self._avgFillPrice = nil}
 
+  /// The Host order identifier.
   public var permID: Int64 {
     get {_permID ?? 0}
     set {_permID = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBOrderStatus: Sendable {
   /// Clears the value of `permID`. Subsequent reads from it will return its default value.
   public mutating func clearPermID() {self._permID = nil}
 
+  /// The order ID of the parent order, used for bracket and auto trailing stop orders.
   public var parentID: Int32 {
     get {_parentID ?? 0}
     set {_parentID = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBOrderStatus: Sendable {
   /// Clears the value of `parentID`. Subsequent reads from it will return its default value.
   public mutating func clearParentID() {self._parentID = nil}
 
+  /// Price at which the last positions were filled.
   public var lastFillPrice: Double {
     get {_lastFillPrice ?? 0}
     set {_lastFillPrice = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBOrderStatus: Sendable {
   /// Clears the value of `lastFillPrice`. Subsequent reads from it will return its default value.
   public mutating func clearLastFillPrice() {self._lastFillPrice = nil}
 
+  /// The API client id which placed the order.
   public var clientID: Int32 {
     get {_clientID ?? 0}
     set {_clientID = newValue}
@@ -124,6 +133,7 @@ public nonisolated struct IBPBOrderStatus: Sendable {
   /// Clears the value of `clientID`. Subsequent reads from it will return its default value.
   public mutating func clearClientID() {self._clientID = nil}
 
+  /// Indication of why an order was held.
   public var whyHeld: String {
     get {_whyHeld ?? String()}
     set {_whyHeld = newValue}
@@ -133,6 +143,7 @@ public nonisolated struct IBPBOrderStatus: Sendable {
   /// Clears the value of `whyHeld`. Subsequent reads from it will return its default value.
   public mutating func clearWhyHeld() {self._whyHeld = nil}
 
+  /// If an order has been capped, this indicates the current capped price.
   public var mktCapPrice: Double {
     get {_mktCapPrice ?? 0}
     set {_mktCapPrice = newValue}

@@ -43,6 +43,7 @@ public nonisolated struct IBPBMarketDepthExchanges: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// A proprietary list of objects containing Exchange, SecType, ListingExch, serviceDataType, and AggGroup.
   public var depthMarketDataDescriptions: [IBPBDepthMarketDataDescription] = []
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

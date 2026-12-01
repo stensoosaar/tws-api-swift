@@ -43,6 +43,7 @@ public nonisolated struct IBPBTickByTickRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBTickByTickRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBTickByTickRequest: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// Type of data the tick represents.
   public var tickType: String {
     get {_tickType ?? String()}
     set {_tickType = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBTickByTickRequest: Sendable {
   /// Clears the value of `tickType`. Subsequent reads from it will return its default value.
   public mutating func clearTickType() {self._tickType = nil}
 
+  /// Number of distinct data points. Max is 1000 per request.
   public var numberOfTicks: Int32 {
     get {_numberOfTicks ?? 0}
     set {_numberOfTicks = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBTickByTickRequest: Sendable {
   /// Clears the value of `numberOfTicks`. Subsequent reads from it will return its default value.
   public mutating func clearNumberOfTicks() {self._numberOfTicks = nil}
 
+  /// Omit updates that reflect only changes in size, and not price. Applicable to Bid\_Ask data requests.
   public var ignoreSize: Bool {
     get {_ignoreSize ?? false}
     set {_ignoreSize = newValue}

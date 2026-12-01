@@ -43,6 +43,7 @@ public nonisolated struct IBPBMarketDataType: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBMarketDataType: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Type of market data to retrieve. {1: 	"Live market data is streaming data relayed back in real time. Market data subscriptions are required to receive live market data.", 2: "Frozen market data is the last data recorded at market close.", 3: "Free, delayed data is 15 – 20 minutes delayed.", 4: "Requests delayed “frozen” data for a user without market data subscriptions."}.
   public var marketDataType: Int32 {
     get {_marketDataType ?? 0}
     set {_marketDataType = newValue}

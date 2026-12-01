@@ -43,6 +43,7 @@ public nonisolated struct IBPBUpdateConfigWarning: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique identifier for the setting.
   public var messageID: Int32 {
     get {_messageID ?? 0}
     set {_messageID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBUpdateConfigWarning: Sendable {
   /// Clears the value of `messageID`. Subsequent reads from it will return its default value.
   public mutating func clearMessageID() {self._messageID = nil}
 
+  /// Message headline or summary.
   public var title: String {
     get {_title ?? String()}
     set {_title = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBUpdateConfigWarning: Sendable {
   /// Clears the value of `title`. Subsequent reads from it will return its default value.
   public mutating func clearTitle() {self._title = nil}
 
+  /// The news bulletin context.
   public var message: String {
     get {_message ?? String()}
     set {_message = newValue}

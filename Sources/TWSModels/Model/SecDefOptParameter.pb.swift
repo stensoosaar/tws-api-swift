@@ -43,6 +43,7 @@ public nonisolated struct IBPBSecDefOptParameter: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBSecDefOptParameter: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// The destination exchange.
   public var exchange: String {
     get {_exchange ?? String()}
     set {_exchange = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBSecDefOptParameter: Sendable {
   /// Clears the value of `exchange`. Subsequent reads from it will return its default value.
   public mutating func clearExchange() {self._exchange = nil}
 
+  /// IBKR Contract Identifier of the underlying contract.
   public var underlyingConID: Int32 {
     get {_underlyingConID ?? 0}
     set {_underlyingConID = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBSecDefOptParameter: Sendable {
   /// Clears the value of `underlyingConID`. Subsequent reads from it will return its default value.
   public mutating func clearUnderlyingConID() {self._underlyingConID = nil}
 
+  /// The trading class name for this contract. Available in TWS contract description window as well. For example, weekly S&P options are "SPXW" compared to the monthly contract which uses "SPX".
   public var tradingClass: String {
     get {_tradingClass ?? String()}
     set {_tradingClass = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBSecDefOptParameter: Sendable {
   /// Clears the value of `tradingClass`. Subsequent reads from it will return its default value.
   public mutating func clearTradingClass() {self._tradingClass = nil}
 
+  /// The instrument's multiplier (i.e. options, futures).
   public var multiplier: String {
     get {_multiplier ?? String()}
     set {_multiplier = newValue}
@@ -88,8 +93,10 @@ public nonisolated struct IBPBSecDefOptParameter: Sendable {
   /// Clears the value of `multiplier`. Subsequent reads from it will return its default value.
   public mutating func clearMultiplier() {self._multiplier = nil}
 
+  /// A list of the expiries for the options of this underlying on this exchange.
   public var expirations: [String] = []
 
+  /// The list of strikes for the given contract.
   public var strikes: [Double] = []
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

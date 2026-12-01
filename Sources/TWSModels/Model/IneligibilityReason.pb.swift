@@ -43,6 +43,7 @@ public nonisolated struct IBPBIneligibilityReason: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The order's unique identifier. If a new order is placed with an order ID less than or equal to the order ID of a previous order an error will occur.
   public var id: String {
     get {_id ?? String()}
     set {_id = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBIneligibilityReason: Sendable {
   /// Clears the value of `id`. Subsequent reads from it will return its default value.
   public mutating func clearID() {self._id = nil}
 
+  /// Description of the contract.
   public var description_p: String {
     get {_description_p ?? String()}
     set {_description_p = newValue}

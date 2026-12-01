@@ -43,6 +43,7 @@ public nonisolated struct IBPBWshEventData: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBWshEventData: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// All event data delivered as a string formatted as JSON.
   public var dataJson: String {
     get {_dataJson ?? String()}
     set {_dataJson = newValue}

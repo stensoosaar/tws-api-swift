@@ -43,6 +43,7 @@ public nonisolated struct IBPBPortfolioValue: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Contract object containing defining characteristics for ticker.
   public var contract: IBPBContract {
     get {_contract ?? IBPBContract()}
     set {_contract = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBPortfolioValue: Sendable {
   /// Clears the value of `contract`. Subsequent reads from it will return its default value.
   public mutating func clearContract() {self._contract = nil}
 
+  /// The number of shares held.
   public var position: String {
     get {_position ?? String()}
     set {_position = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBPortfolioValue: Sendable {
   /// Clears the value of `position`. Subsequent reads from it will return its default value.
   public mutating func clearPosition() {self._position = nil}
 
+  /// The instrument's unitary price.
   public var marketPrice: Double {
     get {_marketPrice ?? 0}
     set {_marketPrice = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBPortfolioValue: Sendable {
   /// Clears the value of `marketPrice`. Subsequent reads from it will return its default value.
   public mutating func clearMarketPrice() {self._marketPrice = nil}
 
+  /// Total market value of the instrument.
   public var marketValue: Double {
     get {_marketValue ?? 0}
     set {_marketValue = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBPortfolioValue: Sendable {
   /// Clears the value of `marketValue`. Subsequent reads from it will return its default value.
   public mutating func clearMarketValue() {self._marketValue = nil}
 
+  /// Average cost of the overall position.
   public var averageCost: Double {
     get {_averageCost ?? 0}
     set {_averageCost = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBPortfolioValue: Sendable {
   /// Clears the value of `averageCost`. Subsequent reads from it will return its default value.
   public mutating func clearAverageCost() {self._averageCost = nil}
 
+  /// Unrealized profit and loss for the current day's trading session.
   public var unrealizedPnl: Double {
     get {_unrealizedPnl ?? 0}
     set {_unrealizedPnl = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBPortfolioValue: Sendable {
   /// Clears the value of `unrealizedPnl`. Subsequent reads from it will return its default value.
   public mutating func clearUnrealizedPnl() {self._unrealizedPnl = nil}
 
+  /// Daily realized profit and loss on the position.
   public var realizedPnl: Double {
     get {_realizedPnl ?? 0}
     set {_realizedPnl = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBPortfolioValue: Sendable {
   /// Clears the value of `realizedPnl`. Subsequent reads from it will return its default value.
   public mutating func clearRealizedPnl() {self._realizedPnl = nil}
 
+  /// The account identifier.
   public var accountName: String {
     get {_accountName ?? String()}
     set {_accountName = newValue}

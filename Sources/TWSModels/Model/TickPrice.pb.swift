@@ -43,6 +43,7 @@ public nonisolated struct IBPBTickPrice: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBTickPrice: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Type of data the tick represents.
   public var tickType: Int32 {
     get {_tickType ?? 0}
     set {_tickType = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBTickPrice: Sendable {
   /// Clears the value of `tickType`. Subsequent reads from it will return its default value.
   public mutating func clearTickType() {self._tickType = nil}
 
+  /// The order's price.
   public var price: Double {
     get {_price ?? 0}
     set {_price = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBTickPrice: Sendable {
   /// Clears the value of `price`. Subsequent reads from it will return its default value.
   public mutating func clearPrice() {self._price = nil}
 
+  /// Represents volume of the order data.
   public var size: String {
     get {_size ?? String()}
     set {_size = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBTickPrice: Sendable {
   /// Clears the value of `size`. Subsequent reads from it will return its default value.
   public mutating func clearSize() {self._size = nil}
 
+  /// Defines TickAttrib.canAutoExecute.
   public var attrMask: Int32 {
     get {_attrMask ?? 0}
     set {_attrMask = newValue}

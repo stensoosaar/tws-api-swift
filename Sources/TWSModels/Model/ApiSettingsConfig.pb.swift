@@ -43,6 +43,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// true indicates modifications cannot be made throuh the API.
   public var readOnlyApi: Bool {
     get {_storage._readOnlyApi ?? false}
     set {_uniqueStorage()._readOnlyApi = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `readOnlyApi`. Subsequent reads from it will return its default value.
   public mutating func clearReadOnlyApi() {_uniqueStorage()._readOnlyApi = nil}
 
+  /// If set to true, Mutual Fund API client can send monetary value for BUY order and NOT send CashQty, or send CashQty and NOT send totalQuantity.
   public var totalQuantityForMutualFunds: Bool {
     get {_storage._totalQuantityForMutualFunds ?? false}
     set {_uniqueStorage()._totalQuantityForMutualFunds = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `totalQuantityForMutualFunds`. Subsequent reads from it will return its default value.
   public mutating func clearTotalQuantityForMutualFunds() {_uniqueStorage()._totalQuantityForMutualFunds = nil}
 
+  /// Declare that all open orders be returned to EWrapper.OpenOrders.
   public var downloadOpenOrdersOnConnection: Bool {
     get {_storage._downloadOpenOrdersOnConnection ?? false}
     set {_uniqueStorage()._downloadOpenOrdersOnConnection = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `downloadOpenOrdersOnConnection`. Subsequent reads from it will return its default value.
   public mutating func clearDownloadOpenOrdersOnConnection() {_uniqueStorage()._downloadOpenOrdersOnConnection = nil}
 
+  /// true to include VirtualFX in the EWrapper.positions reponses.
   public var includeVirtualFxPositions: Bool {
     get {_storage._includeVirtualFxPositions ?? false}
     set {_uniqueStorage()._includeVirtualFxPositions = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `includeVirtualFxPositions`. Subsequent reads from it will return its default value.
   public mutating func clearIncludeVirtualFxPositions() {_uniqueStorage()._includeVirtualFxPositions = nil}
 
+  /// Prepare profit and loss value calculations when downloading positions data.
   public var prepareDailyPnL: Bool {
     get {_storage._prepareDailyPnL ?? false}
     set {_uniqueStorage()._prepareDailyPnL = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `prepareDailyPnL`. Subsequent reads from it will return its default value.
   public mutating func clearPrepareDailyPnL() {_uniqueStorage()._prepareDailyPnL = nil}
 
+  /// Receive notifications for every order change from volatility.
   public var sendStatusUpdatesForVolatilityOrders: Bool {
     get {_storage._sendStatusUpdatesForVolatilityOrders ?? false}
     set {_uniqueStorage()._sendStatusUpdatesForVolatilityOrders = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `sendStatusUpdatesForVolatilityOrders`. Subsequent reads from it will return its default value.
   public mutating func clearSendStatusUpdatesForVolatilityOrders() {_uniqueStorage()._sendStatusUpdatesForVolatilityOrders = nil}
 
+  /// Define API message encoding. Supports "osCodePage" (For C++) or "ascii7".
   public var encodeApiMessages: String {
     get {_storage._encodeApiMessages ?? String()}
     set {_uniqueStorage()._encodeApiMessages = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `encodeApiMessages`. Subsequent reads from it will return its default value.
   public mutating func clearEncodeApiMessages() {_uniqueStorage()._encodeApiMessages = nil}
 
+  /// Supported socket port connection allowed for API connection requests.
   public var socketPort: Int32 {
     get {_storage._socketPort ?? 0}
     set {_uniqueStorage()._socketPort = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `socketPort`. Subsequent reads from it will return its default value.
   public mutating func clearSocketPort() {_uniqueStorage()._socketPort = nil}
 
+  /// If this flag is checked, orders that are automatically bound to an API client as a result of reqOpenOrders or reqAutoOpenOrders calls or system-generated orders like volatility hedging orders, will be assigned negative API Order ID numbers. If this flag is unchecked, orders bound as a result of reqOpenOrders or reqAutoOpenOrders calls will be assigned incremental API Order ID numbers. Volatility hedging orders will be assigned API Order ID numbers in the format 'parent order API ID + 1" when possible.
   public var useNegativeAutoRange: Bool {
     get {_storage._useNegativeAutoRange ?? false}
     set {_uniqueStorage()._useNegativeAutoRange = newValue}
@@ -124,6 +133,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `useNegativeAutoRange`. Subsequent reads from it will return its default value.
   public mutating func clearUseNegativeAutoRange() {_uniqueStorage()._useNegativeAutoRange = nil}
 
+  /// Toggle if an API log should be created.
   public var createApiMessageLogFile: Bool {
     get {_storage._createApiMessageLogFile ?? false}
     set {_uniqueStorage()._createApiMessageLogFile = newValue}
@@ -133,6 +143,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `createApiMessageLogFile`. Subsequent reads from it will return its default value.
   public mutating func clearCreateApiMessageLogFile() {_uniqueStorage()._createApiMessageLogFile = nil}
 
+  /// true to have market data included in API logs.
   public var includeMarketDataInLogFile: Bool {
     get {_storage._includeMarketDataInLogFile ?? false}
     set {_uniqueStorage()._includeMarketDataInLogFile = newValue}
@@ -142,6 +153,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `includeMarketDataInLogFile`. Subsequent reads from it will return its default value.
   public mutating func clearIncludeMarketDataInLogFile() {_uniqueStorage()._includeMarketDataInLogFile = nil}
 
+  /// Flag as true to have Trader Workstation expose the complete known look-ahead trading schedule to the API, which is one week for most products. Leave unchecked to only send trading schedule for today plus the next open trading day.
   public var exposeTradingScheduleToApi: Bool {
     get {_storage._exposeTradingScheduleToApi ?? false}
     set {_uniqueStorage()._exposeTradingScheduleToApi = newValue}
@@ -151,6 +163,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `exposeTradingScheduleToApi`. Subsequent reads from it will return its default value.
   public mutating func clearExposeTradingScheduleToApi() {_uniqueStorage()._exposeTradingScheduleToApi = nil}
 
+  /// False: The API "Cash Balance" includes the "Insured Bank Deposit Sweep Program" balance. True: Report "Cash Balance" and "Insured Bank Deposit Sweep Program" balances separately in the API.
   public var splitInsuredDepositFromCashBalance: Bool {
     get {_storage._splitInsuredDepositFromCashBalance ?? false}
     set {_uniqueStorage()._splitInsuredDepositFromCashBalance = newValue}
@@ -160,6 +173,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `splitInsuredDepositFromCashBalance`. Subsequent reads from it will return its default value.
   public mutating func clearSplitInsuredDepositFromCashBalance() {_uniqueStorage()._splitInsuredDepositFromCashBalance = nil}
 
+  /// True will return all positions that have already closed with a '0' value.
   public var sendZeroPositionsForTodayOnly: Bool {
     get {_storage._sendZeroPositionsForTodayOnly ?? false}
     set {_uniqueStorage()._sendZeroPositionsForTodayOnly = newValue}
@@ -169,6 +183,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `sendZeroPositionsForTodayOnly`. Subsequent reads from it will return its default value.
   public mutating func clearSendZeroPositionsForTodayOnly() {_uniqueStorage()._sendZeroPositionsForTodayOnly = nil}
 
+  /// Internal use. Market data management.
   public var letApiAccountRequestsSwitchSubscription: Bool {
     get {_storage._letApiAccountRequestsSwitchSubscription ?? false}
     set {_uniqueStorage()._letApiAccountRequestsSwitchSubscription = newValue}
@@ -178,6 +193,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `letApiAccountRequestsSwitchSubscription`. Subsequent reads from it will return its default value.
   public mutating func clearLetApiAccountRequestsSwitchSubscription() {_uniqueStorage()._letApiAccountRequestsSwitchSubscription = nil}
 
+  /// See [Unification of Groups and Profiles](https://www.interactivebrokers.com/docs/tws-api/doc/financial-advisors/unification-of-groups-and-profiles) for details.
   public var useAccountGroupsWithAllocationMethods: Bool {
     get {_storage._useAccountGroupsWithAllocationMethods ?? false}
     set {_uniqueStorage()._useAccountGroupsWithAllocationMethods = newValue}
@@ -187,6 +203,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `useAccountGroupsWithAllocationMethods`. Subsequent reads from it will return its default value.
   public mutating func clearUseAccountGroupsWithAllocationMethods() {_uniqueStorage()._useAccountGroupsWithAllocationMethods = nil}
 
+  /// Level of detail for API logs. Supports "system", "warning", "error", "info" and "detail".
   public var loggingLevel: String {
     get {_storage._loggingLevel ?? String()}
     set {_uniqueStorage()._loggingLevel = newValue}
@@ -196,6 +213,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `loggingLevel`. Subsequent reads from it will return its default value.
   public mutating func clearLoggingLevel() {_uniqueStorage()._loggingLevel = nil}
 
+  /// The master identifier for order updates.
   public var masterClientID: Int32 {
     get {_storage._masterClientID ?? 0}
     set {_uniqueStorage()._masterClientID = newValue}
@@ -205,6 +223,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `masterClientID`. Subsequent reads from it will return its default value.
   public mutating func clearMasterClientID() {_uniqueStorage()._masterClientID = nil}
 
+  /// When amount of data sent by the Trader Workstation becomes too large, it is possible that network connection to API client cannot handle the load. Trader Workstation waits for specified amount of seconds and then disconnects API client if data cannot be sent fast enough.
   public var bulkDataTimeout: Int32 {
     get {_storage._bulkDataTimeout ?? 0}
     set {_uniqueStorage()._bulkDataTimeout = newValue}
@@ -214,6 +233,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `bulkDataTimeout`. Subsequent reads from it will return its default value.
   public mutating func clearBulkDataTimeout() {_uniqueStorage()._bulkDataTimeout = nil}
 
+  /// Delimeter for smartComponentMap.
   public var componentExchSeparator: String {
     get {_storage._componentExchSeparator ?? String()}
     set {_uniqueStorage()._componentExchSeparator = newValue}
@@ -223,6 +243,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `componentExchSeparator`. Subsequent reads from it will return its default value.
   public mutating func clearComponentExchSeparator() {_uniqueStorage()._componentExchSeparator = nil}
 
+  /// True indicates forex market data uses 1/10 pips instead of 1/2.
   public var showForexDataIn110Pips: Bool {
     get {_storage._showForexDataIn110Pips ?? false}
     set {_uniqueStorage()._showForexDataIn110Pips = newValue}
@@ -232,6 +253,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `showForexDataIn110Pips`. Subsequent reads from it will return its default value.
   public mutating func clearShowForexDataIn110Pips() {_uniqueStorage()._showForexDataIn110Pips = nil}
 
+  /// If true, forex trades can be received in 1/10 pips instead of 1/2.
   public var allowForexTradingIn110Pips: Bool {
     get {_storage._allowForexTradingIn110Pips ?? false}
     set {_uniqueStorage()._allowForexTradingIn110Pips = newValue}
@@ -241,6 +263,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `allowForexTradingIn110Pips`. Subsequent reads from it will return its default value.
   public mutating func clearAllowForexTradingIn110Pips() {_uniqueStorage()._allowForexTradingIn110Pips = nil}
 
+  /// Account values will be rounded to whole numbers instead of precise values.
   public var roundAccountValuesToNearestWholeNumber: Bool {
     get {_storage._roundAccountValuesToNearestWholeNumber ?? false}
     set {_uniqueStorage()._roundAccountValuesToNearestWholeNumber = newValue}
@@ -250,6 +273,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `roundAccountValuesToNearestWholeNumber`. Subsequent reads from it will return its default value.
   public mutating func clearRoundAccountValuesToNearestWholeNumber() {_uniqueStorage()._roundAccountValuesToNearestWholeNumber = nil}
 
+  /// Deliver market data as represented in lots rather than direct share sizes.
   public var sendMarketDataInLotsForUsStocks: Bool {
     get {_storage._sendMarketDataInLotsForUsStocks ?? false}
     set {_uniqueStorage()._sendMarketDataInLotsForUsStocks = newValue}
@@ -259,6 +283,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `sendMarketDataInLotsForUsStocks`. Subsequent reads from it will return its default value.
   public mutating func clearSendMarketDataInLotsForUsStocks() {_uniqueStorage()._sendMarketDataInLotsForUsStocks = nil}
 
+  /// True indicates AdvancedOrderReject messages will appear in the UI instead of through the socket.
   public var showAdvancedOrderRejectInUi: Bool {
     get {_storage._showAdvancedOrderRejectInUi ?? false}
     set {_uniqueStorage()._showAdvancedOrderRejectInUi = newValue}
@@ -268,6 +293,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `showAdvancedOrderRejectInUi`. Subsequent reads from it will return its default value.
   public mutating func clearShowAdvancedOrderRejectInUi() {_uniqueStorage()._showAdvancedOrderRejectInUi = nil}
 
+  /// false indicates the API messages above maximum allowed message rate will be paced at max-msg/second. true indicates overhead messages will be rejected instantly to ensure timely response.
   public var rejectMessagesAboveMaxRate: Bool {
     get {_storage._rejectMessagesAboveMaxRate ?? false}
     set {_uniqueStorage()._rejectMessagesAboveMaxRate = newValue}
@@ -277,6 +303,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `rejectMessagesAboveMaxRate`. Subsequent reads from it will return its default value.
   public mutating func clearRejectMessagesAboveMaxRate() {_uniqueStorage()._rejectMessagesAboveMaxRate = nil}
 
+  /// true to maintain API connection if requests are sent with incorrect API socket attributes.
   public var maintainConnectionOnIncorrectFields: Bool {
     get {_storage._maintainConnectionOnIncorrectFields ?? false}
     set {_uniqueStorage()._maintainConnectionOnIncorrectFields = newValue}
@@ -286,6 +313,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `maintainConnectionOnIncorrectFields`. Subsequent reads from it will return its default value.
   public mutating func clearMaintainConnectionOnIncorrectFields() {_uniqueStorage()._maintainConnectionOnIncorrectFields = nil}
 
+  /// Indicate "ISLAND" is a valid exchange value for NASDAQ listed stocks.
   public var compatibilityModeNasdaqStocks: Bool {
     get {_storage._compatibilityModeNasdaqStocks ?? false}
     set {_uniqueStorage()._compatibilityModeNasdaqStocks = newValue}
@@ -295,6 +323,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `compatibilityModeNasdaqStocks`. Subsequent reads from it will return its default value.
   public mutating func clearCompatibilityModeNasdaqStocks() {_uniqueStorage()._compatibilityModeNasdaqStocks = nil}
 
+  /// Historical data will be returned based on the indicated value. Supported values include "instrument": representing the timezone of the instrument's primary listing exchange; "operator": representing the local timezone set in TWS or IBG; and "utc": representing the Coordinated Universal Time.
   public var sendInstrumentTimezone: String {
     get {_storage._sendInstrumentTimezone ?? String()}
     set {_uniqueStorage()._sendInstrumentTimezone = newValue}
@@ -304,6 +333,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `sendInstrumentTimezone`. Subsequent reads from it will return its default value.
   public mutating func clearSendInstrumentTimezone() {_uniqueStorage()._sendInstrumentTimezone = nil}
 
+  /// Foreign exchange values will be delivered as integer rates instead of decimal.
   public var sendForexDataInCompatibilityMode: Bool {
     get {_storage._sendForexDataInCompatibilityMode ?? false}
     set {_uniqueStorage()._sendForexDataInCompatibilityMode = newValue}
@@ -313,6 +343,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `sendForexDataInCompatibilityMode`. Subsequent reads from it will return its default value.
   public mutating func clearSendForexDataInCompatibilityMode() {_uniqueStorage()._sendForexDataInCompatibilityMode = nil}
 
+  /// true to submit orders that attempted transmissions while disconnected from the network.
   public var maintainAndResubmitOrdersOnReconnect: Bool {
     get {_storage._maintainAndResubmitOrdersOnReconnect ?? false}
     set {_uniqueStorage()._maintainAndResubmitOrdersOnReconnect = newValue}
@@ -322,6 +353,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `maintainAndResubmitOrdersOnReconnect`. Subsequent reads from it will return its default value.
   public mutating func clearMaintainAndResubmitOrdersOnReconnect() {_uniqueStorage()._maintainAndResubmitOrdersOnReconnect = nil}
 
+  /// The maximum data size for historical bars. Supports 1, 4, 16.
   public var historicalDataMaxSize: Int32 {
     get {_storage._historicalDataMaxSize ?? 0}
     set {_uniqueStorage()._historicalDataMaxSize = newValue}
@@ -331,6 +363,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `historicalDataMaxSize`. Subsequent reads from it will return its default value.
   public mutating func clearHistoricalDataMaxSize() {_uniqueStorage()._historicalDataMaxSize = nil}
 
+  /// True to net event contract trades.
   public var autoReportNettingEventContractTrades: Bool {
     get {_storage._autoReportNettingEventContractTrades ?? false}
     set {_uniqueStorage()._autoReportNettingEventContractTrades = newValue}
@@ -340,6 +373,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `autoReportNettingEventContractTrades`. Subsequent reads from it will return its default value.
   public mutating func clearAutoReportNettingEventContractTrades() {_uniqueStorage()._autoReportNettingEventContractTrades = nil}
 
+  /// Definition of how options should behave when exercised.
   public var optionExerciseRequestType: String {
     get {_storage._optionExerciseRequestType ?? String()}
     set {_uniqueStorage()._optionExerciseRequestType = newValue}
@@ -349,6 +383,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `optionExerciseRequestType`. Subsequent reads from it will return its default value.
   public mutating func clearOptionExerciseRequestType() {_uniqueStorage()._optionExerciseRequestType = nil}
 
+  /// Determine if API connections are only permitted from localhost. If this value is true, trustedIPs will be ignored.
   public var allowLocalhostOnly: Bool {
     get {_storage._allowLocalhostOnly ?? false}
     set {_uniqueStorage()._allowLocalhostOnly = newValue}
@@ -358,6 +393,7 @@ public nonisolated struct IBPBApiSettingsConfig: @unchecked Sendable {
   /// Clears the value of `allowLocalhostOnly`. Subsequent reads from it will return its default value.
   public mutating func clearAllowLocalhostOnly() {_uniqueStorage()._allowLocalhostOnly = nil}
 
+  /// A string of IP addresses that may connect to the Trader Workstation.
   public var trustedIps: [String] {
     get {_storage._trustedIps}
     set {_uniqueStorage()._trustedIps = newValue}

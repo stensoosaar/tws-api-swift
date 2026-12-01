@@ -43,6 +43,7 @@ public nonisolated struct IBPBOrderAllocation: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// References the Account ID, i.e. U1234567, being allocated to.
   public var account: String {
     get {_account ?? String()}
     set {_account = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBOrderAllocation: Sendable {
   /// Clears the value of `account`. Subsequent reads from it will return its default value.
   public mutating func clearAccount() {self._account = nil}
 
+  /// References the current position of the account being allocated to.
   public var position: String {
     get {_position ?? String()}
     set {_position = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBOrderAllocation: Sendable {
   /// Clears the value of `position`. Subsequent reads from it will return its default value.
   public mutating func clearPosition() {self._position = nil}
 
+  /// States the full position increase intended by the current trade.
   public var positionDesired: String {
     get {_positionDesired ?? String()}
     set {_positionDesired = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBOrderAllocation: Sendable {
   /// Clears the value of `positionDesired`. Subsequent reads from it will return its default value.
   public mutating func clearPositionDesired() {self._positionDesired = nil}
 
+  /// Size of the position once the order has been allocated.
   public var positionAfter: String {
     get {_positionAfter ?? String()}
     set {_positionAfter = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBOrderAllocation: Sendable {
   /// Clears the value of `positionAfter`. Subsequent reads from it will return its default value.
   public mutating func clearPositionAfter() {self._positionAfter = nil}
 
+  /// Reference the quantity to increase by based on allocation.
   public var desiredAllocQty: String {
     get {_desiredAllocQty ?? String()}
     set {_desiredAllocQty = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBOrderAllocation: Sendable {
   /// Clears the value of `desiredAllocQty`. Subsequent reads from it will return its default value.
   public mutating func clearDesiredAllocQty() {self._desiredAllocQty = nil}
 
+  /// References the maximum allowed quantity increase.
   public var allowedAllocQty: String {
     get {_allowedAllocQty ?? String()}
     set {_allowedAllocQty = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBOrderAllocation: Sendable {
   /// Clears the value of `allowedAllocQty`. Subsequent reads from it will return its default value.
   public mutating func clearAllowedAllocQty() {self._allowedAllocQty = nil}
 
+  /// Denotes whether the order is a monetary allocation (true) or whole share allocation (false).
   public var isMonetary: Bool {
     get {_isMonetary ?? false}
     set {_isMonetary = newValue}

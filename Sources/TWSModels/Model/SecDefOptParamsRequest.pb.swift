@@ -43,6 +43,7 @@ public nonisolated struct IBPBSecDefOptParamsRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBSecDefOptParamsRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Symbol of the underlying contract.
   public var underlyingSymbol: String {
     get {_underlyingSymbol ?? String()}
     set {_underlyingSymbol = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBSecDefOptParamsRequest: Sendable {
   /// Clears the value of `underlyingSymbol`. Subsequent reads from it will return its default value.
   public mutating func clearUnderlyingSymbol() {self._underlyingSymbol = nil}
 
+  /// The exchange on which the returned options are trading. Can be set to the empty string "" for all exchanges.
   public var futFopExchange: String {
     get {_futFopExchange ?? String()}
     set {_futFopExchange = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBSecDefOptParamsRequest: Sendable {
   /// Clears the value of `futFopExchange`. Subsequent reads from it will return its default value.
   public mutating func clearFutFopExchange() {self._futFopExchange = nil}
 
+  /// Security or Asset type of the underlying contract.
   public var underlyingSecType: String {
     get {_underlyingSecType ?? String()}
     set {_underlyingSecType = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBSecDefOptParamsRequest: Sendable {
   /// Clears the value of `underlyingSecType`. Subsequent reads from it will return its default value.
   public mutating func clearUnderlyingSecType() {self._underlyingSecType = nil}
 
+  /// IBKR Contract Identifier of the underlying contract.
   public var underlyingConID: Int32 {
     get {_underlyingConID ?? 0}
     set {_underlyingConID = newValue}

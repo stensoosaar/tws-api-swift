@@ -43,6 +43,7 @@ public nonisolated struct IBPBPnLSingleRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBPnLSingleRequest: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// The IBKR account identifier to affiliate the request with.
   public var account: String {
     get {_account ?? String()}
     set {_account = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBPnLSingleRequest: Sendable {
   /// Clears the value of `account`. Subsequent reads from it will return its default value.
   public mutating func clearAccount() {self._account = nil}
 
+  /// Financial advisor model portfolio code identifier. Individual accounts should pass an empty string.
   public var modelCode: String {
     get {_modelCode ?? String()}
     set {_modelCode = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBPnLSingleRequest: Sendable {
   /// Clears the value of `modelCode`. Subsequent reads from it will return its default value.
   public mutating func clearModelCode() {self._modelCode = nil}
 
+  /// The unique IB contract identifier.
   public var conID: Int32 {
     get {_conID ?? 0}
     set {_conID = newValue}

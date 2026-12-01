@@ -43,6 +43,7 @@ public nonisolated struct IBPBTickByTickData: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBTickByTickData: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Type of data the tick represents.
   public var tickType: Int32 {
     get {_tickType ?? 0}
     set {_tickType = newValue}
@@ -63,6 +65,7 @@ public nonisolated struct IBPBTickByTickData: Sendable {
 
   public var tick: IBPBTickByTickData.OneOf_Tick? = nil
 
+  /// Requesting the last trade price.
   public var historicalTickLast: IBPBHistoricalTickLast {
     get {
       if case .historicalTickLast(let v)? = tick {return v}
@@ -71,6 +74,7 @@ public nonisolated struct IBPBTickByTickData: Sendable {
     set {tick = .historicalTickLast(newValue)}
   }
 
+  /// Requesting bid and ask data.
   public var historicalTickBidAsk: IBPBHistoricalTickBidAsk {
     get {
       if case .historicalTickBidAsk(let v)? = tick {return v}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBTickByTickData: Sendable {
     set {tick = .historicalTickBidAsk(newValue)}
   }
 
+  /// Requesting the midpoint between bid and ask values.
   public var historicalTickMidPoint: IBPBHistoricalTick {
     get {
       if case .historicalTickMidPoint(let v)? = tick {return v}
@@ -90,8 +95,11 @@ public nonisolated struct IBPBTickByTickData: Sendable {
   public var unknownFields = SwiftProtobuf.UnknownStorage()
 
   public nonisolated enum OneOf_Tick: Equatable, Sendable {
+    /// Requesting the last trade price.
     case historicalTickLast(IBPBHistoricalTickLast)
+    /// Requesting bid and ask data.
     case historicalTickBidAsk(IBPBHistoricalTickBidAsk)
+    /// Requesting the midpoint between bid and ask values.
     case historicalTickMidPoint(IBPBHistoricalTick)
 
   }

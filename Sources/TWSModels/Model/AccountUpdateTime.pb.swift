@@ -43,6 +43,7 @@ public nonisolated struct IBPBAccountUpdateTime: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Epoch timestamp of the response.
   public var timeStamp: String {
     get {_timeStamp ?? String()}
     set {_timeStamp = newValue}

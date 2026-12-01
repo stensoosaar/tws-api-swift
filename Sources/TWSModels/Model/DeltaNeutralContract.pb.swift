@@ -43,6 +43,7 @@ public nonisolated struct IBPBDeltaNeutralContract: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The unique contract identifier specifying the security. Used for Delta-Neutral Combo contracts.
   public var conID: Int32 {
     get {_conID ?? 0}
     set {_conID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBDeltaNeutralContract: Sendable {
   /// Clears the value of `conID`. Subsequent reads from it will return its default value.
   public mutating func clearConID() {self._conID = nil}
 
+  /// The underlying stock or future delta. Used for Delta-Neutral Combo contracts.
   public var delta: Double {
     get {_delta ?? 0}
     set {_delta = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBDeltaNeutralContract: Sendable {
   /// Clears the value of `delta`. Subsequent reads from it will return its default value.
   public mutating func clearDelta() {self._delta = nil}
 
+  /// The price of the underlying. Used for Delta-Neutral Combo contracts.
   public var price: Double {
     get {_price ?? 0}
     set {_price = newValue}

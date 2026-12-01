@@ -43,6 +43,7 @@ public nonisolated struct IBPBManagedAccounts: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// A comma-separated string with the managed account ids.
   public var accountsList: String {
     get {_accountsList ?? String()}
     set {_accountsList = newValue}

@@ -43,6 +43,7 @@ public nonisolated struct IBPBFARequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Receive the faDataType value specified in the requestFA. See [FA Data Types](#fa-data-types).
   public var faDataType: Int32 {
     get {_faDataType ?? 0}
     set {_faDataType = newValue}

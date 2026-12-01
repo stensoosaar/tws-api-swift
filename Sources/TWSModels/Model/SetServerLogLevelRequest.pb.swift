@@ -43,6 +43,7 @@ public nonisolated struct IBPBSetServerLogLevelRequest: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Internal use. Declare level of logging from server.
   public var logLevel: Int32 {
     get {_logLevel ?? 0}
     set {_logLevel = newValue}

@@ -43,6 +43,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Determine the number of rows or results from the market scanner to be returned. Returns the maximum, 50, by default.
   public var numberOfRows: Int32 {
     get {_storage._numberOfRows ?? 0}
     set {_uniqueStorage()._numberOfRows = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `numberOfRows`. Subsequent reads from it will return its default value.
   public mutating func clearNumberOfRows() {_uniqueStorage()._numberOfRows = nil}
 
+  /// Returns the Instrument type to be returned. See scannerParameters xml response for details.
   public var instrument: String {
     get {_storage._instrument ?? String()}
     set {_uniqueStorage()._instrument = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `instrument`. Subsequent reads from it will return its default value.
   public mutating func clearInstrument() {_uniqueStorage()._instrument = nil}
 
+  /// Returns the exchange regions to be returned. See scannerParameters xml response for details.
   public var locationCode: String {
     get {_storage._locationCode ?? String()}
     set {_uniqueStorage()._locationCode = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `locationCode`. Subsequent reads from it will return its default value.
   public mutating func clearLocationCode() {_uniqueStorage()._locationCode = nil}
 
+  /// Returns the code to sort results by. See scannerParameters xml response for details.
   public var scanCode: String {
     get {_storage._scanCode ?? String()}
     set {_uniqueStorage()._scanCode = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `scanCode`. Subsequent reads from it will return its default value.
   public mutating func clearScanCode() {_uniqueStorage()._scanCode = nil}
 
+  /// Set the maximum MARK price to filter by.
   public var abovePrice: Double {
     get {_storage._abovePrice ?? 0}
     set {_uniqueStorage()._abovePrice = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `abovePrice`. Subsequent reads from it will return its default value.
   public mutating func clearAbovePrice() {_uniqueStorage()._abovePrice = nil}
 
+  /// Set the minimum MARK price to filter by.
   public var belowPrice: Double {
     get {_storage._belowPrice ?? 0}
     set {_uniqueStorage()._belowPrice = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `belowPrice`. Subsequent reads from it will return its default value.
   public mutating func clearBelowPrice() {_uniqueStorage()._belowPrice = nil}
 
+  /// Set the minimum trade volume of the day.
   public var aboveVolume: Int64 {
     get {_storage._aboveVolume ?? 0}
     set {_uniqueStorage()._aboveVolume = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `aboveVolume`. Subsequent reads from it will return its default value.
   public mutating func clearAboveVolume() {_uniqueStorage()._aboveVolume = nil}
 
+  /// Set the minimum market cap restriction.
   public var marketCapAbove: Double {
     get {_storage._marketCapAbove ?? 0}
     set {_uniqueStorage()._marketCapAbove = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `marketCapAbove`. Subsequent reads from it will return its default value.
   public mutating func clearMarketCapAbove() {_uniqueStorage()._marketCapAbove = nil}
 
+  /// Set the maximum market cap restriction.
   public var marketCapBelow: Double {
     get {_storage._marketCapBelow ?? 0}
     set {_uniqueStorage()._marketCapBelow = newValue}
@@ -124,6 +133,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `marketCapBelow`. Subsequent reads from it will return its default value.
   public mutating func clearMarketCapBelow() {_uniqueStorage()._marketCapBelow = nil}
 
+  /// Minimum Moody Rating.
   public var moodyRatingAbove: String {
     get {_storage._moodyRatingAbove ?? String()}
     set {_uniqueStorage()._moodyRatingAbove = newValue}
@@ -133,6 +143,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `moodyRatingAbove`. Subsequent reads from it will return its default value.
   public mutating func clearMoodyRatingAbove() {_uniqueStorage()._moodyRatingAbove = nil}
 
+  /// Maximum Moody Rating.
   public var moodyRatingBelow: String {
     get {_storage._moodyRatingBelow ?? String()}
     set {_uniqueStorage()._moodyRatingBelow = newValue}
@@ -142,6 +153,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `moodyRatingBelow`. Subsequent reads from it will return its default value.
   public mutating func clearMoodyRatingBelow() {_uniqueStorage()._moodyRatingBelow = nil}
 
+  /// Standard & Poor's (S&P) uses a letter-based rating system to evaluate the creditworthiness of bonds and debt issuers. This field will indicate the lowest acceptable rating to be returned from the result.
   public var spRatingAbove: String {
     get {_storage._spRatingAbove ?? String()}
     set {_uniqueStorage()._spRatingAbove = newValue}
@@ -151,6 +163,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `spRatingAbove`. Subsequent reads from it will return its default value.
   public mutating func clearSpRatingAbove() {_uniqueStorage()._spRatingAbove = nil}
 
+  /// Standard & Poor's (S&P) uses a letter-based rating system to evaluate the creditworthiness of bonds and debt issuers. This field will indicate the highest acceptable rating to be returned from the result.
   public var spRatingBelow: String {
     get {_storage._spRatingBelow ?? String()}
     set {_uniqueStorage()._spRatingBelow = newValue}
@@ -160,6 +173,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `spRatingBelow`. Subsequent reads from it will return its default value.
   public mutating func clearSpRatingBelow() {_uniqueStorage()._spRatingBelow = nil}
 
+  /// Set the minimum Maturity date. Formatted as YYYYMMDD.
   public var maturityDateAbove: String {
     get {_storage._maturityDateAbove ?? String()}
     set {_uniqueStorage()._maturityDateAbove = newValue}
@@ -169,6 +183,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `maturityDateAbove`. Subsequent reads from it will return its default value.
   public mutating func clearMaturityDateAbove() {_uniqueStorage()._maturityDateAbove = nil}
 
+  /// Set the maximum Maturity date. Formatted as YYYYMMDD.
   public var maturityDateBelow: String {
     get {_storage._maturityDateBelow ?? String()}
     set {_uniqueStorage()._maturityDateBelow = newValue}
@@ -178,6 +193,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `maturityDateBelow`. Subsequent reads from it will return its default value.
   public mutating func clearMaturityDateBelow() {_uniqueStorage()._maturityDateBelow = nil}
 
+  /// Set the minimum Coupon Rate.
   public var couponRateAbove: Double {
     get {_storage._couponRateAbove ?? 0}
     set {_uniqueStorage()._couponRateAbove = newValue}
@@ -187,6 +203,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `couponRateAbove`. Subsequent reads from it will return its default value.
   public mutating func clearCouponRateAbove() {_uniqueStorage()._couponRateAbove = nil}
 
+  /// Set the maximum Coupon Rate.
   public var couponRateBelow: Double {
     get {_storage._couponRateBelow ?? 0}
     set {_uniqueStorage()._couponRateBelow = newValue}
@@ -196,6 +213,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `couponRateBelow`. Subsequent reads from it will return its default value.
   public mutating func clearCouponRateBelow() {_uniqueStorage()._couponRateBelow = nil}
 
+  /// Determine of the bond should be convertible or not.
   public var excludeConvertible: Bool {
     get {_storage._excludeConvertible ?? false}
     set {_uniqueStorage()._excludeConvertible = newValue}
@@ -205,6 +223,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `excludeConvertible`. Subsequent reads from it will return its default value.
   public mutating func clearExcludeConvertible() {_uniqueStorage()._excludeConvertible = nil}
 
+  /// Determine the minimum average option volume from the underlying.
   public var averageOptionVolumeAbove: Int64 {
     get {_storage._averageOptionVolumeAbove ?? 0}
     set {_uniqueStorage()._averageOptionVolumeAbove = newValue}
@@ -214,6 +233,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `averageOptionVolumeAbove`. Subsequent reads from it will return its default value.
   public mutating func clearAverageOptionVolumeAbove() {_uniqueStorage()._averageOptionVolumeAbove = nil}
 
+  /// TagValue pair to indicate scanner restrictions. Currently only supports TagValue("annualVolatility", true) or an empty list.
   public var scannerSettingPairs: String {
     get {_storage._scannerSettingPairs ?? String()}
     set {_uniqueStorage()._scannerSettingPairs = newValue}
@@ -223,6 +243,7 @@ public nonisolated struct IBPBScannerSubscription: @unchecked Sendable {
   /// Clears the value of `scannerSettingPairs`. Subsequent reads from it will return its default value.
   public mutating func clearScannerSettingPairs() {_uniqueStorage()._scannerSettingPairs = nil}
 
+  /// Determine the stock type: Common, CORP, ADR, ETF, ETN, REIT, CEF, ETMF, EFN.
   public var stockTypeFilter: String {
     get {_storage._stockTypeFilter ?? String()}
     set {_uniqueStorage()._stockTypeFilter = newValue}

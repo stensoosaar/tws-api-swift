@@ -43,6 +43,7 @@ public nonisolated struct IBPBComboLeg: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// The Contract's IB's unique id.
   public var conID: Int32 {
     get {_conID ?? 0}
     set {_conID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBComboLeg: Sendable {
   /// Clears the value of `conID`. Subsequent reads from it will return its default value.
   public mutating func clearConID() {self._conID = nil}
 
+  /// The rate of the leg's shares compared to the Order's totalQuantity. Final number of shares acquired will be equal to ( ratio * totalQuantity ).
   public var ratio: Int32 {
     get {_ratio ?? 0}
     set {_ratio = newValue}
@@ -61,6 +63,7 @@ public nonisolated struct IBPBComboLeg: Sendable {
   /// Clears the value of `ratio`. Subsequent reads from it will return its default value.
   public mutating func clearRatio() {self._ratio = nil}
 
+  /// The side (buy or sell) of the leg: For individual accounts, only BUY and SELL are available. SSHORT is for institutions.
   public var action: String {
     get {_action ?? String()}
     set {_action = newValue}
@@ -70,6 +73,7 @@ public nonisolated struct IBPBComboLeg: Sendable {
   /// Clears the value of `action`. Subsequent reads from it will return its default value.
   public mutating func clearAction() {self._action = nil}
 
+  /// The destination exchange to which the order will be routed.
   public var exchange: String {
     get {_exchange ?? String()}
     set {_exchange = newValue}
@@ -79,6 +83,7 @@ public nonisolated struct IBPBComboLeg: Sendable {
   /// Clears the value of `exchange`. Subsequent reads from it will return its default value.
   public mutating func clearExchange() {self._exchange = nil}
 
+  /// Specifies whether an order is an open or closing order. For institutional customers to determine if this order is to open or close a position. 0 – Same as the parent security. This is the only option for retail customers. 1 – Open. This value is only valid for institutional customers. 2 – Close. This value is only valid for institutional customers. 3 – Unknown.
   public var openClose: Int32 {
     get {_openClose ?? 0}
     set {_openClose = newValue}
@@ -88,6 +93,7 @@ public nonisolated struct IBPBComboLeg: Sendable {
   /// Clears the value of `openClose`. Subsequent reads from it will return its default value.
   public mutating func clearOpenClose() {self._openClose = nil}
 
+  /// Used for IBExecution accounts to indicate if a leg is short.
   public var shortSalesSlot: Int32 {
     get {_shortSalesSlot ?? 0}
     set {_shortSalesSlot = newValue}
@@ -97,6 +103,7 @@ public nonisolated struct IBPBComboLeg: Sendable {
   /// Clears the value of `shortSalesSlot`. Subsequent reads from it will return its default value.
   public mutating func clearShortSalesSlot() {self._shortSalesSlot = nil}
 
+  /// When ShortSaleSlot is 2, this field shall contain the designated location.
   public var designatedLocation: String {
     get {_designatedLocation ?? String()}
     set {_designatedLocation = newValue}
@@ -106,6 +113,7 @@ public nonisolated struct IBPBComboLeg: Sendable {
   /// Clears the value of `designatedLocation`. Subsequent reads from it will return its default value.
   public mutating func clearDesignatedLocation() {self._designatedLocation = nil}
 
+  /// Mark order as exempt from short sale uptick rule. Possible values: 0 – Does not apply the rule. -1 – Applies the short sale uptick rule.
   public var exemptCode: Int32 {
     get {_exemptCode ?? 0}
     set {_exemptCode = newValue}
@@ -115,6 +123,7 @@ public nonisolated struct IBPBComboLeg: Sendable {
   /// Clears the value of `exemptCode`. Subsequent reads from it will return its default value.
   public mutating func clearExemptCode() {self._exemptCode = nil}
 
+  /// Limit price by leg. All legs must contain perLegPrice if used.
   public var perLegPrice: Double {
     get {_perLegPrice ?? 0}
     set {_perLegPrice = newValue}

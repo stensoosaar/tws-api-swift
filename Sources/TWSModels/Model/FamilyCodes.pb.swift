@@ -43,6 +43,7 @@ public nonisolated struct IBPBFamilyCodes: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique family codes array of accountIds.
   public var familyCodes: [IBPBFamilyCode] = []
 
   public var unknownFields = SwiftProtobuf.UnknownStorage()

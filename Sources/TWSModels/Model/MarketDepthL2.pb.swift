@@ -43,6 +43,7 @@ public nonisolated struct IBPBMarketDepthL2: Sendable {
   // `Message` and `Message+*Additions` files in the SwiftProtobuf library for
   // methods supported on all messages.
 
+  /// Unique request identifier used for tracking across EWrapper.
   public var reqID: Int32 {
     get {_reqID ?? 0}
     set {_reqID = newValue}
@@ -52,6 +53,7 @@ public nonisolated struct IBPBMarketDepthL2: Sendable {
   /// Clears the value of `reqID`. Subsequent reads from it will return its default value.
   public mutating func clearReqID() {self._reqID = nil}
 
+  /// Market depth price attributes.
   public var marketDepthData: IBPBMarketDepthData {
     get {_marketDepthData ?? IBPBMarketDepthData()}
     set {_marketDepthData = newValue}
