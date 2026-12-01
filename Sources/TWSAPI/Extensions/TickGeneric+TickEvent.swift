@@ -6,8 +6,6 @@
 //
 
 
-import TWSModels
-
 
 extension IBPBTickGeneric: IBAPIConvertible {
 	

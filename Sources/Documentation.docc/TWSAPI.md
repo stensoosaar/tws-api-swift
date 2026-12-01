@@ -12,7 +12,7 @@ official API's concepts and naming, but not its client design:
   `EClient` with a method per call.
 - **Responses are one stream.** ``Connection/messages()`` is an `AsyncStream` of ``Response`` values. It replaces
   the `EWrapper` callbacks and lives across reconnects.
-- **Models are generated.** The `IBPB…` types in `TWSModels` are generated from IB's official protobuf schema, so
+- **Models are generated.** The `IBPB…` types in `Models` are generated from IB's official protobuf schema, so
   their fields match the official reference. The reference's `Contract`, `Order` and friends are
   `IBPBContract`, `IBPBOrder` and so on.
 - **Connection is different.** Handshake, start-up, reconnecting and link-status reporting are handled by
@@ -60,18 +60,12 @@ This is not an official product and is not affiliated with or endorsed by Intera
 
 ### Contracts
 
-- <doc:Contracts>
+- <doc:Contract>
 - <doc:ContractDetails>
 - <doc:SymbolSearch>
 - <doc:OptionChains>
 - <doc:MarketRules>
-
-### Account and portfolio
-
-- <doc:AccountUpdates>
-- <doc:Positions>
-- <doc:ProfitAndLoss>
-
+	
 ### Market data
 
 - <doc:MarketData>
@@ -90,16 +84,22 @@ This is not an official product and is not affiliated with or endorsed by Intera
 - <doc:Histograms>
 - <doc:HistoricalTicks>
 
+### Corporate events
+
+- <doc:WallStreetHorizon>
+
+### Account and portfolio
+
+- <doc:AccountUpdates>
+- <doc:Positions>
+- <doc:ProfitAndLoss>
+
 ### Orders
 
 - <doc:PlacingOrders>
 - <doc:ModifyingAndCancellingOrders>
 - <doc:OrderStatusAndExecutions>
 - <doc:ExercisingOptions>
-
-### Corporate events
-
-- <doc:WallStreetHorizon>
 
 ### Enumerations
 
@@ -115,10 +115,9 @@ This is not an official product and is not affiliated with or endorsed by Intera
 - ``MarketDataType``
 - ``TickByTickType``
 
-
 ## Unsupported Features
 
-`TWSModels` contains every message generated from IB's schema, so the request types for these features exist and
+`TWSAPI` contains every message generated from IB's schema, so the request types for these features exist and
 can be sent. What is missing is decoding of the gateway's answers into ``Response``. The library drops incoming
 messages it does not decode, so these requests currently produce no usable result.
 

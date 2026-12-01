@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import TWSModels
 import SwiftProtobuf
 
 public protocol Request: Sendable, Equatable, SwiftProtobuf.Message, SwiftProtobuf._MessageImplementationBase{

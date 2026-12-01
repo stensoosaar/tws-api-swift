@@ -5,7 +5,6 @@
 //  Created by Sten Soosaar on 06.06.2026.
 //
 
-import TWSModels
 
 public extension IBPBContract {
 	

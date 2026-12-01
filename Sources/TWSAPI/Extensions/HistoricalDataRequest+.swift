@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import TWSModels
 
 public extension IBPBHistoricalDataRequest {
 

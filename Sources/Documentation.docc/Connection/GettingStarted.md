@@ -24,7 +24,6 @@ targets: [
 ]
 ```
 
-`import TWSAPI` also re-exports `TWSModels`, so the `IBPB…` types are available without a second import.
 
 ## First request
 

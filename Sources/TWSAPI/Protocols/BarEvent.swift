@@ -5,8 +5,6 @@
 //  Created by Sten Soosaar on 12.06.2026.
 //
 
-
-import TWSModels
 import Foundation
 
 public protocol BarEvent: Sendable {
