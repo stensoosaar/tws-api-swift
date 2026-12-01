@@ -55,7 +55,8 @@ extension IBPBTickPrice: IBAPIConvertible {
 		case delayedBidOption = 80
 		case delayedAskOption = 81
 		case delayedLastOption = 82
-
+		case comboImpliedBid = 112
+		case comboImpliedAsk = 113
 	}
 
 	func convert() throws -> Response {
@@ -151,6 +152,10 @@ extension IBPBTickPrice: IBAPIConvertible {
 			value = .DelayedAskOption(price)
 		case .delayedLastOption:
 			value = .DelayedLastOption(price)
+		case .comboImpliedBid:
+			value = .comboImpliedBid(price)
+		case .comboImpliedAsk:
+			value = .comboImpliedAsk(price)
 		}
 		
 		return Response.marketData(requestID: reqID, payload: value)

@@ -56,6 +56,9 @@ public enum TickEvent: Sendable{
 	case ETFNavLow(Double)
 	case ETFNavClose(Double)
 	
+	case comboImpliedBid(Double)
+	case comboImpliedAsk(Double)
+	
 	//tick size values
 	case BidSize(Double)
 	case DelayedBidSize(Double)

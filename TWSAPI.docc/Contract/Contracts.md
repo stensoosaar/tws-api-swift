@@ -26,6 +26,7 @@ stock.exchange = "SMART"
 stock.currency = "USD"
 
 // By contract id: the most precise form
+// - Note: contract's conID may change over time due the corporate actions. 
 var byID = IBPBContract()
 byID.conID = 265598
 byID.exchange = "SMART"
@@ -34,35 +35,35 @@ byID.exchange = "SMART"
 var byISIN = IBPBContract()
 byISIN.type = .stock
 byISIN.idType = .isin
-byISIN.secID = "US0378331005"
-byISIN.exchange = "SMART"
 byISIN.currency = "USD"
+byISIN.exchange = "SMART"
+byISIN.secID = "US0378331005"
 
 // Option
 var option = IBPBContract()
-option.symbol = "AAPL"
 option.type = .option
+option.symbol = "AAPL"
+option.currency = "USD"
+option.exchange = "SMART"
 option.lastTradeDateOrContractMonth = "20261218"
 option.strike = 250
 option.executionRight = .call
 option.multiplier = 100
-option.exchange = "SMART"
-option.currency = "USD"
 
 // Future
 var future = IBPBContract()
-future.symbol = "ES"
 future.type = .future
-future.lastTradeDateOrContractMonth = "202612"
-future.exchange = "CME"
+future.symbol = "ES"
 future.currency = "USD"
+future.exchange = "CME"
+future.lastTradeDateOrContractMonth = "202612"
 
 // Forex
 var forex = IBPBContract()
-forex.symbol = "EUR"
 forex.type = .forex
-forex.exchange = "IDEALPRO"
+forex.symbol = "EUR"
 forex.currency = "USD"
+forex.exchange = "IDEALPRO"
 ```
 
 Useful fields:

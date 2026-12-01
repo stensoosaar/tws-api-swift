@@ -11,7 +11,7 @@ choose the start of a <doc:HistoricalBars> or <doc:HistoricalTicks> series.
 var request = IBPBHeadTimestampRequest()
 request.reqID = 80
 request.contract = contract
-request.whatToShow = BarSource.trades.rawValue
+request.whatToShow = BarSource.trades.rawValue // or simply "TRADES"
 request.useRth = true
 request.formatDate = 1
 try await api.sendRequest(request)
