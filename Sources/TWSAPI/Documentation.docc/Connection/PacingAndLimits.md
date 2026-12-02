@@ -4,17 +4,21 @@ Request rates and subscription limits the gateway enforces.
 
 ## Request pacing
 
-The gateway limits how fast a client may send requests: your *maximum market data lines* divided by
-two, per second. With the default 100 lines that is **50 requests per second**; with 200 lines it is 100.
-IB counts only the request that starts a subscription, not the data that streams back. If you exceed the
-limit, the gateway either answers with error 100 (after three breaches it ends the session) or, when
-*Reject messages above maximum allowed message rate* is unchecked in its API settings, slows you down
-itself.
+Handled by ``Connection``. You do not need to throttle requests yourself. The connection queues outgoing messages
+and sends them in order, never more than `Connection.Configuration.maxMessagesPerSecond` (default 50) in any one
+second window. Set it to `nil` to turn pacing off.
 
-`Connection` paces outgoing messages for you. It queues them and writes them in the order you sent
-them, never more than `maxMessagesPerSecond` (default 50) in any 1 second window. Up to 50 messages
-can go out at once, and the sustained rate stays just under 48 per second. 
+The gateway's own limit is your market data lines divided by two, per second: 50 with the default 100 lines, 100
+with 200. The built-in pacing keeps you under it, so error 100 should not occur.
 
+## Your responsibilities
+
+The connection reconnects by itself after a restart or socket drop. It does not resend your requests, so:
+
+- **Re-request after a reconnect.** Subscriptions and open requests are gone after `.status(.connected(reconnect: true))`.
+  Send them again. See <doc:Connecting>.
+- **Historical data pacing.** The rules below are enforced by the gateway, and the connection does not track
+  them. Space and deduplicate historical requests yourself.
 
 ## Market data lines
 
@@ -26,7 +30,8 @@ Subscriptions you do not cancel keep using a line, so always send the matching `
 
 ## Historical data
 
-Pacing applies to historical requests, and bars of 30 seconds or smaller are the strictest. Avoid:
+Historical requests are rate-limited separately from other requests, and bars of 30 seconds or smaller are the
+strictest. Avoid:
 
 - identical requests within 15 seconds,
 - six or more requests for the same contract, exchange and tick type within two seconds,

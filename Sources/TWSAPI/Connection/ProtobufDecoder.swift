@@ -25,13 +25,13 @@ final class ProtobufDecoder: ChannelInboundHandler, Sendable {
 			let messageId = buffer.readInteger(as: Int32.self),
 			let type = ResponseType(rawValue: messageId - 200)
 		else {
-			//print("⚠️ Failed to read message ID")
+			print("􀇾 Failed to read message ID")
 			context.fireErrorCaught(ConnectionError.invalidMessageFormat)
 			return
 		}
 		
 		guard let data = buffer.readData(length: buffer.readableBytes) else {
-			//print("⚠️ Failed to read protobuf payload")
+			//print("􀇾 Failed to read protobuf payload")
 			context.fireErrorCaught(ConnectionError.invalidMessageFormat)
 			return
 		}
@@ -123,14 +123,14 @@ extension ProtobufDecoder {
 		case .WSH_META_DATA:
 			let response = try IBPBWshMetaData(serializedBytes: data)
 			guard let payload = response.dataJson.data(using: .utf8) else {
-				throw CodingError.failedToEncode("IBAPIWshMetaData JSON")
+				throw CodingError.failedToEncode("WSH METADATA JSON")
 			}
 			return .wshMetaData(requestID: response.reqID, json: payload)
 
 		case .WSH_EVENT_DATA:
 			let response = try IBPBWshEventData(serializedBytes: data)
 			guard let payload = response.dataJson.data(using: .utf8) else {
-				throw CodingError.failedToEncode("IBAPIWshEventData JSON")
+				throw CodingError.failedToEncode("WSH EVENT DATA JSON")
 			}
 			return .wshEventData(requestID: response.reqID, json: payload)
 			
@@ -161,7 +161,7 @@ extension ProtobufDecoder {
 		case .SCANNER_PARAMETERS:
 			let response = try IBPBScannerParameters(serializedBytes: data)
 			guard let payload = response.xml.data(using: .utf8) else {
-				throw CodingError.failedToEncode("SCANNER_PARAMETERS XML")
+				throw CodingError.failedToEncode("SCANNER PARAMETERS XML")
 			}
 			return .scannerParameters(xml: payload)
 
@@ -246,7 +246,7 @@ extension ProtobufDecoder {
 			case .historicalTickMidPoint(let mid):
 				return .tickByTickMid(requestID: payload.reqID, payload: mid)
 			default:
-				throw CodingError.failedToDecode("TICK_BY_TICK tick type \(payload.tick.debugDescription)")
+				throw CodingError.failedToDecode("TICK-BY-TICK type \(payload.tick.debugDescription)")
 			}
 			
 		case .TICK_SNAPSHOT_END:

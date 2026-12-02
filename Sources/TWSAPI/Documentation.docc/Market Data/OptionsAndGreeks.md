@@ -6,7 +6,7 @@ Option pricing, implied volatility and Greeks.
 
 The official API reports option Greeks and model values through `tickOptionComputation`, either as part of an
 option's market data stream or from an explicit calculation request. **This library does not decode those
-messages yet**, so they never appear in ``TickEvent`` or ``Response``. See <doc:UnsupportedFeatures>.
+messages yet**, so they never appear in ``TickEvent`` or ``Response``. See <doc:TWSAPI#Unsupported-Features>.
 
 What does work today:
 
@@ -40,4 +40,4 @@ Cancel with `IBPBCancelCalculateImpliedVolatility` and `IBPBCancelCalculateOptio
 
 - <doc:OptionChains>
 - <doc:MarketData>
-- <doc:UnsupportedFeatures>
+- <doc:TWSAPI#Unsupported-Features>

@@ -8,7 +8,7 @@ IB news bulletins and contract news ticks.
 | --- | --- |
 | IB news bulletins | Supported. |
 | News ticks on a contract's market data | Supported, as ``TickEvent/News(_:)``. |
-| News providers, news articles, historical news | Requests exist, answers are not decoded yet. See <doc:UnsupportedFeatures>. |
+| News providers, news articles, historical news | Requests exist, answers are not decoded yet. See <doc:TWSAPI#Unsupported-Features>. |
 
 ## IB bulletins
 
@@ -49,4 +49,4 @@ News needs the relevant news subscriptions on your account.
 ## Topics
 
 - <doc:MarketData>
-- <doc:UnsupportedFeatures>
+- <doc:TWSAPI#Unsupported-Features>

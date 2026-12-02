@@ -31,12 +31,12 @@ loop: for await response in api.messages() {
 
 One ``Response/optionDetails(requestID:details:)`` arrives per exchange and trading class. The `expirations` and
 `strikes` lists are not paired: not every strike exists for every expiry. To trade one, build an option contract
-from a listed expiry and strike (see <doc:Contracts>), then confirm it with <doc:ContractDetails>.
+from a listed expiry and strike (see <doc:Contract>), then confirm it with <doc:ContractDetails>.
 
 For futures options, set `futFopExchange` to the exchange and `underlyingSecType` to `"FUT"`.
 
 ## Topics
 
-- <doc:Contracts>
+- <doc:Contract>
 - <doc:ContractDetails>
 - <doc:OptionsAndGreeks>

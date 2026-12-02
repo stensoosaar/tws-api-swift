@@ -7,7 +7,7 @@ Streaming account values for one or more accounts and models.
 `IBPBAccountUpdatesMultiRequest` subscribes to the values shown in the TWS Account window. It works for any
 account structure, for several accounts at once, and for model portfolios. The library supports this multi-account
 form; the single-account `IBPBAccountDataRequest` and account summary requests are not decoded yet
-(see <doc:UnsupportedFeatures>).
+(see <doc:TWSAPI#Unsupported-Features>).
 
 ### Find the accounts
 

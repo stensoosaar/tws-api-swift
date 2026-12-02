@@ -5,7 +5,7 @@ Open positions across accounts and models.
 ## Overview
 
 `IBPBPositionsMultiRequest` streams positions for an account and optional model. The non-multi positions request
-(`IBPBPositionsRequest`) is not decoded yet; see <doc:UnsupportedFeatures>.
+(`IBPBPositionsRequest`) is not decoded yet; see <doc:TWSAPI#Unsupported-Features>.
 
 ```swift
 var request = IBPBPositionsMultiRequest()

@@ -32,9 +32,9 @@ This project includes protobuf messages generated from Interactive Brokers LLC's
 - `TickByTick` data follows the same structure as `HistoricalTick`, providing convenient access to `Last`, `MidPoint`, and `BidAsk` types.
 
 ## Requirements
-- [IB Gateway](https://www.interactivebrokers.com/en/trading/ibgateway-stable.php) or TWS
+- [IB Gateway](https://www.interactivebrokers.com/en/trading/ibgateway-stable.php) or [Trader Workstation](https://www.interactivebrokers.com/en/trading/download-tws.php)
 - Swift 6.3+
-- macOS 26.0+ (should also work on Linux but not yet tested)
+- macOS 26.0+
 
 ## Installation
 Add package to your SwiftPM project:
@@ -45,7 +45,7 @@ import PackageDescription
 let package = Package(
     name: "MyPackage",
     dependencies: [
-        .package(url: "https://github.com/stensoosaar/tws-api-swift.git", .branch("main"))
+        .package(url: "https://github.com/stensoosaar/tws-api-swift.git", from: "10.53")
     ],
     targets: [
         .target(
@@ -61,86 +61,50 @@ let package = Package(
 ## Usage
 ``` Swift
 let conf = Connection.Configuration(
-	host: "127.0.0.1",
-	port: 4002,
-	capabilities: nil,
-	options: nil
+    host: "127.0.0.1",
+    port: 4002
 )
 
 let api = Connection(id: 100, with: conf)
 
 Task{
 	
-	do{
-		try await api.connect()
-	} catch {
-		print(error)
-	}
+    do{
+	try await api.connect()
+    } catch {
+        print(error)
+    }
 	
-	var q = IBPBContract()
-	q.type = .stock
-	q.idType = IDType.ric
-	q.secID = "AAPL.OQ"
-	q.exchange = "SMART"
-	q.currency = "USD"
+    var q = IBPBContract()
+    q.type = .stock
+    q.idType = IDType.ric
+    q.secID = "AAPL.OQ"
 	
-	var request = IBPBContractDataRequest()
-	request.reqID = try await api.nextOrderID()
-	request.contract = q
+    var request = IBPBContractDataRequest()
+    request.reqID = try await api.nextOrderID()
+    request.contract = q
     
-	try await api.sendRequest(request)
+    try await api.sendRequest(request)
 	
     messageLoop: for try await response in api.messages(){		
-		switch response {
-		case .contractDetails(let id, let contract, let details):
-			print(contract)
-			print(details)
-
-		case .contractDetailsEnd(let id):
-			break messageLoop
-			
-		case .error(let id, let code, let message):
-			break messageLoop
-			
-		default:
-			break
-		}
-	}
-	
-	try await api.disconnect()
-}
-```
-## Connection management
-After `connect()` succeeds the connection keeps itself up. When the socket to the gateway breaks it
-reconnects by `Connection.Configuration.reconnect` (default: retry forever, 1s, 2s, 4s ... capped at 30s;
-`.disabled` restores the old "stream ends" behavior). `messages()` is one stream for the whole life of
-the connection, and link changes arrive in it as `Response.status(ConnectionEvent)`, in order with the data:
-
-``` Swift
-for await response in api.messages() {
 	switch response {
-	case .status(.connected(let reconnect)):
-		if reconnect { /* the socket was re-established: everything requested before is gone, request it again */ }
+	case .contractDetails(let id, let contract, let details):
+	    print(contract)
+	    print(details)
 
-	case .status(.lost(let reason)), .status(.reconnecting), .status(.reconnectFailed):
-		break   // the socket broke; reconnecting follows, or the stream ends after reconnectFailed
-
-	case .status(.gatewayOffline):
-		break   // the gateway lost its own link to IB (1100); the socket is still up
-	case .status(.gatewayOnline(let dataLost)):
-		if dataLost { /* 1101: market data subscriptions were dropped, request them again */ }
-
-	case .status(.farm(let farm, let status, let name)):
-		break   // data farm notices (2103-2108, 2157-2158)
-
-	case .status(.notice(let code, let message)):
-		break   // any other notice that is not tied to a request
-
+	case .contractDetailsEnd(let id):
+	    break messageLoop
+			
+        case .error(let id, let code, let message):
+	    break messageLoop
+			
 	default:
-		break
+	    break
 	}
+    }
+
+    try await api.disconnect()
 }
 ```
-Order ids from `nextOrderID()` never move backwards across a reconnect. `disconnect()` stops reconnecting and ends the stream.
 
-See included IBPlayground pages
+See also included IBPlayground pages and Documentation.

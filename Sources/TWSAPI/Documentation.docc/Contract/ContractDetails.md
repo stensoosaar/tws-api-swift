@@ -59,6 +59,6 @@ A lookup that can return many matches can be stopped with `IBPBCancelContractDat
 
 ## Topics
 
-- <doc:Contracts>
+- <doc:Contract>
 - <doc:SymbolSearch>
 - <doc:MarketRules>

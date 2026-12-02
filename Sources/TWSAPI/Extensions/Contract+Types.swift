@@ -8,6 +8,8 @@
 
 public extension IBPBContract {
 	
+	/// The security's type
+	/// conveniance setter/getter for `secType`
 	var type: SecuritiesType? {
 		get {
 			SecuritiesType(rawValue: secType)
@@ -21,6 +23,8 @@ public extension IBPBContract {
 		}
 	}
 	
+	/// Security's identifier when querying contract's details or placing orders
+	/// conveniance setter/getter for `secIDType+secID`
 	var idType: IDType? {
 		get {
 			IDType(rawValue: secIDType)
@@ -34,6 +38,8 @@ public extension IBPBContract {
 		}
 	}
 	
+	/// Option contract exercise right
+	/// conveniance setter/getter for `right`
 	var executionRight: ExecutionRight? {
 		get {
 			ExecutionRight(rawValue: right)

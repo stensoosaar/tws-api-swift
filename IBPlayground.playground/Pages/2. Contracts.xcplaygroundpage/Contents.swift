@@ -30,7 +30,7 @@ let api = Connection(id: 100, with: conf)
 
 
 Task{
-	
+
 	do{
 		print("connecting")
 		try await api.connect()
@@ -39,11 +39,9 @@ Task{
 		print(error)
 	}
 	
-	
 	var q = IBPBContract()
 	q.type = .stock
-	q.idType = IDType.isin
-	q.secID = "US0378331005"
+	q.symbol = "AAPL"
 	q.currency = "USD"
 	q.primaryExch = "NASDAQ"
 	q.exchange = "SMART"
@@ -55,13 +53,9 @@ Task{
 	try await api.sendRequest(request)
 	
 	messageLoop: for try await response in api.messages(){
-		
-		print(api.serviceStatus)
-		
+				
 		switch response {
 		case .contractDetails(let id, let contract, let details):
-			
-			
 			print("\n\n")
 			print(contract)
 			print(details)
@@ -72,18 +66,19 @@ Task{
 			break messageLoop
 			
 		case .error(let id, let code, let message):
-			print("->%@:€@ for %d", code, message, id)
+			print(code, message, id)
 			break messageLoop
 			
 		default:
-			print("->\(response)")
+			break
 		}
 		
 	}
 	
 	try await api.disconnect()
-	print("task completed")
+	print("task 2 completed")
 	page.finishExecution()
+
 
 }
 

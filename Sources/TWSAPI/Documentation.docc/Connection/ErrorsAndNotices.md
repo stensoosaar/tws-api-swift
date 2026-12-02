@@ -39,7 +39,7 @@ The official reference lists several hundred codes. These come up most often:
 
 | Code | Meaning |
 | --- | --- |
-| 100 | Message rate exceeded. The gateway may disconnect you. See <doc:PacingAndLimits>. |
+| 100 | Message rate exceeded. Built-in pacing should prevent this. See <doc:PacingAndLimits>. |
 | 162 | Historical market data service error, for example a pacing violation. |
 | 200 | No security definition found, or the contract description is ambiguous. |
 | 201 | Order rejected. The message says why. |

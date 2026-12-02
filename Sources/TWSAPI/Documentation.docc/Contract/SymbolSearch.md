@@ -32,4 +32,4 @@ everything. See <doc:ContractDetails>.
 ## Topics
 
 - <doc:ContractDetails>
-- <doc:Contracts>
+- <doc:Contract>

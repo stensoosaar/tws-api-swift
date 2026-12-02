@@ -35,12 +35,12 @@ final class ConnectionHandler: ChannelInboundHandler, Sendable {
 	}
 	
 	func channelActive(context: ChannelHandlerContext) {
-		print("\(Date()) \t ✅ Channel active")
+		print("\(Date().description) \t 􀆅 Channel active")
 		connectionStateHandler(.connected)
 	}
 	
 	func channelInactive(context: ChannelHandlerContext) {
-		print("\(Date()) \t ❌ Channel inactive")
+		print("\(Date().description) \t 􀆄 Channel inactive")
 		connectionStateHandler(.disconnected)
 	}
 	
@@ -50,7 +50,7 @@ final class ConnectionHandler: ChannelInboundHandler, Sendable {
 	}
 	
 	func errorCaught(context: ChannelHandlerContext, error: Error) {
-		print("⚠️ Error caught: \(error)")
+		print("\(Date().description) \t 􀇾 Error caught: \(error)")
 		errorHandler(error)
 		connectionStateHandler(.error(error))
 		context.close(promise: nil)

@@ -53,6 +53,12 @@ The attempt counter restarts for each outage. When the policy gives up, the stre
 
 Order ids from ``Connection/nextOrderID()`` never move backwards across a reconnect.
 
+After a restart of TWS or IB Gateway or a socket drop, the connection reconnects and re-runs the API start for
+you. It does not resend your requests. Market data, account updates, order streams and the like have to be
+requested again: do that when `.status(.connected(reconnect: true))` arrives. If you see
+``ConnectionEvent/reconnectFailed(attempts:reason:)``, the policy gave up and the stream has ended. Call
+``Connection/connect()`` again to start a new session.
+
 ### React to link changes
 
 Link changes are part of the response stream as `Response.status(_:)`, in order with your data:
@@ -64,16 +70,24 @@ for await response in api.messages() {
         if reconnect {
             // The socket was re-established. Everything requested before is gone: request it again.
         }
+
     case .status(.lost), .status(.reconnecting), .status(.reconnectFailed):
         break   // the socket broke; reconnecting follows, or the stream ends after reconnectFailed
+
     case .status(.gatewayOffline):
         break   // the gateway lost its own link to IB (1100); the socket is still up
+
     case .status(.gatewayOnline(let dataLost)):
-        if dataLost { /* 1101: market data subscriptions were dropped, request them again */ }
+        if dataLost {
+            // 1101: market data subscriptions were dropped, request them again
+        }
+
     case .status(.farm(let farm, let status, let name)):
         break   // data farm notices (2103–2108, 2157–2158)
+
     case .status(.notice(let code, let message)):
         break   // any other notice that is not tied to a request
+
     default:
         break
     }

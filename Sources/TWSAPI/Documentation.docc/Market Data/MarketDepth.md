@@ -45,7 +45,7 @@ Keep your own array per side and apply operations in order.
 
 With `isSmartDepth = true`, depth is aggregated from several exchanges. ``Response/marketDepthExchanges(_:)`` and
 `IBPBMarketDepthExchangesRequest` list the exchanges that offer depth, and `IBPBSmartComponentsRequest` lists the
-SMART components (answers to that one are not decoded yet, see <doc:UnsupportedFeatures>).
+SMART components (answers to that one are not decoded yet, see <doc:TWSAPI#Unsupported-Features>).
 
 ### Limits and cancelling
 

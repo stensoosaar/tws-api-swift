@@ -61,11 +61,11 @@ Task{
 			}
 			
 		case .error(let id, let code, let message):
-			print("->%@:€@ for %d", code, message, id)
+			print(code, message, id)
 			break messageLoop
 		
 		default:
-			print("->\(response)")
+			break
 		}
 		
 	}

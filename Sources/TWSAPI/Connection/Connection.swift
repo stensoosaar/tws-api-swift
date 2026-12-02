@@ -107,7 +107,7 @@ public final class Connection: @unchecked Sendable {
 			startupContinuation?.finish()
 		}
 		if debug{
-			print("connection \(id) shut down")
+			print("\(Date().description) \t Connection \(id) shut down")
 		}
 	}
 
@@ -163,12 +163,12 @@ public final class Connection: @unchecked Sendable {
 
 			let connectedServerVersion = try await onEventLoop { self.serverVersion }
 			if debug{
-				print("\(Date().description) \t ✅ Connected to IB API (server \(connectedServerVersion.debugDescription))")
+				print("\(Date().description) \t 􀆅 Connected to IB API (server \(connectedServerVersion.debugDescription))")
 			}
 
 		} catch {
 			if debug{
-				print("\(Date().description) \t ❌ Connection failed: \(error)")
+				print("\(Date().description) \t 􀆄 Connection failed: \(error)")
 			}
 			await abandonAttempt()
 			try? await onEventLoop {
@@ -191,7 +191,7 @@ public final class Connection: @unchecked Sendable {
 		}
 
 		if debug{
-			print("🔌 Connecting to \(config.host):\(config.port)...")
+			print("\(Date().description) \t Connecting to \(config.host):\(config.port)...")
 		}
 
 		let (stream, continuation) = AsyncStream<Response>.makeStream()
@@ -227,7 +227,7 @@ public final class Connection: @unchecked Sendable {
 		let watchdog = eventLoop.scheduleTask(in: connectTimeoutAmount) { [weak self] in
 			self?.abortAttempt(
 				generation: gen,
-				reason: ConnectionError.connectionFailed("timed out after \(seconds)s")
+				reason: ConnectionError.connectionFailed("Timed out after \(seconds)s")
 			)
 		}
 		defer { watchdog.cancel() }
@@ -301,7 +301,7 @@ public final class Connection: @unchecked Sendable {
 		}
 
 		if debug{
-			print("\(Date().description) \t ✅ TCP connection established")
+			print("\(Date().description) \t 􀆅 TCP connection established")
 		}
 
 		return channel
@@ -503,7 +503,7 @@ public final class Connection: @unchecked Sendable {
 			startupContinuation?.finish()
 			emit(.lost(reason: reason))
 			if debug {
-				print("\(Date().description) \t ⚠️ Connection lost (\(reason)), reconnecting")
+				print("\(Date().description) \t 􀇾 Connection lost (\(reason)), reconnecting")
 			}
 			reconnectTask = Task { [weak self] in
 				await self?.reconnectLoop(reason: reason)
@@ -550,7 +550,6 @@ public final class Connection: @unchecked Sendable {
 				if Task.isCancelled { throw ConnectionError.disconnected }
 				try await onEventLoop {
 					guard !self.userClosed else { throw ConnectionError.disconnected }
-					// The socket may have dropped again while the attempt finished.
 					guard self.isConnected else { throw ConnectionError.connectionLost }
 					self.isReconnecting = false
 					self.sessionEstablished = true
@@ -558,13 +557,13 @@ public final class Connection: @unchecked Sendable {
 					self.emit(.connected(reconnect: true))
 				}
 				if debug {
-					print("\(Date().description) \t ✅ Reconnected after \(attempt) attempt(s)")
+					print("\(Date().description) \t 􀆅 Reconnected")
 				}
 				return
 			} catch {
 				lastReason = Connection.describe(error)
 				if debug {
-					print("\(Date().description) \t ⚠️ Reconnect attempt \(attempt) failed: \(lastReason)")
+					print("\(Date().description) \t 􀇾 Reconnect attempt \(attempt) failed: \(lastReason)")
 				}
 				await abandonAttempt()
 			}
@@ -741,7 +740,7 @@ public final class Connection: @unchecked Sendable {
 	private func handleInboundError(_ error: Error) {
 		assertEventLoop()
 		if debug{
-			print("\(Date().description) \t ⚠️ Handler error: \(error)")
+			print("\(Date().description) \t 􀇾 Handler error: \(error)")
 		}
 		state = .failed(.networkError(error))
 	}
@@ -761,7 +760,7 @@ public final class Connection: @unchecked Sendable {
 			connectionDropped(reason: "connection closed")
 		case .error(let error):
 			if debug {
-				print("\(Date().description) \t ⚠️ Connection error: \(error)")
+				print("\(Date().description) \t 􀇾 Connection error: \(error)")
 			}
 			connectionDropped(reason: Connection.describe(error))
 		}
@@ -830,7 +829,7 @@ extension Connection {
 		_ = try await onEventLoopFuture { [buffer] in channel.writeAndFlush(buffer) }
 		
 		if debug {
-			print("\(Date().description) \t 📤 Sent handshake")
+			print("\(Date().description) \t 􁗩 Sent handshake")
 		}
 		
 		let response = try await promise.futureResult.get()
